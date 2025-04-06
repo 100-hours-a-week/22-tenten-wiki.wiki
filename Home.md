@@ -39,6 +39,8 @@
 | marcello.lee(이정민) | 클라우드 | - |
 | daisy.kim(김도현) | 프론트엔드 | - |
 | rick.lee(이강협) | 백엔드 | - |
+| astra.ka(가을) | 인공지능 | - |
+| dobby.choi(최우성) | 인공지능 | - |
 
 <br>
 
@@ -46,9 +48,10 @@
 
 | 분류 | 기술 |
 |------|------|
-| Frontend | Ex) React, TypeScript |
-| Backend | Ex) Spring Boot |
-| DevOps | Ex) GitHub Actions, Docker, Nginx, AWS |
+| Frontend | React |
+| Backend | Spring Boot |
+| DevOps | GitHub Actions, Docker, Nginx, AWS |
+| AI | Python |
 
 <br>
 
