@@ -1,7 +1,7 @@
 ## 스프린트 작업일수
 
-<h2 data-start="61" data-end="76" class="">🗓️ 스프린트 플래닝</h2>
-<div class="overflow-x-auto contain-inline-size">
+### 스프린트 플래닝
+
 스프린트 이름 | 날짜 | 작업일수 | 비고
 -- | -- | -- | --
 스프린트 1 플래닝 | 2025년 3월 31일 | 0.5 | 서비스 기획
@@ -33,8 +33,7 @@
 스프린트 9 리뷰&회고 | 2025년 8월 1일 | 0.5 |  
 
 </div>
-<hr data-start="2224" data-end="2227" class="">
-<p data-start="2229" data-end="2303" class="">📌 <strong data-start="2232" data-end="2243">합계 작업일수</strong>: <code data-start="2245" data-end="2252">총 72일</code></p>
+합계 작업일수 : 총 72일
 
 <br />
 
