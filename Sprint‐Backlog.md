@@ -13,7 +13,7 @@ apple music API를 활용한 메타데이터 수집 모듈 개발 | 25.04.07 →
 ### 스프린트 2 (25.04.14~25.04.25)
 이름 | 기간 | 담당자
 -- | -- | --
-ERD 설계 | 25.04.14 → 25.04.16 | hazel, marcello, daisy, rick, astra, dobby
+ERD 설계 | 25.04.14 → 25.04.16 | daisy, rick, astra(AI DB), dobby(AI DB)
 API 명세서 작성 | 25.04.16 → 25.04.18 | daisy, rick, astra, dobby
 인공지능 메타데이터 전처리 | 25.04.21 → 25.04.25 | astra, dobby
 1차 ~ 최종 배포 아키텍처 설계 | 25.04.21 → 25.04.25 | hazel, marcello
