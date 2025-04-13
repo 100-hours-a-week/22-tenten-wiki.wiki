@@ -34,8 +34,7 @@
 
 ## 스프린트 플래닝 포커 카드 통합본
 
-<h2 data-start="130" data-end="142" class="">🧩 스프린트 1</h2>
-<div class="pointer-events-none relative left-[50%]! flex w-[100cqw] translate-x-[-50%] justify-center *:pointer-events-auto"><div class="tableContainer horzScrollShadows">
+## 🧩 스프린트 1
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [ALL] 서비스 기획 | 3.0 | daisy, rick, astra, dobby, hazel, marcello | 전체 기획 방향성과 핵심 기능 정의가 포함되어 가장 중요함 / 전체 서비스 구조와 방향을 먼저 잡아야 화면 설계 및 기능 정의가 가능함
@@ -45,8 +44,7 @@
 
 </div></div>
 
-<h2 data-start="798" data-end="810" class="">🧩 스프린트 2</h2>
-<div class="pointer-events-none relative left-[50%]! flex w-[100cqw] translate-x-[-50%] justify-center *:pointer-events-auto"><div class="tableContainer horzScrollShadows">
+##🧩 스프린트 2
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [FULL] erd 설계 | 2.0 | daisy, rick | DB 구조는 모든 기능의 토대 / 데이터 구조가 모든 기능 구현의 기반이므로 중요함 / 빠르게 착수해야 함
@@ -60,8 +58,7 @@
 
 </div></div>
 
-<h2 data-start="1701" data-end="1713" class="">🧩 스프린트 3</h2>
-<div class="pointer-events-none relative left-[50%]! flex w-[100cqw] translate-x-[-50%] justify-center *:pointer-events-auto"><div class="tableContainer horzScrollShadows">
+##🧩 스프린트 3
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [FULL] 게시글 CRUD 구현 | 2.0 | daisy, rick | SNS 서비스의 주 기능이며, 이후 좋아요, 댓글 등과 연결됨 / 사용자 랜딩 페이지 제공
@@ -74,8 +71,7 @@
 
 </div></div>
 
-<h2 data-start="49" data-end="61" class="">🧩 스프린트 4</h2>
-<div class="pointer-events-none relative left-[50%]! flex w-[100cqw] translate-x-[-50%] justify-center *:pointer-events-auto"><div class="tableContainer horzScrollShadows">
+$$🧩 스프린트 4
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [AI] LLM + LoRA 구조로 서빙 구현 (FastAPI + GPU 인스턴스) | 2 | astra, dobby | 실제 AI 서비스 서빙 구조 / GPU + FastAPI 구조
@@ -88,8 +84,7 @@
 
 </div></div>
 
-<h2 data-start="767" data-end="779" class="">🧩 스프린트 5</h2>
-<div class="pointer-events-none relative left-[50%]! flex w-[100cqw] translate-x-[-50%] justify-center *:pointer-events-auto"><div class="tableContainer horzScrollShadows">
+##🧩 스프린트 5
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [FULL] 알람 트리거 로직 및 알람 모델 구현 | 2.5 | daisy, rick | 실시간 알림 UX 고도화 / 사용자 피드백 시스템 핵심
@@ -101,8 +96,7 @@
 </div></div>
 
 
-<h2 data-start="1353" data-end="1365" class="">🧩 스프린트 6</h2>
-<div class="pointer-events-none relative left-[50%]! flex w-[100cqw] translate-x-[-50%] justify-center *:pointer-events-auto"><div class="tableContainer horzScrollShadows">
+##🧩 스프린트 6
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [FULL] 채팅 구현 | 3 | daisy, rick | 실시간 상호작용 핵심 기능 / 실시간 통신 기반 구현 필요 / 프론트-백 소켓 연동
@@ -114,8 +108,7 @@
 
 </div></div>
 
-<h2 data-start="1979" data-end="1991" class="">🧩 스프린트 7</h2>
-<div class="pointer-events-none relative left-[50%]! flex w-[100cqw] translate-x-[-50%] justify-center *:pointer-events-auto"><div class="tableContainer horzScrollShadows">
+##🧩 스프린트 7
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [AI] 소셜봇과의 인터랙션 로직 개선 및 최적화 | 2 | astra, dobby | 사용자-봇 상호작용 자연스러움 개선 / 대화 흐름 최적화 / LLM UX 완성도 확보
@@ -126,8 +119,7 @@
 
 </div></div>
 
-<h2 data-start="2556" data-end="2568" class="">🧩 스프린트 8</h2>
-<div class="pointer-events-none relative left-[50%]! flex w-[100cqw] translate-x-[-50%] justify-center *:pointer-events-auto"><div class="tableContainer horzScrollShadows">
+##🧩 스프린트 8
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [ALL] 부하테스트 대응 로직 구현 | 3 | daisy, rick, astra, dobby, hazel, marcello | 실 사용자 시뮬레이션을 통해 시스템 안정성 확보 / 운영 에러 방지 위한 마지노선
@@ -139,8 +131,7 @@
 </div></div>
 
 
-<h2 data-start="3128" data-end="3140" class="">🧩 스프린트 9</h2>
-<div class="pointer-events-none relative left-[50%]! flex w-[100cqw] translate-x-[-50%] justify-center *:pointer-events-auto"><div class="tableContainer horzScrollShadows">
+##🧩 스프린트 9
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [ALL] 전체 기능 통합 및 최종 점검 | 3 | daisy, rick, astra, dobby, hazel, marcello | 서비스 완성 전 모든 기능의 정합성 확인 / 실제 디스콰이엇 업로드 전 통합 QA
