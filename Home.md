@@ -62,6 +62,7 @@
 <hr data-start="811" data-end="814" class="">
 <h2 data-start="816" data-end="836" class="">👨‍👩‍👧‍👦 팀원 소개</h2>
 <div class="pointer-events-none relative left-[50%]! flex w-[100cqw] translate-x-[-50%] justify-center *:pointer-events-auto"><div class="tableContainer horzScrollShadows">
+
 이름 (깃허브 ID) | 역할 | 주요 업무
 -- | -- | --
 🟡 hazel.kim (김희재) | 클라우드 | -
