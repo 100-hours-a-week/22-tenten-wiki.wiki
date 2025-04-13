@@ -145,3 +145,5 @@ $$🧩 스프린트 4
 <br>
 
 ## 스프린트 플래닝 팀원별 포커카드
+
+https://www.figma.com/board/LIWzVsrtrbu66XnWTJwIcm/-KTB-22%EC%A1%B0--%EC%95%84%EC%9D%B4%EB%8D%B0%EC%9D%B4%EC%85%98-%ED%94%BC%EA%B7%B8%EC%9E%BC?node-id=0-1&t=aWXnl2Ul4bEAo9Ct-1
