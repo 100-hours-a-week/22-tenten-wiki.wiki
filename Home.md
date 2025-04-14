@@ -44,6 +44,19 @@
 신뢰 기반 커뮤니티로 학습과 관계의 성장을 돕는 플랫폼이 되는 것을 목표로 합니다.</p>
 </blockquote>
 <hr data-start="611" data-end="614" class="">
+
+<h2 data-start="616" data-end="626" class="">📊 트래픽 시나리오</h2>
+<ul data-start="628" data-end="809">
+<li data-start="628" data-end="677" class="">
+<p data-start="630" data-end="677" class="">🧾 <strong data-start="632" data-end="648">매주 금요일 09시 랭킹 공개</strong>: 일주일 간의 커밋수 랭킹, 출석율 랭킹, 알고리즘 문제 해결 랭킹 </p>
+</li>
+<li data-start="678" data-end="724" class="">
+<p data-start="680" data-end="724" class="">🧾 <strong data-start="683" data-end="697">매주 소셜봇의 비밀 미션 진행</strong>: 소셜 봇이 주는 힌트에 따라 진행되는 비밀 미션</p>
+</li>
+
+</ul>
+
+
 <h2 data-start="616" data-end="626" class="">✨ 주요 기능</h2>
 <ul data-start="628" data-end="809">
 <li data-start="628" data-end="677" class="">
