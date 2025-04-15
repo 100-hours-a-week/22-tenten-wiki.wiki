@@ -120,7 +120,7 @@ UI/UX | 전통적인 UI, |   |   |   |  
 ```
 
 <h3>2-2. CI 파이프라인 다이어그램</h3>
-<p><img src="attachment:2cba9aa3-b250-4297-bb2d-bc4a8c5182fb:ci_pipeline.drawio_(3).png" alt="ci pipeline.drawio (3).png"></p>
+![ci pipeline drawio (3)](https://github.com/user-attachments/assets/c6aec5f7-5c03-4fc1-a26a-4f070d8f8277)
 <p>git flow 브랜치 전략을 적용하여 위와 같은 파이프라인을 구성해보았다.</p>
 <p>아래는 상세 설명이다.</p>
 <ol>
