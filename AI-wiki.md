@@ -13,7 +13,7 @@ AI 서버는 `/api/v1/summarize`, `/api/bot/roro/posts`, `/api/bot/roro/mentions
 ### 2. API의 입력과 출력 형식 명세
 API는 JSON 형태의 POST 요청을 통해 입력을 받고, JSON 형식의 응답을 반환한다.
 
-`/api/v1/summarize` 예시
+- `/api/v1/summarize` 예시
 
 입력
 
@@ -32,6 +32,78 @@ API는 JSON 형태의 POST 요청을 통해 입력을 받고, JSON 형식의 응
              },
         processing_time=processing_time
     }
+
+- `/api/bot/roro/posts` 예시
+
+입력
+
+    {
+    "url": "/api/bot/roro/posts"
+    }
+
+출력
+
+    {
+    "postList" = [
+        [
+            {"postId" : 0001,
+            "userId" : 1010
+            "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했대용",
+             },
+            {"postId" : 0002,
+            "userId" : 2020
+            "contents" : "블루베리맛 후렌치파이? 대박",
+             },
+            {"postId" : 0003,
+            "userId" :3030
+            "contents" : "1층에서 팔아용",
+             }, 
+        ],
+        ...(이런식으로 5개의 스레드 리스트)
+    ]
+}
+
+- `/api/bot/roro/mentions` 예시
+
+입력
+
+    {
+    "url": "/api/bot/roro/mentions"
+    }
+
+출력
+
+{
+    "postList" = [
+        {
+            "postId" : 0001,
+            "userId" : 1010
+            "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했는데, 진짜 맛있더라!",
+        },
+        {
+            "postId" : 0002,
+            "userId" : 2020
+            "contents" : "블루베리맛 후렌치파이? 꿀맛이겠다! 다른 기업과 협업한 건가? 로로도 먹어봤어? @로로",
+        }
+    ]
+}
+
+- `/api/bot/roro/chats` 예시
+
+입력
+
+    {
+    "url": "/api/bot/roro/chats"
+    }
+
+출력
+
+{
+  "chatId" : 0001,
+  "userId" : 1010
+  "contents" : "로로야 나 짱배고파",
+}
+
 
 
 ### 3. 서비스 전체 구조에서의 역할과 연동 관계
