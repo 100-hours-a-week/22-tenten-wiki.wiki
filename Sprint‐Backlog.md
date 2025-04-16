@@ -16,6 +16,7 @@
 
 이름 | 기간 | 담당자
 -- | -- | --
+[ALL] 화면설계서 & 기능정의서 컨펌 | 2025.04.14 | hazel, marcello, daisy, rick, astra, dobby
 [CLOUD] 수작업 배포 아키텍처 다이어그램 작성 | 2025.04.14 | hazel, marcello
 [CLOUD] 배포 절차 설명서 작성 | 2025.04.14 | hazel, marcello
 [CLOUD] 수작업 배포 방식 도입 배경 및 한계 분석 | 2025.04.14 | hazel, marcello
