@@ -39,32 +39,25 @@ API는 JSON 형태의 POST 요청을 통해 입력을 받고, JSON 형식의 응
 > 입력
 > ```python
 > {
->     "url": "/api/bot/roro/posts"
+>     "postList" = [
+>         [
+>             {
+>             "postId" : int,
+>             "userId" : int,
+>             "contents" : text,
+>              },
+>             ...
+>         ],
+>         ...(이런식으로 5개의 스레드 리스트)
+>     ]
 > }
 > ```
 > 출력
 > ```python
 > {
->     "postList" = [
->         [
->             {
->             "postId" : 0001,
->             "userId" : 1010
->             "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했대용",
->              },
->             {
->             "postId" : 0002,
->             "userId" : 2020
->             "contents" : "블루베리맛 후렌치파이? 대박",
->              },
->             {
->             "postId" : 0003,
->             "userId" :3030
->             "contents" : "1층에서 팔아용",
->              }, 
->         ],
->         ...(이런식으로 5개의 스레드 리스트)
->     ]
+>     "status": : str,
+>     "botId": str,
+>     "contents" : text
 > }
 > ```
 
@@ -73,24 +66,26 @@ API는 JSON 형태의 POST 요청을 통해 입력을 받고, JSON 형식의 응
 > 입력
 > ```python
 > {
->     "url": "/api/bot/roro/mentions"
+>     "postList" = [
+>         {
+>             "postId" : int,
+>             "userId" : int,
+>             "contents" : text,
+>         },
+>         {
+>             "postId" : int,
+>             "userId" : int,
+>             "contents" : text,
+>         }
+>     ]
 > }
 > ```
 > 출력
 > ```python
 > {
->     "postList" = [
->         {
->             "postId" : 0001,
->             "userId" : 1010
->             "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했는데, 진짜 맛있더라!",
->         },
->         {
->             "postId" : 0002,
->             "userId" : 2020
->             "contents" : "블루베리맛 후렌치파이? 꿀맛이겠다! 다른 기업과 협업한 건가? 로로도 먹어봤어? @로로",
->         }
->     ]
+>     "status": : str,
+>     "botId": str,
+>     "contents" : text
 > }
 > ```
 
@@ -99,18 +94,19 @@ API는 JSON 형태의 POST 요청을 통해 입력을 받고, JSON 형식의 응
 > 입력
 > ```python
 > {
->     "url": "/api/bot/roro/chats"
+>   "chatId" : int,
+>   "userId" : int,
+>   "contents" : text,
 > }
 > ```
 > 출력
 > ```python
 > {
->     "chatId" : 0001,
->     "userId" : 1010
->     "contents" : "로로야 나 짱배고파",
+>     "status": : str,
+>     "botId": str,
+>     "contents" : text
 > }
 > ```
-
 
 ### 3. 서비스 전체 구조에서의 역할과 연동 관계
 AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 기능을 수행한다.
@@ -122,24 +118,151 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 
 ### 4. API 호출/응답 예시
 `/api/v1/summarize` 호출 시 입력 예시
-
-    {
-      "url": "https://www.youtube.com/watch?v=fnCY6ysVkAg"
-    }
-
+> ```python
+> {
+>       "url": "https://www.youtube.com/watch?v=fnCY6ysVkAg"
+> }
+> ```
 응답 예시
+> ```python
+>     {
+>       "message": "success",
+>       "data": {
+>         "summary": "• 서울대 교수회가 중고교 통합과 수능 중복 응시 등 교육 개혁안을 제시했습니다.\n• 초등 6년 과정은 소양 교육에, 중등 6년 과정은 기초 교육과 적성 탐색에 중점 
+>     을 둬야 한다는 의견이 있습니다.\n• 교육 체계의 근본적 재구조화가 필요하며, 이를 위해 정부와 국민의 협력이 중요하다고 강조했습니다。",
+>         "video_id": "fnCY6ysVkAg",
+>         "confidence": 0.95
+>       },
+>       "processing_time": 36.64
+>     }
+> ``` 
 
-    {
-      "message": "success",
-      "data": {
-        "summary": "• 서울대 교수회가 중고교 통합과 수능 중복 응시 등 교육 개혁안을 제시했습니다.\n• 초등 6년 과정은 소양 교육에, 중등 6년 과정은 기초 교육과 적성 탐색에 중점 
-    을 둬야 한다는 의견이 있습니다.\n• 교육 체계의 근본적 재구조화가 필요하며, 이를 위해 정부와 국민의 협력이 중요하다고 강조했습니다。",
-        "video_id": "fnCY6ysVkAg",
-        "confidence": 0.95
-      },
-      "processing_time": 36.64
-    }
-   
+
+`/api/bot/roro/posts` 호출 시 입력 예시
+> ```python
+> {
+>     "postList" = [
+>         [
+>             {"postId" : 0001,
+>             "userId" : 1010,
+>             "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했대용",
+>              },
+>             {"postId" : 0002,
+>             "userId" : 2020,
+>             "contents" : "블루베리맛 후렌치파이? 대박",
+>              },
+>             {"postId" : 0003,
+>             "userId" :3030,
+>             "contents" : "1층에서 팔아용",
+>              }, 
+>         ],
+>         ...(이런식으로 5개의 스레드 리스트)
+>     ]
+> }
+> ```
+응답 예시
+`201`
+> ```python
+> {
+>     "status": : "posted",
+>     "botId": "roro",
+>     "contents" : "맛있겠다! 저도 먹고 싶어요"
+> }
+> ``` 
+`400`
+> ```python
+> {
+>     "status": : "invalid_request",
+>     "botId": "roro",
+>     "contents" : null
+> }
+> ```
+`500`
+> ```python
+> {
+>     "status": : "internal_server_error",
+>     "botId": "roro",
+>     "contents" : null
+> }
+> ```
+
+`/api/bot/roro/mentions` 호출 시 입력 예시
+> ```python
+> {
+>     "postList" = [
+>         {
+>             "postId" : 0001,
+>             "userId" : 1010,
+>             "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했는데, 진짜 맛있더라!",
+>         },
+>         {
+>             "postId" : 0002,
+>             "userId" : 2020,
+>             "contents" : "블루베리맛 후렌치파이? 꿀맛이겠다! 다른 기업과 협업한 건가? 로로도 먹어봤어? @로로",
+>         }
+>     ]
+> }
+> ```
+응답 예시
+`201`
+> ```python
+> {
+>   "status": "posted",
+>   "botId": "roro",
+>   "contents" : "아직 못먹어봤어요ㅠ"
+> }
+> ``` 
+`400`
+> ```python
+> {
+>     "status": : "invalid_request",
+>     "botId": "roro",
+>     "contents" : null
+> }
+> ```
+`500`
+> ```python
+> {
+>     "status": : "internal_server_error",
+>     "botId": "roro",
+>     "contents" : null
+> }
+> ```
+
+`/api/bot/roro/chats` 호출 시 입력 예시
+> ```python
+> {
+>   "chatId" : 0001,
+>   "userId" : 1010,
+>   "contents" : "로로야 나 짱배고파",
+> }
+> ```
+응답 예시
+`201`
+> ```python
+> {
+>   "status": "posted",
+>   "botId": "roro",
+>   "contents" : "오랜만에 채팅하네요, astra.ka!"
+> }
+> ``` 
+`400`
+> ```python
+> {
+>     "status": : "invalid_request",
+>     "botId": "roro",
+>     "contents" : null
+> }
+> ```
+`500`
+> ```python
+> {
+>     "status": : "internal_server_error",
+>     "botId": "roro",
+>     "contents" : null
+> }
+> ```
+
 
 ## 단계 2: 모델 추론 성능 최적화
 
