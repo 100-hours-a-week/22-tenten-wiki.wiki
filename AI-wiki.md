@@ -121,23 +121,40 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 > 입력 예시
 > ```python
 > {
->       "url": "https://www.youtube.com/watch?v=fnCY6ysVkAg"
+>    "url": "https://www.youtube.com/watch?v=fnCY6ysVkAg"
 > }
 > ```
 > 응답 예시
+>
+>`201`
 > ```python
->     {
->       "message": "success",
->       "data": {
->         "summary": "• 서울대 교수회가 중고교 통합과 수능 중복 응시 등 교육 개혁안을 제시했습니다.\n• 초등 6년 과정은 소양 교육에, 중등 6년 과정은 기초 교육과 적성 탐색에 중점 
->     을 둬야 한다는 의견이 있습니다.\n• 교육 체계의 근본적 재구조화가 필요하며, 이를 위해 정부와 국민의 협력이 중요하다고 강조했습니다。",
->         "video_id": "fnCY6ysVkAg",
->         "confidence": 0.95
->       },
->       "processing_time": 36.64
->     }
-> ``` 
-
+>{
+>    "message": "success",
+>    "data": {
+>    "summary": "• 서울대 교수회가 중고교 통합과 수능 중복 응시 등 교육 개혁안을 제시했습니다.\n• 초등 6년 과정은 소양 교육에, 중등 6년 과정은 기초 교육과 적성 탐색에 중점 
+> 을 둬야 한다는 의견이 있습니다.\n• 교육 체계의 근본적 재구조화가 필요하며, 이를 위해 정부와 국민의 협력이 중요하다고 강조했습니다。",
+>    "video_id": "fnCY6ysVkAg",
+>    "confidence": 0.95
+>    },
+>    "processing_time": 36.64
+>}
+> ```
+>`400`
+>```python 
+>{
+>    "message": "invalid_request",
+>                    "data": {"error": "Invalid YouTube URL"},
+>                    "processing_time": 0.164
+>} 
+> ```
+>`500`
+>```python
+>{
+>    "message": "internal_server_error",
+>                    "data": None,
+>                    "processing_time": 0.221
+>}
+>```
 
 `/api/bot/roro/posts` 호출 시 
 > 입력 예시
