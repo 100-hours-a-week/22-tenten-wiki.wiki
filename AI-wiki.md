@@ -3,123 +3,15 @@
 ## 단계 1: 모델 API 설계
 
 ### 1. API 엔드포인트 목록과 기능 설명
-AI 서버는 `/api/v1/summarize`, `/api/bot/roro/posts`, `/api/bot/roro/mentions`, `/api/bot/roro/chats` 이렇게 네 가지의 엔드포인트를 제공한다.
+AI 서버는 `/api/v1/summarize`, `/api/v1/bot/roro/posts`, `/api/v1/bot/roro/mentions`, `/api/v1/bot/roro/chats` 이렇게 네 가지의 엔드포인트를 제공한다.
 
 - `/api/v1/summarize` 는 유투브 영상 링크를 입력받아 해당 유투브 동영상을 요약해주는 기능이다.
-- `/api/bot/roro/posts` 는 소셜봇 roro가 게시물을 작성하는 기능이다. 
-- `/api/bot/roro/mentions` 는 소셜봇 roro가 답글을 작성하는 기능이다. 
-- `/api/bot/roro/chats`는 소셜봇 roro가 채팅 답변을 작성하는 기능이다. 
+- `/api/v1/bot/roro/posts`는 소셜봇 roro가 트리거(전체 사용자들이 작성한 게시글 5개 마다)에 반응하여 게시물을 제공한다.
+- `/api/v1/bot/roro/mentions` 는 소셜봇 roro가 트리거(멘션으로 소셜봇 roro를 부르는 경우)에 반응하여 답글을 제공한다. 
+- `/api/v1/bot/roro/chats`는 소셜봇 roro가 트리거(소셜봇 roro에게 dm을 보냈을 경우)에 반응하여 채팅 답변을 제공한다.
 
-### 2. API의 입력과 출력 형식 명세
-API는 JSON 형태의 POST 요청을 통해 입력을 받고, JSON 형식의 응답을 반환한다.
-
-`/api/v1/summarize` 예시
-
-> 입력
-> ```python
-> {
->     "url": str
-> }
-> ```
-> 출력
-> ```python
-> {
->     "message": str,
->     "data": {
->         "summary": str,
->         "video_id": str,
->         "confidence": float
->          },
->     "processing_time": float
->     "video_id_extraction_time": float
->     "transcript_extraction_time": float
-> }
-> ```
-
-`/api/bot/roro/posts` 예시
-
-> 입력
-> ```python
-> {
->     "postList" = [
->         [
->             {
->             "postId" : int,
->             "userId" : int,
->             "contents" : text,
->              },
->             ...
->         ],
->         ...(이런식으로 5개의 스레드 리스트)
->     ]
-> }
-> ```
-> 출력
-> ```python
-> {
->     "status": : str,
->     "botId": str,
->     "contents" : text
-> }
-> ```
-
-`/api/bot/roro/mentions` 예시
-
-> 입력
-> ```python
-> {
->     "postList" = [
->         {
->             "postId" : int,
->             "userId" : int,
->             "contents" : text,
->         },
->         {
->             "postId" : int,
->             "userId" : int,
->             "contents" : text,
->         }
->     ]
-> }
-> ```
-> 출력
-> ```python
-> {
->     "status": : str,
->     "botId": str,
->     "contents" : text
-> }
-> ```
-
-`/api/bot/roro/chats` 예시
-
-> 입력
-> ```python
-> {
->   "chatId" : int,
->   "userId" : int,
->   "contents" : text,
-> }
-> ```
-> 출력
-> ```python
-> {
->     "status": : str,
->     "botId": str,
->     "contents" : text
-> }
-> ```
-
-### 3. 서비스 전체 구조에서의 역할과 연동 관계
-AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 기능을 수행한다.
-
-- `/api/v1/summarize` 는 유저가 게시글 작성 시 호출되며 게시글 요약 기능을 제공한다.
-- `/api/bot/roro/posts`는 소셜봇 roro가 트리거(전체 사용자들이 작성한 게시글 5개 마다)에 반응하여 게시물을 제공한다.
-- `/api/bot/roro/mentions` 는 소셜봇 roro가 트리거(멘션으로 소셜봇 roro를 부르는 경우)에 반응하여 답글을 제공한다. 
-- `/api/bot/roro/chats`는 소셜봇 roro가 트리거(소셜봇 roro에게 dm을 보냈을 경우)에 반응하여 채팅 답변을 제공한다.
-
-### 4. API 호출/응답 예시
-`/api/v1/summarize` 호출 시 
+### 2. API 호출/응답 예시
+`POST /api/v1/summarize` 호출 시 
 > 입력 예시
 > ```python
 > {
@@ -165,7 +57,7 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 >}
 >```
 
-`/api/bot/roro/posts` 호출 시 
+`POST /api/bot/roro/posts` 호출 시 
 > 입력 예시
 > ```python
 > {
@@ -215,7 +107,7 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 > }
 > ```
 
-`/api/bot/roro/mentions` 호출 시 
+`POST /api/bot/roro/mentions` 호출 시 
 > 입력 예시
 > ```python
 > {
@@ -254,13 +146,13 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 > `500`
 > ```python
 > {
->     "status": : "internal_server_error",
+>     "status": "internal_server_error",
 >     "botId": "roro",
 >     "contents" : null
 > }
 > ```
 
-`/api/bot/roro/chats` 호출 시 
+`POST /api/bot/roro/chats` 호출 시 
 > 입력 예시
 > ```python
 > {
@@ -464,39 +356,8 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 > 이를 위해 저희는 **4bit 양자화**, **LoRA 구조 분리**, **응답 캐싱**, **비동기 처리**를 적용할 예정입니다.
 
 
-
 ## 단계 3: 서비스 아키텍처 모듈
 
-`유튜브 링크를 통한 동영상 요약` 흐름도(로직)
-```mermaid
-graph TD
-    A[API 요청 시작] --> B[URL 유효성 검사]
-    B -->|유효하지 않은 URL| C[400 에러 반환]
-    B -->|유효한 URL| D[Video ID 추출]
-    D --> E[자막 추출 시도]
-    E -->|자막 추출 실패| F[400 에러 반환]
-    E -->|자막 추출 성공| G[요약 생성 시도]
-    G -->|요약 생성 실패| H[500 에러 반환]
-    G -->|요약 생성 성공| I[201 성공 응답 반환]
-    
-    subgraph 에러 처리
-    C --> J[에러 응답 구조]
-    F --> J
-    H --> J
-    end
-    
-    subgraph 성공 응답
-    I --> K[성공 응답 구조]
-    end
-    
-    subgraph 응답 구조
-    J[에러 응답]
-    K[성공 응답]
-    end 
-```
-
-### 1. 모듈화 적용 후 새롭게 설계된 서비스 아키텍처 다이어그램
+### 1. 모듈화 적용 후 서비스 아키텍처 다이어그램 및 모듈 간 인터페이스 설계 내용
 ### 2. 각 모듈의 책임과 기능
-### 3. 모듈 간 인터페이스 설계 내용
-### 4. 모듈화로 기대되는 효과
-### 5. 모듈화된 설계가 텐텐의 서비스에 부합하는 근거
+### 3. 모듈화로 기대되는 효과
