@@ -6,113 +6,119 @@
 AI 서버는 `/api/v1/summarize`, `/api/bot/roro/posts`, `/api/bot/roro/mentions`, `/api/bot/roro/chats` 이렇게 네 가지의 엔드포인트를 제공한다.
 
 - `/api/v1/summarize` 는 유투브 영상 링크를 입력받아 해당 유투브 동영상을 요약해주는 기능이다.
-- `/api/bot/roro/posts`
-- `/api/bot/roro/mentions`
-- `/api/bot/roro/chats`
+- `/api/bot/roro/posts` 는 소셜봇 roro가 게시물을 작성하는 기능이다. 
+- `/api/bot/roro/mentions` 는 소셜봇 roro가 답글을 작성하는 기능이다. 
+- `/api/bot/roro/chats`는 소셜봇 roro가 채팅 답변을 작성하는 기능이다. 
 
 ### 2. API의 입력과 출력 형식 명세
 API는 JSON 형태의 POST 요청을 통해 입력을 받고, JSON 형식의 응답을 반환한다.
 
 `/api/v1/summarize` 예시
 
-입력
-
-    {
-    "url": "https://www.youtube.com/watch?v=VIDEO_ID"
-    }
-
-출력
-
-    {
-        message="success",
-        data={
-            "summary": summary,
-            "video_id": video_id,
-            "confidence": 0.95
-             },
-        processing_time=processing_time
-    }
+> 입력
+> ```python
+> {
+>     "url": "https://www.youtube.com/watch?v=VIDEO_ID"
+> }
+> ```
+> 출력
+> ```python
+> {
+>     message="success",
+>     data={
+>         "summary": summary,
+>         "video_id": video_id,
+>         "confidence": 0.95
+>          },
+>     processing_time=processing_time
+> }
+> ```
 
 `/api/bot/roro/posts` 예시
 
-입력
-
-    {
-    "url": "/api/bot/roro/posts"
-    }
-
-출력
-
-    {
-    "postList" = [
-        [
-            {"postId" : 0001,
-            "userId" : 1010
-            "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했대용",
-             },
-            {"postId" : 0002,
-            "userId" : 2020
-            "contents" : "블루베리맛 후렌치파이? 대박",
-             },
-            {"postId" : 0003,
-            "userId" :3030
-            "contents" : "1층에서 팔아용",
-             }, 
-        ],
-        ...(이런식으로 5개의 스레드 리스트)
-    ]
-}
+> 입력
+> ```python
+> {
+>     "url": "/api/bot/roro/posts"
+> }
+> ```
+> 출력
+> ```python
+> {
+>     "postList" = [
+>         [
+>             {
+>             "postId" : 0001,
+>             "userId" : 1010
+>             "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했대용",
+>              },
+>             {
+>             "postId" : 0002,
+>             "userId" : 2020
+>             "contents" : "블루베리맛 후렌치파이? 대박",
+>              },
+>             {
+>             "postId" : 0003,
+>             "userId" :3030
+>             "contents" : "1층에서 팔아용",
+>              }, 
+>         ],
+>         ...(이런식으로 5개의 스레드 리스트)
+>     ]
+> }
+> ```
 
 `/api/bot/roro/mentions` 예시
 
-입력
-
-    {
-    "url": "/api/bot/roro/mentions"
-    }
-
-출력
-
-{
-    "postList" = [
-        {
-            "postId" : 0001,
-            "userId" : 1010
-            "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했는데, 진짜 맛있더라!",
-        },
-        {
-            "postId" : 0002,
-            "userId" : 2020
-            "contents" : "블루베리맛 후렌치파이? 꿀맛이겠다! 다른 기업과 협업한 건가? 로로도 먹어봤어? @로로",
-        }
-    ]
-}
+> 입력
+> ```python
+> {
+>     "url": "/api/bot/roro/mentions"
+> }
+> ```
+> 출력
+> ```python
+> {
+>     "postList" = [
+>         {
+>             "postId" : 0001,
+>             "userId" : 1010
+>             "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했는데, 진짜 맛있더라!",
+>         },
+>         {
+>             "postId" : 0002,
+>             "userId" : 2020
+>             "contents" : "블루베리맛 후렌치파이? 꿀맛이겠다! 다른 기업과 협업한 건가? 로로도 먹어봤어? @로로",
+>         }
+>     ]
+> }
+> ```
 
 `/api/bot/roro/chats` 예시
 
-입력
-
-    {
-    "url": "/api/bot/roro/chats"
-    }
-
-출력
-
-{
-  "chatId" : 0001,
-  "userId" : 1010
-  "contents" : "로로야 나 짱배고파",
-}
-
+> 입력
+> ```python
+> {
+>     "url": "/api/bot/roro/chats"
+> }
+> ```
+> 출력
+> ```python
+> {
+>     "chatId" : 0001,
+>     "userId" : 1010
+>     "contents" : "로로야 나 짱배고파",
+> }
+> ```
 
 
 ### 3. 서비스 전체 구조에서의 역할과 연동 관계
 AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 기능을 수행한다.
 
 - `/api/v1/summarize` 는 유저가 게시글 작성 시 호출되며 게시글 요약 기능을 제공한다.
-- `/api/bot/roro/posts`
-- `/api/bot/roro/mentions`
-- `/api/bot/roro/chats`
+- `/api/bot/roro/posts`는 소셜봇 roro가 트리거(전체 사용자들이 작성한 게시글 5개 마다)에 반응하여 게시물을 제공한다.
+- `/api/bot/roro/mentions` 는 소셜봇 roro가 트리거(멘션으로 소셜봇 roro를 부르는 경우)에 반응하여 답글을 제공한다. 
+- `/api/bot/roro/chats`는 소셜봇 roro가 트리거(소셜봇 roro에게 dm을 보냈을 경우)에 반응하여 채팅 답변을 제공한다.
 
 ### 4. API 호출/응답 예시
 `/api/v1/summarize` 호출 시 입력 예시
