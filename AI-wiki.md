@@ -117,13 +117,14 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 - `/api/bot/roro/chats`는 소셜봇 roro가 트리거(소셜봇 roro에게 dm을 보냈을 경우)에 반응하여 채팅 답변을 제공한다.
 
 ### 4. API 호출/응답 예시
-`/api/v1/summarize` 호출 시 입력 예시
+`/api/v1/summarize` 호출 시 
+> 입력 예시
 > ```python
 > {
 >       "url": "https://www.youtube.com/watch?v=fnCY6ysVkAg"
 > }
 > ```
-응답 예시
+> 응답 예시
 > ```python
 >     {
 >       "message": "success",
@@ -138,7 +139,8 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 > ``` 
 
 
-`/api/bot/roro/posts` 호출 시 입력 예시
+`/api/bot/roro/posts` 호출 시 
+> 입력 예시
 > ```python
 > {
 >     "postList" = [
@@ -160,8 +162,9 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 >     ]
 > }
 > ```
-응답 예시
-`201`
+> 응답 예시
+> 
+> `201`
 > ```python
 > {
 >     "status": : "posted",
@@ -169,7 +172,7 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 >     "contents" : "맛있겠다! 저도 먹고 싶어요"
 > }
 > ``` 
-`400`
+> `400`
 > ```python
 > {
 >     "status": : "invalid_request",
@@ -177,7 +180,7 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 >     "contents" : null
 > }
 > ```
-`500`
+> `500`
 > ```python
 > {
 >     "status": : "internal_server_error",
@@ -186,7 +189,8 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 > }
 > ```
 
-`/api/bot/roro/mentions` 호출 시 입력 예시
+`/api/bot/roro/mentions` 호출 시 
+> 입력 예시
 > ```python
 > {
 >     "postList" = [
@@ -203,8 +207,9 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 >     ]
 > }
 > ```
-응답 예시
-`201`
+> 응답 예시
+> 
+> `201`
 > ```python
 > {
 >   "status": "posted",
@@ -212,7 +217,7 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 >   "contents" : "아직 못먹어봤어요ㅠ"
 > }
 > ``` 
-`400`
+> `400`
 > ```python
 > {
 >     "status": : "invalid_request",
@@ -220,7 +225,7 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 >     "contents" : null
 > }
 > ```
-`500`
+> `500`
 > ```python
 > {
 >     "status": : "internal_server_error",
@@ -229,7 +234,8 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 > }
 > ```
 
-`/api/bot/roro/chats` 호출 시 입력 예시
+`/api/bot/roro/chats` 호출 시 
+> 입력 예시
 > ```python
 > {
 >   "chatId" : 0001,
@@ -237,8 +243,9 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 >   "contents" : "로로야 나 짱배고파",
 > }
 > ```
-응답 예시
-`201`
+> 응답 예시
+> 
+> `201`
 > ```python
 > {
 >   "status": "posted",
@@ -246,7 +253,7 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 >   "contents" : "오랜만에 채팅하네요, astra.ka!"
 > }
 > ``` 
-`400`
+> `400`
 > ```python
 > {
 >     "status": : "invalid_request",
@@ -254,7 +261,7 @@ AI 서버는 백엔드로부터 REST API를 통해 요청을 받아, 각각의 �
 >     "contents" : null
 > }
 > ```
-`500`
+> `500`
 > ```python
 > {
 >     "status": : "internal_server_error",
