@@ -13,7 +13,7 @@ AI 서버는 `/api/v1/summarize`, `/api/bot/roro/posts`, `/api/bot/roro/mentions
 ### 2. API의 입력과 출력 형식 명세
 API는 JSON 형태의 POST 요청을 통해 입력을 받고, JSON 형식의 응답을 반환한다.
 
-- `/api/v1/summarize` 예시
+`/api/v1/summarize` 예시
 
 입력
 
@@ -33,7 +33,7 @@ API는 JSON 형태의 POST 요청을 통해 입력을 받고, JSON 형식의 응
         processing_time=processing_time
     }
 
-- `/api/bot/roro/posts` 예시
+`/api/bot/roro/posts` 예시
 
 입력
 
@@ -63,7 +63,7 @@ API는 JSON 형태의 POST 요청을 통해 입력을 받고, JSON 형식의 응
     ]
 }
 
-- `/api/bot/roro/mentions` 예시
+`/api/bot/roro/mentions` 예시
 
 입력
 
@@ -88,7 +88,7 @@ API는 JSON 형태의 POST 요청을 통해 입력을 받고, JSON 형식의 응
     ]
 }
 
-- `/api/bot/roro/chats` 예시
+`/api/bot/roro/chats` 예시
 
 입력
 
