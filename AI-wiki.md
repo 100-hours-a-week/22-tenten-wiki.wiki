@@ -18,19 +18,19 @@ API는 JSON 형태의 POST 요청을 통해 입력을 받고, JSON 형식의 응
 > 입력
 > ```python
 > {
->     "url": "https://www.youtube.com/watch?v=VIDEO_ID"
+>     "url": str
 > }
 > ```
 > 출력
 > ```python
 > {
->     message="success",
->     data={
->         "summary": summary,
->         "video_id": video_id,
->         "confidence": 0.95
+>     message: str,
+>     data: {
+>         "summary": str,
+>         "video_id": str,
+>         "confidence": float
 >          },
->     processing_time=processing_time
+>     processing_time: float
 > }
 > ```
 
