@@ -11,180 +11,182 @@ AI 서버는 `/api/v1/summaries`, `/api/v1/bot/roro/posts`, `/api/v1/bot/roro/me
 ### 2. API 호출/응답 예시
 `POST /api/v1/summaries` 호출 시 
 > 입력 예시
-> ```python
+> ```json
 > {
 >    "url": "https://www.youtube.com/watch?v=fnCY6ysVkAg"
 > }
 > ```
 > 입력 설명
-> - url: 사용자가 게시글에 첨부한 유투브 링크를 나타내는 문자열
+> - url `string` : 사용자가 게시글에 첨부한 유투브 링크를 나타내는 문자열
 >
 > 응답 예시
 >
 >`201`
-> ```python
->{
+> ```json
+> {
 >      "message": "success",
 >      "data": {
 >        "summary": "• 서울대 교수회가 중고교 통합과 수능 중복 응시를 포함한 교육 개혁안을 발표했습니다.\n• 중등학교 6년제로 학재를 통합하고 초등 6년 과정은 소양 교육, 중등 6년 과정은 기초 교육 및 적성 탐색에 중점을 둬야 한다고 제안했습니다.\n• 학생 선택권을 보장하기 위해 수능 시험을 연간 세 차례 실시하고 최고 점수나 평균 점수를 입시에 반영하는 방안을 제시했습니다。",
 >      }
->}
+> }
 > ```
 >`400`
->```python 
->{
+>```json
+> {
 >      "message": "invalid_request",
->      "data": {
->          "error": "Invalid YouTube URL format"
->       }
->}
+>      "data": null
+> }
 > ```
 >`500`
->```python
->{
+>```json
+> {
 >      "message": "internal_server_error",
->      "data": {
->          "error": "500: 요약 생성 중 오류가 발생했습니다: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download"
->       }
->}
+>      "data": null
+> }
 >```
 > 응답 설명
-> - message: 요청의 상태를 나타내는 문자열
+> - message `string` : 요청의 상태를 나타내는 문자열
 >   - "success": 성공
 >   - "invalid_request": 클라이언트의 잘못된 요청
 >   - "internal_server_error": 서버 내부 오류 
 > - data: 실제 응답 데이터를 포함하는 객체
->   - 성공 시: summary 필드에 요약 내용 포함
->   - 실패 시: error 필드에 에러 메시지 포함
+>   - 성공 시: 
+>     - summary `string` :  요약 내용 반환
+>   - 실패 시: null값 반환
 
 
-`POST /api/bot/roro/posts` 호출 시 
+
+`/api/v1/bot/roro/posts` 호출 시 
 > 입력 예시
-> ```python
+> ```json
 > {
->     "postList" = [
+>     "posts": [
 >         [
->             {"postId" : 0001,
->             "userId" : 1010,
->             "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했대용",
->              },
->             {"postId" : 0002,
->             "userId" : 2020,
->             "contents" : "블루베리맛 후렌치파이? 대박",
->              },
->             {"postId" : 0003,
->             "userId" :3030,
->             "contents" : "1층에서 팔아용",
->              }, 
+>             {
+>                 "postId": 1111,
+>                 "userId": 1010,
+>                 "contents": "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했대용"
+>             },
+>             {
+>                 "postId": 2222,
+>                 "userId": 2020,
+>                 "contents": "블루베리맛 후렌치파이? 대박"
+>             },
+>             {
+>                 "postId": 3333,
+>                 "userId": 3030,
+>                 "contents": "1층에서 팔아용"
+>             }
 >         ],
->         ...(이런식으로 5개의 스레드 리스트)
+>         [
+>             {
+>                 "postId": 1111,
+>                 "userId": 1010,
+>                 "contents": "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했대용"
+>             },
+>             {
+>                 "postId": 2222,
+>                 "userId": 2020,
+>                 "contents": "블루베리맛 후렌치파이? 대박"
+>             },
+>             {
+>                 "postId": 3333,
+>                 "userId": 3030,
+>                 "contents": "1층에서 팔아용"
+>             }
+>         ],
+>         [
+>             {
+>                 "postId": 1111,
+>                 "userId": 1010,
+>                 "contents": "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했대용"
+>             },
+>             {
+>                 "postId": 2222,
+>                 "userId": 2020,
+>                 "contents": "블루베리맛 후렌치파이? 대박"
+>             },
+>             {
+>                 "postId": 3333,
+>                 "userId": 3030,
+>                 "contents": "1층에서 팔아용"
+>             }
+>         ],
+>         [
+>             {
+>                 "postId": 1111,
+>                 "userId": 1010,
+>                 "contents": "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했대용"
+>             },
+>             {
+>                 "postId": 2222,
+>                 "userId": 2020,
+>                 "contents": "블루베리맛 후렌치파이? 대박"
+>             },
+>             {
+>                 "postId": 3333,
+>                 "userId": 3030,
+>                 "contents": "1층에서 팔아용"
+>             }
+>         ],
+>         [
+>             {
+>                 "postId": 1111,
+>                 "userId": 1010,
+>                 "contents": "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했대용"
+>             },
+>             {
+>                 "postId": 2222,
+>                 "userId": 2020,
+>                 "contents": "블루베리맛 후렌치파이? 대박"
+>             },
+>             {
+>                 "postId": 3333,
+>                 "userId": 3030,
+>                 "contents": "1층에서 팔아용"
+>             }
+>         ]
 >     ]
 > }
 > ```
+> 입력 설명
+> - posts `array` : 사용자들이 올린 게시글(스레드) 5개 내용을 담은 배열
+>   - postId `number` : 게시글 id
+>   - userId `number` : 유저의 id
+>   - contents `string` : 해당 게시글의 내용
+>
 > 응답 예시
-> 
-> `201`
-> ```python
+>
+>`201`
+> ```json
 > {
->     "status": : "posted",
+>   "message": "success",
+>   "data": {
 >     "botId": "roro",
->     "contents" : "맛있겠다! 저도 먹고 싶어요"
-> }
-> ``` 
-> `400`
-> ```python
-> {
->     "status": : "invalid_request",
->     "botId": "roro",
->     "contents" : null
+>     "contents" : "오늘 저녁메뉴 추천받습니다"
+>   }
 > }
 > ```
-> `500`
-> ```python
+>`400`
+>```json
 > {
->     "status": : "internal_server_error",
->     "botId": "roro",
->     "contents" : null
+>   "message": "invalid_request",
+>   "data": null
 > }
 > ```
-
-`POST /api/bot/roro/mentions` 호출 시 
-> 입력 예시
-> ```python
+>`500`
+>```json
 > {
->     "postList" = [
->         {
->             "postId" : 0001,
->             "userId" : 1010,
->             "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했는데, 진짜 맛있더라!",
->         },
->         {
->             "postId" : 0002,
->             "userId" : 2020,
->             "contents" : "블루베리맛 후렌치파이? 꿀맛이겠다! 다른 기업과 협업한 건가? 로로도 먹어봤어? @로로",
->         }
->     ]
+>   "message": "internal_server_error",
+>   "data": null
 > }
-> ```
-> 응답 예시
-> 
-> `201`
-> ```python
-> {
->   "status": "posted",
->   "botId": "roro",
->   "contents" : "아직 못먹어봤어요ㅠ"
-> }
-> ``` 
-> `400`
-> ```python
-> {
->     "status": : "invalid_request",
->     "botId": "roro",
->     "contents" : null
-> }
-> ```
-> `500`
-> ```python
-> {
->     "status": "internal_server_error",
->     "botId": "roro",
->     "contents" : null
-> }
-> ```
-
-`POST /api/bot/roro/chats` 호출 시 
-> 입력 예시
-> ```python
-> {
->   "chatId" : 0001,
->   "userId" : 1010,
->   "contents" : "로로야 나 짱배고파",
-> }
-> ```
-> 응답 예시
-> 
-> `201`
-> ```python
-> {
->   "status": "posted",
->   "botId": "roro",
->   "contents" : "오랜만에 채팅하네요, astra.ka!"
-> }
-> ``` 
-> `400`
-> ```python
-> {
->     "status": : "invalid_request",
->     "botId": "roro",
->     "contents" : null
-> }
-> ```
-> `500`
-> ```python
-> {
->     "status": : "internal_server_error",
->     "botId": "roro",
->     "contents" : null
-> }
-> ```
+>```
+> 응답 설명
+> - message `string` : 요청의 상태를 나타내는 문자열
+>   - "success": 성공
+>   - "invalid_request": 클라이언트의 잘못된 요청
+>   - "internal_server_error": 서버 내부 오류 
+> - data: 실제 응답 데이터를 포함하는 객체
+>   - 성공 시: 
+>     - summary `string` :  요약 내용 반환
+>   - 실패 시: null값 반환
