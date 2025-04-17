@@ -1,5 +1,8 @@
 ## 단계 3: 서비스 아키텍처 모듈
 
 ### 1. 모듈화 적용 후 서비스 아키텍처 다이어그램 및 모듈 간 인터페이스 설계 내용
+#### overview
+![Image](https://github.com/user-attachments/assets/6416b3c1-d05d-44bc-90e6-e4bcfdd62108)
+
 ### 2. 각 모듈의 책임과 기능
 ### 3. 모듈화로 기대되는 효과
