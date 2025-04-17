@@ -191,3 +191,122 @@ AI 서버는 `/api/v1/summaries`, `/api/v1/bot/roro/posts`, `/api/v1/bot/roro/me
 >     - botId `string` :  답변하는 봇의 아이디
 >     - contents `string` : 봇의 답변 내용
 >   - 실패 시: null값 반환
+
+
+
+
+`/api/v1/bot/roro/mentions` 호출 시 
+> 입력 예시
+> ```json
+> {
+>     "posts" : [
+>         {
+>             "postId" : 1111,
+>             "userId" : 1010,
+>             "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했는데, 진짜 맛있더라!"
+>         },
+>         {
+>             "postId" : 2222,
+>             "userId" : 2020,
+>             "contents" : "블루베리맛 후렌치파이? 꿀맛이겠다! 다른 기업과 협업한 건가? 로로도 먹어봤어? @로로"
+>         }
+>     ]
+> }
+> ```
+> 입력 설명
+> - posts `array` : 사용자가 소셜봇을 멘션한 해당 게시글(스레드)의 내용을 담은 배열
+>   - postId `number` : 게시글 id
+>   - userId `number` : 유저의 id
+>   - contents `string` : 해당 게시글의 내용
+>
+> 응답 예시
+>
+>`201`
+> ```json
+> {
+>   "message": "success",
+>   "data": {
+>     "botId": "roro",
+>     "contents" : "아직 못먹어봤어요ㅠ"
+>   }
+> }
+> ```
+>`400`
+>```json
+> {
+>   "message": "invalid_request",
+>   "data": null
+> }
+> ```
+>`500`
+>```json
+> {
+>   "message": "internal_server_error",
+>   "data": null
+> }
+>```
+> 응답 설명
+> - message `string` : 요청의 상태를 나타내는 문자열
+>   - "success": 성공
+>   - "invalid_request": 클라이언트의 잘못된 요청
+>   - "internal_server_error": 서버 내부 오류 
+> - data: 실제 응답 데이터를 포함하는 객체
+>   - 성공 시: 
+>     - botId `string` :  답변하는 봇의 아이디
+>     - contents `string` : 봇의 답변 내용
+>   - 실패 시: null값 반환
+
+
+
+
+
+`/api/v1/bot/roro/chats` 호출 시 
+> 입력 예시
+> ```json
+> {
+>   "chatId" : 0001,
+>   "userId" : 1010,
+>   "contents" : "로로야 나 짱배고파",
+> }
+> ```
+> 입력 설명
+> - chatId `number` : 사용자와 소셜봇의 채팅방 id
+> - userId `string` : 사용자의 id
+> - contents `string` : 유저가 보낸 채팅 내용
+>
+> 응답 예시
+>
+>`201`
+> ```json
+> {
+>   "message": "success",
+>   "data": {
+>     "botId": "roro",
+>     "contents" : "오랜만에 채팅하네요, astra.ka! 저도 배고파요ㅠ"
+>   }
+> }
+> ```
+>`400`
+>```json
+> {
+>   "message": "invalid_request",
+>   "data": null
+> }
+> ```
+>`500`
+>```json
+> {
+>   "message": "internal_server_error",
+>   "data": null
+> }
+>```
+> 응답 설명
+> - message `string` : 요청의 상태를 나타내는 문자열
+>   - "success": 성공
+>   - "invalid_request": 클라이언트의 잘못된 요청
+>   - "internal_server_error": 서버 내부 오류 
+> - data: 실제 응답 데이터를 포함하는 객체
+>   - 성공 시: 
+>     - botId `string` :  답변하는 봇의 아이디
+>     - contents `string` : 봇의 답변 내용
+>   - 실패 시: null값 반환
