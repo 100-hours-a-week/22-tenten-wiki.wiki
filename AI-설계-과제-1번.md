@@ -264,9 +264,9 @@ AI 서버는 `/api/v1/summaries`, `/api/v1/bot/roro/posts`, `/api/v1/bot/roro/me
 > 입력 예시
 > ```json
 > {
->   "chatId" : 0001,
+>   "chatId" : 1001,
 >   "userId" : 1010,
->   "contents" : "로로야 나 짱배고파",
+>   "contents" : "로로야 나 짱배고파"
 > }
 > ```
 > 입력 설명
