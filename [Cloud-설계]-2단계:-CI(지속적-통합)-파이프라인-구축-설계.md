@@ -88,7 +88,8 @@
 
 ### 2-2. CI 파이프라인 다이어그램
 
-![ci pipeline drawio (6)](https://github.com/user-attachments/assets/701218dc-6603-4e83-8dbb-e9880e3a2273)
+![ci pipeline drawio (7)](https://github.com/user-attachments/assets/83a2018f-ce70-4577-ade6-73d8bccc2d81)
+
 
 git flow 브랜치 전략을 적용하여 위와 같은 파이프라인을 구성해보았다.
 
