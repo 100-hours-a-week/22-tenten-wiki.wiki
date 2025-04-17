@@ -18,6 +18,9 @@ AI 서버는 `/api/v1/summarize`, `/api/v1/bot/roro/posts`, `/api/v1/bot/roro/me
 >    "url": "https://www.youtube.com/watch?v=fnCY6ysVkAg"
 > }
 > ```
+> 입력 설명
+> - url(String) = 사용자가 게시글에 첨부한 유투브 링크
+>
 > 응답 예시
 >
 >`201`
@@ -26,12 +29,7 @@ AI 서버는 `/api/v1/summarize`, `/api/v1/bot/roro/posts`, `/api/v1/bot/roro/me
 >      "message": "success",
 >      "data": {
 >        "summary": "• 서울대 교수회가 중고교 통합과 수능 중복 응시를 포함한 교육 개혁안을 발표했습니다.\n• 중등학교 6년제로 학재를 통합하고 초등 6년 과정은 소양 교육, 중등 6년 과정은 기초 교육 및 적성 탐색에 중점을 둬야 한다고 제안했습니다.\n• 학생 선택권을 보장하기 위해 수능 시험을 연간 세 차례 실시하고 최고 점수나 평균 점수를 입시에 반영하는 방안을 제시했습니다。",
->        "video_id": "fnCY6ysVkAg",
->        "confidence": 0.95
->      },
->      "processing_time": 34.06225824356079,
->      "video_id_extraction_time": 0.000010967254638671875,
->      "transcript_extraction_time": 1.0393290519714355
+>      }
 >}
 > ```
 >`400`
@@ -39,23 +37,28 @@ AI 서버는 `/api/v1/summarize`, `/api/v1/bot/roro/posts`, `/api/v1/bot/roro/me
 >{
 >      "message": "invalid_request",
 >      "data": {
->        "error": "Invalid YouTube URL",
->      },
->      "processing_time": 0.0004398822784423828,
->      "video_id_extraction_time": 0.0004379749298095703,
->      "transcript_extraction_time": 0
+>          "error": "Invalid YouTube URL format"
+>       }
 >}
 > ```
 >`500`
 >```python
 >{
 >      "message": "internal_server_error",
->      "data": null,
->      "processing_time": 1.0266060829162598,
->      "video_id_extraction_time": 0.00022792816162109375,
->      "transcript_extraction_time": 0
+>      "data": {
+>          "error": "500: 요약 생성 중 오류가 발생했습니다: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download"
+>       }
 >}
 >```
+> 응답 설명
+> - message: 요청의 상태를 나타내는 문자열
+>   - "success": 성공
+>   - "invalid_request": 클라이언트의 잘못된 요청
+>   - "internal_server_error": 서버 내부 오류 
+> - data: 실제 응답 데이터를 포함하는 객체
+>   - 성공 시: summary 필드에 요약 내용 포함
+>   - 실패 시: error 필드에 에러 메시지 포함
+
 
 `POST /api/bot/roro/posts` 호출 시 
 > 입력 예시
