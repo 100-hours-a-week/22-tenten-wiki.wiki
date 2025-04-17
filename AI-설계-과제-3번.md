@@ -7,5 +7,8 @@
 #### module 1 : 유투브 요약
 ![Image](https://github.com/user-attachments/assets/3a5f1e8c-0e2f-4fcf-88d5-7cf217cb8d75)
 
+#### module 2 : 소셜봇
+![Image](https://github.com/user-attachments/assets/1602dc8d-e5d5-4685-b9d1-45ff532d2a55)
+
 ### 2. 각 모듈의 책임과 기능
 ### 3. 모듈화로 기대되는 효과
