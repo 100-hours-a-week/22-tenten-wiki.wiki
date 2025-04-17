@@ -5,7 +5,7 @@
 ![Image](https://github.com/user-attachments/assets/6416b3c1-d05d-44bc-90e6-e4bcfdd62108)
 
 #### module 1 : 유투브 요약
-![Image](https://github.com/user-attachments/assets/3a5f1e8c-0e2f-4fcf-88d5-7cf217cb8d75)
+![Image](https://github.com/user-attachments/assets/5662596b-f0e2-49ed-9fcd-f2aeacbf7ca8)
 
 #### module 2 : 소셜봇
 ![Image](https://github.com/user-attachments/assets/1602dc8d-e5d5-4685-b9d1-45ff532d2a55)
