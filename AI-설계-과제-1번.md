@@ -188,5 +188,6 @@ AI 서버는 `/api/v1/summaries`, `/api/v1/bot/roro/posts`, `/api/v1/bot/roro/me
 >   - "internal_server_error": 서버 내부 오류 
 > - data: 실제 응답 데이터를 포함하는 객체
 >   - 성공 시: 
->     - summary `string` :  요약 내용 반환
+>     - botId `string` :  답변하는 봇의 아이디
+>     - contents `string` : 봇의 답변 내용
 >   - 실패 시: null값 반환
