@@ -1,15 +1,15 @@
 ## 단계 1: 모델 API 설계
 
 ### 1. API 엔드포인트 목록과 기능 설명
-AI 서버는 `/api/v1/summarize`, `/api/v1/bot/roro/posts`, `/api/v1/bot/roro/mentions`, `/api/v1/bot/roro/chats` 이렇게 네 가지의 엔드포인트를 제공한다.
+AI 서버는 `/api/v1/summaries`, `/api/v1/bot/roro/posts`, `/api/v1/bot/roro/mentions`, `/api/v1/bot/roro/chats` 이렇게 네 가지의 엔드포인트를 제공한다.
 
-- `/api/v1/summarize` 는 유투브 영상 링크를 입력받아 해당 유투브 동영상을 요약해주는 기능이다.
+- `/api/v1/summaries` 는 유투브 영상 링크를 입력받아 해당 유투브 동영상을 요약해주는 기능이다.
 - `/api/v1/bot/roro/posts`는 소셜봇 roro가 트리거(전체 사용자들이 작성한 게시글 5개 마다)에 반응하여 게시물을 제공한다.
 - `/api/v1/bot/roro/mentions` 는 소셜봇 roro가 트리거(멘션으로 소셜봇 roro를 부르는 경우)에 반응하여 답글을 제공한다. 
 - `/api/v1/bot/roro/chats`는 소셜봇 roro가 트리거(소셜봇 roro에게 dm을 보냈을 경우)에 반응하여 채팅 답변을 제공한다.
 
 ### 2. API 호출/응답 예시
-`POST /api/v1/summarize` 호출 시 
+`POST /api/v1/summaries` 호출 시 
 > 입력 예시
 > ```python
 > {
