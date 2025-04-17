@@ -19,7 +19,7 @@ AI 서버는 `/api/v1/summarize`, `/api/v1/bot/roro/posts`, `/api/v1/bot/roro/me
 > }
 > ```
 > 입력 설명
-> - url(String) = 사용자가 게시글에 첨부한 유투브 링크
+> - url: 사용자가 게시글에 첨부한 유투브 링크를 나타내는 문자열
 >
 > 응답 예시
 >
