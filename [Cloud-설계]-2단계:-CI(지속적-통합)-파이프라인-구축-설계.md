@@ -334,19 +334,18 @@ jobs:
           name: backend-jar
           path: backend/build/libs/*.jar
 
-  # ✅ 9. Slack Notify on Failure
+  # ✅ 9. Discord Notify on Failure
   notify-on-fail:
     if: failure()
     runs-on: ubuntu-latest
     steps:
       - name: Discord Notification (on failure)
-			  if: failure()
-			  run: |
-			    curl -H "Content-Type: application/json" \
-			         -X POST \
-			         -d '{
-           "content": "🚨 **CI 실패 알림**\n브랜치: `${{ github.ref_name }}`\n워크플로우: `${{ github.workflow }}`\n확인이 필요합니다. 🔍"
-         }' \
-         ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          curl -H "Content-Type: application/json" \
+               -X POST \
+               -d '{
+                 "content": "🚨 **CI 실패 알림**\n브랜치: `${{ github.ref_name }}`\n워크플로우: `${{ github.workflow }}`\n확인이 필요합니다. 🔍"
+               }' \
+               ${{ secrets.DISCORD_WEBHOOK_URL }}
 
 ```
