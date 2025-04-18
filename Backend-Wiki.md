@@ -118,7 +118,7 @@ deploy |
 <br />
 
 ## ERD
-[ERD URL] https://www.erdcloud.com/d/excDKgBcWhvuCH37H
+[ERD URL] https://www.erdcloud.com/d/FN49p8pDBmZTZjC9b
 
 <br />
 
