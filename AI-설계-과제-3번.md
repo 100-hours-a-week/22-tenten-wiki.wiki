@@ -8,7 +8,7 @@
 <p align="center"><img width="490" alt="Image" src="https://github.com/user-attachments/assets/100ce2f3-f78c-432d-a580-ea3b37f21d17" /></p>
 
 #### module 2 : 소셜봇
-![Image](https://github.com/user-attachments/assets/1602dc8d-e5d5-4685-b9d1-45ff532d2a55)
+![Image](https://github.com/user-attachments/assets/35258066-c35f-40b5-920d-e091fcfe5d58)
 
 ### 2. 각 모듈의 책임과 기능
 ### 3. 모듈화로 기대되는 효과
