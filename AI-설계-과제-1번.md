@@ -33,7 +33,31 @@ AI 서버는 `/api/v1/summaries`, `/api/v1/bot/roro/posts`, `/api/v1/bot/roro/me
 >`400`
 >```json
 > {
->      "message": "invalid_request",
+>      "message": "Invalid YouTube URL format",
+>      "data": null
+> }
+> ```
+>```json
+> {
+>      "message": "Failed to extract transcript: No transcript found",
+>      "data": null
+> }
+> ```
+>```json
+> {
+>      "message": "Failed to extract transcript: No transcript available in supported languages (ko, en)",
+>      "data": null
+> }
+> ```
+>```json
+> {
+>      "message": "Failed to extract transcript: Video is private",
+>      "data": null
+> }
+> ```
+>```json
+> {
+>      "message": "Failed to extract transcript: Video does not exist",
 >      "data": null
 > }
 > ```
@@ -44,11 +68,25 @@ AI 서버는 `/api/v1/summaries`, `/api/v1/bot/roro/posts`, `/api/v1/bot/roro/me
 >      "data": null
 > }
 >```
+>```json
+> {
+>      "message": "Failed to generate summary: Model error",
+>      "data": null
+> }
+>```
 > 응답 설명
 > - message `string` : 요청의 상태를 나타내는 문자열
->   - "success": 성공
->   - "invalid_request": 클라이언트의 잘못된 요청
->   - "internal_server_error": 서버 내부 오류 
+>   - 201
+>     - "success"(201): 성공
+>   - 400
+>     - "Invalid YouTube URL format"(400): 잘못된 URL 형식
+>     - "Failed to extract transcript: No transcript found"(400): 자막 추출 실패
+>     - "Failed to extract transcript: No transcript available in supported languages (ko, en)"(400): 자막 언어 지원 안됨
+>     - "Failed to extract transcript: Video is private"(400): 비공개 동영상
+>     - "Failed to extract transcript: Video does not exist"(400): 존재하지 않는 동영상
+>   - 500
+>     - "internal_server_error"(500): 서버 내부 오류 
+>     - "Failed to generate summary: Model error"(500): 요약 생성 실패
 > - data: 실제 응답 데이터를 포함하는 객체
 >   - 성공 시: 
 >     - summary `string` :  요약 내용 반환
