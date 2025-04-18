@@ -26,46 +26,26 @@
 
 | 항목 | 월간 비용 추정  |
 | --- | --- |
-| 프론트/백/DB 
-t3.medium
-(CPU 2, RAM 4GiB) | $37.96 
-($0.047/h) |
-| AI 서버 
-g4dn.2xlarge
-(GPU 1, CPU 8, RAM 32GiB)
- | $675.25
-($0.925/h) |
+| 프론트/백/DB<br>t3.medium<br>(CPU 2, RAM 4GiB) | $37.96 <br>($0.047/h) |
+| AI 서버 <br>g4dn.2xlarge<br>(GPU 1, CPU 8, RAM 32GiB) | $675.25<br>($0.925/h) |
 | **총합** | $713.21 |
 1. 모든 구성 GCP 사용시
 
 | 항목 | 월간 비용 추정  |
 | --- | --- |
-| 프론트/백/DB 
-e2-standard-2
-(CPU 2, RAM 8GiB) | $64.05 
-($0.088/h) |
-| AI 서버 
-n1-standard-2 
-(CPU 2, RAM 8GiB)
-+ T4(16GiB) 2개  | $441 
-($0.604/h) |
+| 프론트/백/DB <br>e2-standard-2<br>(CPU 2, RAM 8GiB) | $64.05 <br>($0.088/h) |
+| AI 서버 <br>n1-standard-2 <br>(CPU 2, RAM 8GiB)<br>+ T4(16GiB) 2개  | $441 <br>($0.604/h) |
 | **총합** | **₩505.05** |
 | **-$300 크레딧** | **$205.05** |
 1. AI 서버만 GCP로 분리 시
 
 | 항목 | 월간 비용 추정 (730시간 기준) |
 | --- | --- |
-| 프론트/백/DB 
-t3.medium
-(CPU 2, RAM 4GiB) | $37.96 
-($0.047/h) |
-| AI 서버 
-n1-standard-2 
-(CPU 2, RAM 8GiB)
-+ T4(16GiB) 2개  | $441 
-($0.604/h) |
+| 프론트/백/DB <br>t3.medium<br>(CPU 2, RAM 4GiB) | $37.96 ($0.047/h) |
+| AI 서버 <br>n1-standard-2 <br>(CPU 2, RAM 8GiB)<br>+ T4(16GiB) 2개  | $441 ($0.604/h) |
 | **총합** | $478.96 |
 | **-$300 크레딧** | **$178.96** |
+
 
 결론
 
