@@ -161,8 +161,6 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
 | `500` | `"internal_server_error"` | 서버 내부 오류 |
 |  | `"Failed to generate summary: Model error"` | 요약 생성 실패 |
 
----
-
 ### 📌 `data (object)` : 실제 응답 데이터를 포함하는 객체
 
 | 상태 코드 | 데이터 구조 | 설명 |
@@ -170,8 +168,12 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
 | `201` | `summary (string)` | 요약 내용 |
 | `400, 500` | `null` | 실패로 인한 데이터 없음 |
 
+---
 
-`/api/v1/bot/roro/posts` 호출 시 
+### 2.2. `POST /api/v1/bot/roro/posts`
+
+- **호출 시**
+
 > 입력 예시
 > ```json
 > {
@@ -307,10 +309,10 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
 >     - contents `string` : 봇의 답변 내용
 >   - 실패 시: null값 반환
 
+### 2.3. `POST /api/v1/bot/roro/mentions`
 
+- **호출 시**
 
-
-`/api/v1/bot/roro/mentions` 호출 시 
 > 입력 예시
 > ```json
 > {
@@ -372,10 +374,10 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
 >   - 실패 시: null값 반환
 
 
+### 2.4. `POST /api/v1/bot/roro/chats`
 
+- **호출 시**
 
-
-`/api/v1/bot/roro/chats` 호출 시 
 > 입력 예시
 > ```json
 > {
