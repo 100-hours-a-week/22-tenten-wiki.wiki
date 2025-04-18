@@ -8,4 +8,4 @@
 <h3><a href="https://github.com/100-hours-a-week/22-tenten-wiki/wiki/%5BCloud-%EC%84%A4%EA%B3%84%5D-2%EB%8B%A8%EA%B3%84:-CI(%EC%A7%80%EC%86%8D%EC%A0%81-%ED%86%B5%ED%95%A9)-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95-%EC%84%A4%EA%B3%84">2단계: CI(지속적 통합) 파이프라인 구축 설계</a></h1>
 
 
-<h3>3단계: CD(지속적 배포) 파이프라인 구축 설계</h1>
+<h3><a href="https://github.com/100-hours-a-week/22-tenten-wiki/wiki/%5BCloud-%EC%84%A4%EA%B3%84%5D-3%EB%8B%A8%EA%B3%84:-CD(%EC%A7%80%EC%86%8D%EC%A0%81-%EB%B0%B0%ED%8F%AC)-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95-%EC%84%A4%EA%B3%84">3단계: CD(지속적 배포) 파이프라인 구축 설계</a></h1>
