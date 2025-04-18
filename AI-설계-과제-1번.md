@@ -40,7 +40,7 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 요청 처리 결과 메시지 ("success")
+            - `message` (string): 요청 처리 결과 메시지 
             - `data` (object): 실제 응답 데이터
                 - `summary` (string): 요약된 텍스트 내용        
         > 
@@ -55,7 +55,7 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 오류 메시지 ("Invalid YouTube URL format")
+            - `message` (string): 오류 메시지 
             - `data` (null): 응답 데이터 없음
         > 
     - **❌ 400 (잘못된 요청) - 자막 없음**
@@ -69,7 +69,7 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 오류 메시지 ("Failed to extract transcript: No transcript found")
+            - `message` (string): 오류 메시지 
             - `data` (null): 응답 데이터 없음
         > 
     - **❌ 400 (잘못된 요청) - 지원하지 않는 자막 언어**
@@ -83,7 +83,7 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 오류 메시지 ("Failed to extract transcript: No transcript available in supported languages (ko, en)")
+            - `message` (string): 오류 메시지 
             - `data` (null): 응답 데이터 없음
         
         > 
@@ -98,7 +98,7 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 오류 메시지 ("Failed to extract transcript: Video is private")
+            - `message` (string): 오류 메시지 
             - `data` (null): 응답 데이터 없음        
         > 
     - **❌ 400 (잘못된 요청) - 존재하지 않는 동영상**
@@ -112,7 +112,7 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 오류 메시지 ("Failed to extract transcript: Video does not exist")
+            - `message` (string): 오류 메시지 
             - `data` (null): 응답 데이터 없음        
         > 
     - **🚨 500 (서버 오류) - 내부 서버 오류**
@@ -126,7 +126,7 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 오류 메시지 ("internal_server_error")
+            - `message` (string): 오류 메시지 
             - `data` (null): 응답 데이터 없음        
         > 
     - **🚨 500 (서버 오류) - 모델 오류**
@@ -140,7 +140,7 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 오류 메시지 ("Failed to generate summary: Model error")
+            - `message` (string): 오류 메시지 
             - `data` (null): 응답 데이터 없음        
         > 
 
