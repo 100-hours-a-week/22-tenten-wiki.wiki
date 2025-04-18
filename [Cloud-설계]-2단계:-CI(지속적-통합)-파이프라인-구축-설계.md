@@ -2,9 +2,12 @@
 
 ## 1-1. CI 도입의 필요성
 
- CI는 Continuous Integration(지속적 통합)의 약자로, 소프트웨어 개발에서 새로운 코드 변경 사항을 정기적으로 통합하고 자동화된 빌드 및 테스트를 통해 문제를 조기에 발견하는 개발 방법론이다. 
+ CI는 Continuous Integration(지속적 통합)의 약자로, 
+소프트웨어 개발에서 새로운 코드 변경 사항을 정기적으로 통합하고 자동화된 빌드 및 테스트를 통해 문제를 조기에 발견하는 개발 방법론이다. 
 
- 현재 우리 프로젝트에서는 부트캠프 수강생 전용 커뮤니티 서비스를 개발 중이며, **Spring Boot(백엔드)**, **React(프론트엔드)**, **FastAPI 기반 AI 모듈** 등 **다양한 기술 스택**이 혼합된 구조로 구성되어 있다. 각 모듈은 **1~2명의 개발자가 병렬로 작업 중**이며, 이는 코드 변경이 각기 다른 리포지토리와 브랜치에서 동시에 발생하고 있다는 것을 의미한다.
+ 현재 우리 프로젝트에서는 부트캠프 수강생 전용 커뮤니티 서비스를 개발 중이며, 
+**Spring Boot(백엔드)**, **React(프론트엔드)**, **FastAPI 기반 AI 모듈** 등 **다양한 기술 스택**이 혼합된 구조로 구성되어 있다. 
+각 모듈은 **1~2명의 개발자가 병렬로 작업 중**이며, 이는 코드 변경이 각기 다른 리포지토리와 브랜치에서 동시에 발생하고 있다는 것을 의미한다.
 
 ▫️ 코드 통합 시점 문제 발견
 
@@ -42,7 +45,7 @@
 | **파이프라인 작성 및 유연성** | Groovy 기반, 조건/반복 등 고급 로직 구현 가능 | YAML 기반, 선형 구조 중심 | YAML 기반, GitLab 전용 키워드 다수 |
 | **플러그인 및 확장성** | 방대한 플러그인 지원 (GPU, Terraform 등) | GitHub Marketplace 통한 일부 확장 가능 | GitLab 기능 내장 중심, 플러그인 적음 |
 | **실행 환경 제어** | 전용 노드 구성 가능 (GPU 서버 지정 등 세분화 가능) | 기본 Runner 사용, 세분화 시 self-hosted 필요 | Runner 직접 구성 필요 |
-| 비용 | Jenkins 자체는 무료이지만, 별도 서버 비용 + 유지보수 인건비 발생 | 퍼블릭 저장소는 무료 사용 가능 | GitLab.com에서 무료 tier 제공 (400 CI 분/월), 자체 호스팅 시 별도 서버 필요 |
+| 비용 | Jenkins 자체는 무료이지만, 별도 서버 비용 + 유지보수 인건비 발생 | 퍼블릭 저장소는 무료 사용 가능 (2,000분/월 기준), 초과 시 요금 발생 | GitLab.com에서 무료 tier 제공 (400 CI 분/월), 자체 호스팅 시 별도 서버 필요 |
 | **우리 프로젝트와의 적합도** | 확장기(GPU, 멀티환경, IaC 자동화)에 적합 | 초기 개발 구조에 최적, 퍼블릭 GitHub 기반과 자연스러운 연동 | GitLab 이전 필요, 현재 구조와는 거리 있음 |
 
 ### **GitHub Actions** 채택
@@ -51,7 +54,7 @@
 
 1. **GitHub 기반 개발 환경과의 자연스러운 통합**
 
-- 현재 모든 코드 저장소는 **GitHub 퍼블릭 저장소**로 관리되고 있음
+- 현재 본 프로젝트의 모든 코드는 **GitHub 퍼블릭 저장소**로 관리되고 있음
 - GitHub Actions는 별도의 설정이나 외부 도구 연동 없이, **GitHub 저장소와 즉시 연동 가능**하여
     
     CI 파이프라인을 빠르게 구성할 수 있음
@@ -66,11 +69,9 @@
 
 3. **현재 기술 스택과의 호환성과 충분한 기능성**
 
-- GitHub Actions는 Java, Next.js, Python 등 **우리 프로젝트의 주요 기술 스택을 공식적으로 지원**하고,
-    
-    `setup-java`, `setup-node`, `setup-python` 등 기본적인 액션 풍부
-    
-- Unit Test, Lint, build, artifact 업로드, Slack 알림까지 **CI의 주요 단계들을 구성하는 데 충분한 기능 제공**
+- GitHub Actions는 Java, Next.js, Python 등 본 **프로젝트의 주요 기술 스택 공식적으로 지원**
+- Unit Test, Lint, build, artifact 업로드,  Discord 알림 등
+**CI의 주요 단계들을 구성하는 데 충분한 기능 제공**
 
 # 2. CI 파이프라인 다이어그램
 
@@ -87,9 +88,7 @@
 ```
 
 ### 2-2. CI 파이프라인 다이어그램
-
-![ci pipeline drawio (8)](https://github.com/user-attachments/assets/4b6add71-c106-49d9-9ced-6f74ac0484dc)
-
+<img width="651" alt="CI Pipeline" src="https://github.com/user-attachments/assets/ee3d35fe-4c2b-494e-9158-534af355fbaf" />
 
 git flow 브랜치 전략을 적용하여 위와 같은 파이프라인을 구성해보았다.
 
@@ -160,7 +159,7 @@ git flow 브랜치 전략을 적용하여 위와 같은 파이프라인을 구�
 | **CI 도구** | GitHub Actions |
 | **배포 도구** | GitHub Actions artifact 사용 후 수동/스크립트 배포 |
 | **브랜치 전략** | Git Flow |
-| **알림** | Slack Webhook 연동으로 테스트 실패 시 알림 |
+| **알림** | Discord 연동으로 테스트 실패 시 알림 |
 | **조건** | 모든 단계 실패 시 merge 차단 (Required checks) |
 
 ### 3-2. 파이프라인 단계 요약
@@ -340,12 +339,14 @@ jobs:
     if: failure()
     runs-on: ubuntu-latest
     steps:
-      - name: Slack Notification (on failure)
-        uses: slackapi/slack-github-action@v1.24.0
-        with:
-          payload: |
-            {
-              "text": "❌ *CI 실패* | 브랜치: `${{ github.ref_name }}` | 워크플로우: `${{ github.workflow }}`"
-            }
+      - name: Discord Notification (on failure)
+			  if: failure()
+			  run: |
+			    curl -H "Content-Type: application/json" \
+			         -X POST \
+			         -d '{
+           "content": "🚨 **CI 실패 알림**\n브랜치: `${{ github.ref_name }}`\n워크플로우: `${{ github.workflow }}`\n확인이 필요합니다. 🔍"
+         }' \
+         ${{ secrets.DISCORD_WEBHOOK_URL }}
 
 ```
