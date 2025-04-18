@@ -19,7 +19,7 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
     
     ```json
     {
-       "url": "[<https://www.youtube.com/watch?v=fnCY6ysVkAg>](<https://www.youtube.com/watch?v=fnCY6ysVkAg>)"
+       "url": "https://www.youtube.com/watch?v=fnCY6ysVkAg"
     }
     
     ```
