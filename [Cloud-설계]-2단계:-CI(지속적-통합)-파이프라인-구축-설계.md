@@ -88,7 +88,8 @@
 ```
 
 ### 2-2. CI 파이프라인 다이어그램
-<img width="651" alt="CI Pipeline" src="https://github.com/user-attachments/assets/ee3d35fe-4c2b-494e-9158-534af355fbaf" />
+
+<img width="725" alt="ci pipeline" src="https://github.com/user-attachments/assets/2af985bb-80ee-448e-871f-8cf32410afa8" />
 
 git flow 브랜치 전략을 적용하여 위와 같은 파이프라인을 구성해보았다.
 
