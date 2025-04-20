@@ -18,15 +18,15 @@
 이름 | 기간 | 담당자 | 현황
 -- | -- | -- | --
 [ALL] 화면설계서 & 기능정의서 컨펌 | 2025.04.14 | hazel, marcello, daisy, rick, astra, dobby | 완료
-[CLOUD] 수작업 배포 아키텍처 다이어그램 작성 | 2025.04.14 | hazel, marcello | 진행 중
-[CLOUD] 배포 절차 설명서 작성 | 2025.04.14 | hazel, marcello | 진행 중
-[CLOUD] 수작업 배포 방식 도입 배경 및 한계 분석 | 2025.04.14 | hazel, marcello | 진행 중
-[CLOUD] CI 파이프라인 다이어그램 작성 | 2025.04.15 | hazel, marcello | 진행 중
-[CLOUD] CI 설계 문서 작성 | 2025.04.15 | hazel, marcello | 진행 중
-[CLOUD] CI 설정 및 스크립트 명세 작성 | 2025.04.15 | hazel, marcello | 진행 중
-[CLOUD] CD 파이프라인 다이어그램 작성 | 2025.04.16 | hazel, marcello | 진행 중
-[CLOUD] CD 설계 문서 작성 | 2025.04.16 | hazel, marcello | 진행 중
-[CLOUD] CD 설정 및 스크립트 명세 작성 | 2025.04.16 | hazel, marcello | 진행 중
+[CLOUD] 수작업 배포 아키텍처 다이어그램 작성 | 2025.04.14 | hazel, marcello | 1차 컨펌 완료
+[CLOUD] 배포 절차 설명서 작성 | 2025.04.14 | hazel, marcello | 1차 컨펌 완료
+[CLOUD] 수작업 배포 방식 도입 배경 및 한계 분석 | 2025.04.14 | hazel, marcello | 1차 컨펌 완료
+[CLOUD] CI 파이프라인 다이어그램 작성 | 2025.04.15 | hazel, marcello | 1차 컨펌 완료
+[CLOUD] CI 설계 문서 작성 | 2025.04.15 | hazel, marcello | 1차 컨펌 완료
+[CLOUD] CI 설정 및 스크립트 명세 작성 | 2025.04.15 | hazel, marcello | 1차 컨펌 완료
+[CLOUD] CD 파이프라인 다이어그램 작성 | 2025.04.16 | hazel, marcello | 1차 컨펌 완료
+[CLOUD] CD 설계 문서 작성 | 2025.04.16 | hazel, marcello | 1차 컨펌 완료
+[CLOUD] CD 설정 및 스크립트 명세 작성 | 2025.04.16 | hazel, marcello | 1차 컨펌 완료
 [CLOUD] 클라우드 아키텍쳐 설계 및 비용 산정(1~4차 배포) | 2025.04.17 ~ 2024.04.18 | hazel, marcello | 진행 중
 [BE] ERD설계&테이블 정의서 작성 | 2025.04.14 | rick | 
 [BE] API 명세서 작성 | 2025.04.15~2025.04.17 | rick |
