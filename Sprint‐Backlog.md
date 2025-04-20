@@ -18,16 +18,12 @@
 이름 | 기간 | 담당자 | 현황
 -- | -- | -- | --
 [ALL] 화면설계서 & 기능정의서 컨펌 | 2025.04.14 | hazel, marcello, daisy, rick, astra, dobby | 완료
-[CLOUD] 수작업 배포 아키텍처 다이어그램 작성 | 2025.04.14 | hazel, marcello | 1차 컨펌 완료
-[CLOUD] 배포 절차 설명서 작성 | 2025.04.14 | hazel, marcello | 1차 컨펌 완료
-[CLOUD] 수작업 배포 방식 도입 배경 및 한계 분석 | 2025.04.14 | hazel, marcello | 1차 컨펌 완료
-[CLOUD] CI 파이프라인 다이어그램 작성 | 2025.04.15 | hazel, marcello | 1차 컨펌 완료
-[CLOUD] CI 설계 문서 작성 | 2025.04.15 | hazel, marcello | 1차 컨펌 완료
-[CLOUD] CI 설정 및 스크립트 명세 작성 | 2025.04.15 | hazel, marcello | 1차 컨펌 완료
-[CLOUD] CD 파이프라인 다이어그램 작성 | 2025.04.16 | hazel, marcello | 1차 컨펌 완료
-[CLOUD] CD 설계 문서 작성 | 2025.04.16 | hazel, marcello | 1차 컨펌 완료
-[CLOUD] CD 설정 및 스크립트 명세 작성 | 2025.04.16 | hazel, marcello | 1차 컨펌 완료
-[CLOUD] 클라우드 아키텍쳐 설계 및 비용 산정(1~4차 배포) | 2025.04.17 ~ 2024.04.18 | hazel, marcello | 진행 중
+[CLOUD] 1단계: Big Bang 방식 수작업 배포 설계 | 2025.04.14 ~ 2025.04.18 | marcello | 1차 컨펌 완료
+[CLOUD] 2단계: CI(지속적 통합) 파이프라인 구축 설계 | 2025.04.14 ~ 2025.04.18 | hazel | 1차 컨펌 완료
+[CLOUD] 3단계: CD(지속적 배포) 파이프라인 구축 | 2025.04.14 ~ 2025.04.18 | hazel, marcello | 1차 컨펌 완료
+[CLOUD] 4단계: Docker 컨테이너화 배포 | 2025.04.21 ~ 2025.04.25 | hazel, marcello | 
+[CLOUD] 5단계: Kubeadm 오케스트레이션 | 2025.04.21 ~ 2025.04.25 | hazel, marcello | 
+[CLOUD] 6단계: Kubernetes(AWS ECS or EKS)기반 배포 자동화 | 2025.04.21 ~ 2025.04.25 | hazel, marcello | 
 [BE] ERD설계&테이블 정의서 작성 | 2025.04.14 | rick | 
 [BE] API 명세서 작성 | 2025.04.15~2025.04.17 | rick |
 [FE] 기술 검토/선정 및 문서 작성 | 2025.04.17 ~ 2025.04.18 | daisy | 진행 중 
