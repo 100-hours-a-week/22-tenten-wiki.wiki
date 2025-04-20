@@ -47,7 +47,7 @@
 [AI] 모듈화 설계안 도출 (초안 다이어그램 포함) | 2025.04.17 ~ 2025.04.23 | astra, dobby | 진행 중
 [AI] 아키텍처 다이어그램 확정 및 API 연동 구조 정의 | 2025.04.17 ~ 2025.04.23 | astra, dobby | 진행 중
 [AI] 성능 결과 정리 | 2025.04.18 ~ 2025.04.23 | astra, dobby | 진행 중
-[AI] LangChain 기반 멀티스텝 AI 구현 검토 | 2025.04.20 ~ 2025.04.21 | astra, dobby | 진행 중
+[AI] LangChain 기반 멀티스텝 AI 구현 검토 | 2025.04.21 ~ 2025.04.22 | astra, dobby | 진행 중
 [AI] RAG (Retrieval Augmented Generation) 적용 설계 | 2025.04.21 ~ 2025.04.22 | astra, dobby |
 [AI] MCP (모델 컨텍스트 프로토콜) 활용 설계 | 2025.04.22 ~ 2025.04.23 | astra, dobby |
 [AI] 서비스 인프라 확장성과 모니터링 설계 | 2025.04.23 ~ 2025.04.24 | astra, dobby |
