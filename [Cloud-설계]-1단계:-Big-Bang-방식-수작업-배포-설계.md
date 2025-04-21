@@ -219,7 +219,8 @@ nginx
 | --- | --- |
 | marcello.lee(이정민) | 프론트 담당/ AI 담당 |
 
-    - Dev 배포 체크리스트
+
+- Dev 배포 체크리스트
 - [ ]  EC2/GCE 접속 전 상태 확인
     
     `ssh ubuntu@<dev-EC2-IP>` / `ssh ubuntu@<dev-GCE-IP>`
@@ -238,7 +239,8 @@ nginx
     - `tail -f spring.log`
 
 
-    Prod 배포 체크리스트
+- Prod 배포 체크리스트
+
 - [ ]  EC2/GCE 접속 전 상태 확인
     
     `ssh ubuntu@<prod-EC2-IP>` / `ssh ubuntu@<prod-GCE-IP>`
