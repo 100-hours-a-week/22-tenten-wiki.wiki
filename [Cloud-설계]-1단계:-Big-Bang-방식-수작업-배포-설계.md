@@ -62,7 +62,7 @@ nginx
 /etc/nginx/sites-available/default 
 
 [AWS EC2]
-  ├── Nginx (80) 포트 포워딩
+  ├── Nginx (80) 리버스 프록
   │   ├── /               → Next.js (prod)      → localhost:3000
   │   ├── /dev            → Next.js (dev)       → localhost:3001
   │   ├── /api            → Spring Boot (prod)  → localhost:8080
@@ -77,7 +77,8 @@ nginx
   ├── FastAPI (prod model)   → port 5000
   └── FastAPI (dev model)    → port 5001
 ```
-![0417 drawio](https://github.com/user-attachments/assets/f4306fca-5eb9-4353-9791-314bde9116c9)
+![0421 drawio](https://github.com/user-attachments/assets/74d67cce-f4e1-428c-aa4a-fe3d0f5a65ac)
+
 
 
 
@@ -88,6 +89,128 @@ nginx
     - 포트: EC2 80/22/443 열기, GCE 5000 방화벽 허용
     - FastAPI 서버 URL을 Spring에서 접근 가능하도록 환경변수 설정
     - DB 등 외부 의존 서비스 사전 연결 확인
+    - dev, prod 프레임워크에서 분리하기
+- dev, prod 프레임 워크에서 분리하기
+    
+    ### BE(Spring) application.yml 설정
+    
+    `application.yml`
+    
+    ```yaml
+    spring:
+      profiles:
+        active: dev  # 기본 실행 환경 (필요 시 삭제)
+    
+    ---
+    spring:
+      profiles: dev
+      datasource:
+        url: jdbc:mysql://localhost:3306/myapp_dev
+        username: root
+        password: devpass
+      server:
+        port: 8081
+    
+    ---
+    spring:
+      profiles: prod
+      datasource:
+        url: jdbc:mysql://localhost:3306/myapp_prod
+        username: root
+        password: prodpass
+      server:
+        port: 8080
+    
+    ```
+    
+    ### 실행 방법
+    
+    ```bash
+    
+    # dev
+    java -jar -Dspring.profiles.active=dev app.jar
+    
+    # prod
+    java -jar -Dspring.profiles.active=prod app.jar
+    ```
+    
+    ---
+    
+    ## 2. FE(**Next.js) 환경 설정**
+    
+    ### `.env.local`, `.env.production`
+    
+    ```
+    dotenv
+    
+    # .env.local (개발 환경)
+    NEXT_PUBLIC_API_URL=http://localhost:8081/dev-api
+    NEXT_PUBLIC_AI_URL=http://<GCE-IP>:5001/dev-ai
+    
+    # .env.production (운영 환경)
+    NEXT_PUBLIC_API_URL=https://yourdomain.com/api
+    NEXT_PUBLIC_AI_URL=https://yourdomain.com/ai
+    ```
+    
+    > NEXT_PUBLIC_으로 시작하면 클라이언트에서도 사용 가능
+    > 
+    
+    ### 실행 방법
+    
+    ```bash
+    # dev
+    npm run dev  # 자동으로 .env.local 사용
+    
+    # prod
+    npm run build
+    serve -s build -l 3000  # 자동으로 .env.production 사용
+    ```
+    
+    > process.env.NEXT_PUBLIC_API_URL 이렇게 코딩에 쓰면 자동 적용됨
+    > 
+    
+    ---
+    
+    ## 3. AI(**FastAPI) 환경 설정**
+    
+    ### `config.py`
+    
+    ```python
+    import os
+    
+    class Settings:
+        ENV = os.getenv("ENV", "dev")
+    
+        if ENV == "prod":
+            DB_URL = "mysql://root:prodpass@localhost:3306/myapp_prod"
+            MODEL_PATH = "/models/prod_model.pt"
+        else:
+            DB_URL = "mysql://root:devpass@localhost:3306/myapp_dev"
+            MODEL_PATH = "/models/dev_model.pt"
+    
+    settings = Settings()
+    ```
+    
+    ### `.env`
+    
+    ```
+    dotenv
+    
+    ENV=dev     # 또는 prod
+    ```
+    
+    ### 실행 방법
+    
+    ```bash
+    # dev
+    ENV=dev uvicorn app:app --reload --port 5001
+    
+    # prod
+    ENV=prod uvicorn app:app --host 0.0.0.0 --port 5000
+    ```
+    
+   | 또는 python-dotenv 설치 시 자동 로딩도 가능
+    
 
 - 배포 절차
 
@@ -95,18 +218,43 @@ nginx
 | --- | --- |
 | marcello.lee(이정민) | 프론트 담당/ AI 담당 |
 
-| 단계 | 작업 내용 | 명령어 / 도구 |
-|------|------------|----------------|
-| 1 | EC2/GCE 접속 전 상태 확인 | `ssh ubuntu@<EC2-IP>`<br>`ssh ubuntu@<GCE-IP>` |
-| 2 | 로컬에서 Spring, Next.js 빌드 | `cd spring-app`<br>`./gradlew clean bootJar`<br>`cd ../next-app`<br>`npm install`<br>`npm run build` |
-| 3 | 빌드 결과 및 SQL 파일 서버 전송 | `sftp ubuntu@<EC2-IP>`<br>`put build/libs/app.jar` `put -r .next/` `put dump.sql` |
-| 4 | EC2에서 DB 복원 | `mysql -u root -p`<br>`CREATE DATABASE mydb;`<br>`mysql -u root -p mydb < /home/ubuntu/app/dump.sql` |
-| 5 | EC2에서 Spring 실행 (prod 기준) | `cd /home/ubuntu/app'<br>'nohup java -jar -Dspring.profiles.active=prod app.jar > spring.log 2>&1 &` |
-| 6 | EC2에서 Next.js 실행 (3000 포트) | `cd /home/ubuntu/app/front'<br>'npm install'<br>'PORT=3000 npm start &` |
-| 7 | Nginx 설정 확인 및 재시작 | `sudo vim /etc/nginx/sites-available/default` <br> `sudo nginx -t` <br> `sudo systemctl restart nginx` |
-| 8 | GCE 접속 후 FastAPI 실행 | `ssh ubuntu@<GCE-IP>'<br>'cd ai-app && uvicorn app:app --host 0.0.0.0 --port 5000 --reload &` |
-| 9 | 전체 서비스 정상 작동 확인 | 접속: `http://<EC2-IP>/`, `/api`, `/ai`<br>로그 확인: `tail -f spring.log` |
+Dev 배포 체크리스트
+- [ ]  EC2/GCE 접속 전 상태 확인
+    
+    `ssh ubuntu@<dev-EC2-IP>` / `ssh ubuntu@<dev-GCE-IP>`
+    
+- [ ]  로컬에서 Spring, Next.js 빌드
+- [ ]  빌드 결과 및 SQL 파일 서버 전송 (`sftp` 사용)
+- [ ]  EC2에서 DB 복원
+- [ ]  EC2에서 Spring 실행 (dev 기준)
+- [ ]  EC2에서 Next.js 실행 (3001 포트)
+- [ ]  GCP GCE 접속 후 FastAPI 실행
+- [ ]  Nginx 설정 확인 및 재시작    
+- [ ]  전체 서비스 정상 작동 확인 (Dev)
+    - `http://<dev-EC2-IP>/`
+    - `http://<dev-EC2-IP>/api`
+    - `http://<dev-EC2-IP>/ai`
+    - `tail -f spring.log`
 
+
+Prod 배포 체크리스트
+- [ ]  EC2/GCE 접속 전 상태 확인
+    
+    `ssh ubuntu@<prod-EC2-IP>` / `ssh ubuntu@<prod-GCE-IP>`
+    
+- [ ]  로컬에서 Spring, Next.js 빌드
+- [ ]  빌드 결과 및 SQL 파일 서버 전송
+- [ ]  운영 DB 백업 후 복원
+- [ ]  EC2에서 Spring 실행 (prod 기준)
+- [ ]  EC2에서 Next.js 실행 or Nginx 정적 서빙
+- [ ]  GCP GCE 접속 후 FastAPI 실행
+- [ ]  Nginx 설정 확인 및 HTTPS 적용 후 재시작
+- [ ]  전체 서비스 정상 작동 확인 (Prod)
+    - `https://<your-domain>/`
+    - `https://<your-domain>/api`
+    - `https://<your-domain>/ai`
+    - `curl`, `Postman` 테스트
+    - `tail -f spring.log`
 ---
 
 ## 3. 수작업 빅뱅 배포의 한계 및 개선 방안
@@ -115,13 +263,98 @@ nginx
 | --- | --- | --- | --- |
 | **사용자 수** | 내부 테스트(부하테스트) or    소규모 사용자 대상 MVP | 서비스 확장에 따른 사용자 수 소폭 증가에도 트래픽 병목 가능성 있음. 재배포 번거로움 | Auto Scaling 활용 및 인프라 리소스 확장 설계 |
 | 협업 문제 | FE, BE, AI 각 파트 내에서 개발 시 코드 충돌 발생 가능성 있지만 초기 단계라 업데이트 항목 적음 | 확장 시 매번 충돌 해결 번거로움 | CI/CD 자동화 및 모놀리식 구조에서 분산 아키텍처 전환 |
-| **배포 실수 리스크** | 주 1~2회 배포이므로 실수 가능성 적음. | 배포 주기 짧아질 시 인프라 인원 사이 배포 실수 가능성 있음 | GitHub Actions 기반 자동화된 빌드/배포 파이프라인 구성 |
+| **배포 실수 리스크** | 주 1~2회 배포이므로 실수 가능성 적음 및 수동 롤백 가 | 배포 주기 짧아질 시 인프라 인원 사이 배포 실수 가능성 있음 | GitHub Actions 기반 자동화된 빌드/배포 파이프라인 구성 |
 | **로그/모니터링** | `tail -f`, `top`, `ps` 등으로 수동 확인 | 운영 안정성을 위한 통합 모니터링 점점 번거로워짐 | CloudWatch 및 Stackdriver 연동을 통한 통합 로그 수집 및 시각화 |
 | 다운 타임 | 단순한 구조로 빠른 재시작 가능 | 다운타임 시 무중단 배포가 불가능하여 추후 사용자 불편 사항 발생 및 번거로움 | 무중단 배포 및 롤백이 가능한 Blue-Green 또는 Canary 배포 도입 |
 
----
+### 3-1. 다운 타임 대책
 
-## 4. 결론
+1.  **Nginx를 활용한 다운타임 페이지 설정**
+    - Nginx는 백엔드 서버가 죽었을 때 자동으로 `fallback.html` 또는 `공지.html`을 띄우도록 설정 가능
+    - 예시 설정
+
+```
+#nginx
+
+location / {
+  proxy_pass http://localhost:8080;
+  error_page 502 503 504 =200 /fallback.html;
+  root /var/www/html;
+}
+
+```
+
+- 페이지에 상세한 점검 시간(ex. 11:00 ~ 11:30/ 트래픽 적은 시간에 실행할 계획) 안내하기
+---
+## 4. 수동 롤백 전략
+
+ 현 프로젝트에서 배포 시 실수가 생기면 해결까지 시간이 필요하다. fallback.html 같은 공지를 오래 띄우기보단 서비스를 계속 제공하는게 더 좋으므로 롤백을 하여 dev에서의 작업 완료까지 서비스 띄워야 한다. 
+ 또한 각 파트 인원 부재 시 문제가 발생하면 즉시 해결을 할 수 없으므로 빠른 복구가 생명이다. 
+ 그러므로 디렉토리 이중화 방식을 사용하여 수동 롤백 전략을 세웠다.
+
+### 4-1. **디렉토리 이중화 방식**
+
+> 배포 시 기존 소스를 백업한 뒤 새로운 소스를 덮어쓰는 것이 아니라
+> 
+> 
+> 폴더 구조를 나눠서 관리해 이전 버전으로 손쉽게 되돌릴 수 있도록 한다.
+> 
+> - rollback 계획은 **사전 압축 해제 및 이중 폴더 분리**로 대비
+> - **심볼릭 링크 방식**은 중단 없이 빠른 전환 가능
+> - 백업된 디렉토리는 N일 후 자동 정리하거나 관리자가 수동 정리
+
+```
+/home/ubuntu/app/
+├── current/   ← 현재 실행 중인 버전 (symlink)
+├── release_v1/  ← 이전 버전
+├── release_v2/  ← 새로 배포될 버전
+```
+
+- 배포 스크립트는 `release_v2/`에 압축 해제 후
+- `current` 심볼릭 링크를 `release_v2`로 변경하여 서비스를 전환
+
+> 롤백 시에는 current를 다시 release_v1로 되돌리기만 하면 됨.
+> 
+
+```bash
+ln -sfn /home/ubuntu/app/release_v1 /home/ubuntu/app/current
+systemctl restart my-service  # 혹은 pm2 restart, nohup 실행
+```
+
+### 4-2. **수동 롤백 절차 서술**
+
+| 단계 | 내용 |
+| --- | --- |
+| 1 | `release_현재버전/`을 `release_backup/`으로 백업 |
+| 2 | `release_신규버전/`으로 `current` 링크 변경 |
+| 3 | 배포 후 문제가 발생하면, `ln -sfn release_backup current`로 되돌림 |
+| 4 | `systemctl restart` 또는 `pm2 restart`로 서비스 재기동 |
+| 5 | 롤백 후 `release_문제있는버전/`은 보관 또는 삭제 |
+- 스크립트 개요
+    
+    ```bash
+    #!/bin/bash
+    # 배포 경로
+    APP_DIR="/home/ubuntu/app"
+    NEW_RELEASE="release_v2"
+    BACKUP_RELEASE="release_v1"
+    
+    # 백업
+    mv $APP_DIR/current $APP_DIR/$BACKUP_RELEASE
+    
+    # 압축 해제
+    unzip myapp_v2.zip -d $APP_DIR/$NEW_RELEASE
+    
+    # current 링크 변경
+    ln -sfn $APP_DIR/$NEW_RELEASE $APP_DIR/current
+    
+    # 서비스 재시작
+    systemctl restart myapp
+    ```
+    
+    | 롤백 시에는 ln -sfn $APP_DIR/$BACKUP_RELEASE $APP_DIR/current 후 다시 재시작하면 됨
+---
+## 5. 결론
 
 - 단순 수작업 방식으로 시작하되, 이후 자동화 및 확장 구조로 진화 가능성 확보
 - Next.js + Spring + MySQL을 EC2에서 통합 운영하며, FastAPI 기반 AI 추론 서버는 GCE GPU 인스턴스로 분리 운영
