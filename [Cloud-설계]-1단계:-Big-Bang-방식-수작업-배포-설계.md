@@ -255,6 +255,137 @@ Prod 배포 체크리스트
     - `https://<your-domain>/ai`
     - `curl`, `Postman` 테스트
     - `tail -f spring.log`
+
+### 2-2. 상세 스크립트
+
+
+    ```bash
+    ##deploy.sh !bin/bash 에 작성 후 bash deploy.sh로 스크립트 배포 가능
+    
+    ---
+    
+    ### 1.  **GCP 인스턴스 생성**
+    
+    1. https://console.cloud.google.com/ 에서 Compute Engine → VM 인스턴스 → 만들기
+    2. 리전: `asia-northeast3` (서울)
+    3. 머신 타입: ex) `e2-standard-2` 또는 `e2-micro`(무료티어, 성능 낮음)
+    4. OS: Ubuntu 22.04 LTS
+    5. 방화벽: HTTP, HTTPS 체크
+    6. 완료 후 **SSH 접속**
+    
+    ---
+    
+    ### 1-1.  EC2 인스턴스 생성 절차 (AWS 콘솔 기준)
+    
+    1. **EC2 → 인스턴스 시작**
+    2. OS: **Ubuntu 22.04 LTS**
+    3. 인스턴스 유형: ex) `t2.micro` (프리티어)
+    4. 키 페어 생성 or 선택
+    5. 네트워크 설정:
+        - 퍼블릭 서브넷
+        - 자동 퍼블릭 IP: **활성화**
+        - 보안 그룹 설정:
+            - TCP 22 (SSH) - 내 IP
+            - TCP 80 (HTTP) - Anywhere
+            - TCP 443 (HTTPS) - Anywhere
+    6. **인스턴스 시작 후 SSH 접속**
+    
+    ---
+    
+    ### 2.  **서버 준비 (공통 환경)**
+    sftp ubuntu@<서버IP>
+    # 내부 명령어
+    put myapp.jar
+    put -r build/
+    put ai_server.py
+    
+    sudo apt update && sudo apt upgrade -y
+    sudo apt install -y git nginx openjdk-17-jdk nodejs npm python3 python3-pip mysql-server  # 🔧 주석 제거하고 설치 포함
+    
+    ###3. Spring Boot 배포
+    sudo apt install openjdk-17-jdk -y
+    java -version  # 확인
+    build.gradle 또는 pom.xml 프로젝트에서 ./gradlew bootJar
+    
+    JAR 복사 후:
+    
+    java -jar myapp.jar &
+    #  백그라운드 실행 추가 (& 없으면 터미널 고정됨)
+    #prod일 시 nohup java -jar -Dspring.profiles.active=prod build/libs/*.jar > spring.log 2>&1 &
+    
+    ###3-1. MySQL DB 덤프 가져와서 복원
+    sftp ubuntu@<서버IP>
+    sftp> put dump.sql
+    
+    ssh ubuntu@<서버IP>
+    mysql -u root -p mydb < dump.sql
+    # mydb는 dump.sql 안에 CREATE DATABASE 문이 없다면 미리 만들어야 함
+    # 예:
+    # mysql -u root -p
+    # CREATE DATABASE mydb;
+    
+    ###4. React 프론트 배포
+    sudo apt install -y nodejs npm
+    npm install -g serve
+    cd react-project
+    npm install   # 🔧 꼭 빌드 전 설치
+    npm run build
+    serve -s build -l 3000 &
+    프론트를 Nginx로 reverse proxy 해도 OK (권장)
+    
+    ### 5. AI 서비스 배포 (Python / FastAPI)
+    sudo apt install python3 python3-pip -y
+    pip install fastapi uvicorn torch transformers
+    
+    # ai_server.py 예시
+    from fastapi import FastAPI
+    from pydantic import BaseModel
+    
+    app = FastAPI()
+    
+    class PromptRequest(BaseModel):
+        prompt: str
+    
+    @app.post("/ai")
+    async def infer(data: PromptRequest):
+        prompt = data.prompt
+        return {"response": f"답변 예시 (입력: {prompt})"}
+    
+    uvicorn ai_server:app --host 0.0.0.0 --port 5000 & # > fastapi.log 2>&1 &
+    # 백그라운드 실행 (&) 추가
+    
+    ### > fastapi.log 2>&1 & -> prod 배포 시 표준 에러와 표준 출력을 fastapi.log에 저장 
+    
+    ### 6. 리버스 프록시 구성
+    Nginx 설치:
+    
+    sudo apt install nginx -y
+    /etc/nginx/sites-available/default 수정 예시:
+    
+    #nginx
+    server {
+        listen 80;
+    
+        location / {
+            root /home/ubuntu/build;  # 🔧 수정: serve 말고 Nginx로 서빙 시 사용
+            index index.html;
+            try_files $uri /index.html;
+        }
+    
+        location /api {
+            proxy_pass http://localhost:8080;
+        }
+    
+        location /ai {
+            proxy_pass http://localhost:5000;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+        }
+    }
+    
+    ### bash
+    sudo systemctl restart nginx
+    ```
 ---
 
 ## 3. 수작업 빅뱅 배포의 한계 및 개선 방안
