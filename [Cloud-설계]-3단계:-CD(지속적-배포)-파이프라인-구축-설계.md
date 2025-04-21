@@ -147,32 +147,51 @@ dev에서의 확인을 기반으로 prod까지 이어지는 QA 루프가 파이�
 
 ### 2-5. 로그 모니터링 및 알림 전략
 
- 배포 이후에도 서비스의 상태를 지속적으로 감시하기 위해, 각 서버의 로그 파일을 주기적으로 분석하여 오류 패턴이 감지되면 Discord Webhook으로 실시간 알림이 전달되도록 구성하였다.
+ 배포 이후에도 서비스 상태를 주기적으로 감시하고, 로그 파일은 장기 보관을 위해 S3에 저장하며, 이상 징후는 Discord 알림으로 실시간 대응할 수 있도록 설정하였다.
 
- 이는 별도의 모니터링 도구 없이도 빠르게 문제를 감지하고 대응할 수 있게 하며, 소규모 운영팀에서도 운영 리스크를 최소화할 수 있다.
+ S3에 저장된 로그는 **7일 단위 자동 삭제 정책(Lifecycle Rule)**을 통해 불필요한 저장 비용을 방지한다.
 
 | 항목 | 내용 |
 | --- | --- |
 | **모니터링 대상** | FE/BE/AI 서버의 실행 로그 및 Health Check 응답 로그 |
-| **로그 수집 방식** | `journalctl`, `tail -f`, 또는 `nohup.out` 모니터링 |
-| **이상 패턴 탐지 기준** | `500`, `Exception`, `ERROR`, `Traceback`, `ConnectionRefused`, `timeout` 등 키워드 기반 필터링 |
-| **자동화 도구** | `watch` + `grep` + `curl` 조합 (간이용) / 또는 logrotate + cron |
-| **알림 방식** | Discord Webhook을 활용한 실시간 알림 발송 (`curl -X POST ...`) |
-| **주기적 스크립트 실행** | 1~5분 단위로 실행되는 쉘 스크립트를 crontab에 등록하여 지속 감시 |
+| **로그 수집 방식** | `nohup.out`, `journalctl`, 또는 서비스별 로그 파일 경로 |
+| **이상 패턴 탐지 기준** | `500`, `Exception`, `ERROR`, `Traceback`, `ConnectionRefused`, `timeout` 등 |
+| **자동화 도구** | `bash + AWS CLI + crontab + curl` 조합 |
+| **알림 방식** | Discord Webhook을 활용한 실시간 알림 |
+| **로그 보관 방식** | 에러 발생 시 로그 파일을 S3 버킷에 업로드 (`logs/2025-04-21/backend.log` 등) |
+| **보관 주기 정책** | S3 Lifecycle Rule로 **7일 후 자동 삭제** 설정 |
+| **주기 실행 방식** | 5분 단위로 쉘 스크립트를 crontab에 등록하여 실행 |
 
 ```bash
 #!/bin/bash
 
-# 로그에서 에러 키워드 탐지
 LOG_FILE="/home/user/deploy/prod/backend/nohup.out"
-ERROR_KEYWORDS="Exception|ERROR|Traceback|ConnectionRefused"
+TIMESTAMP=$(date "+%Y-%m-%d_%H-%M-%S")
+TMP_FILE="/tmp/error_$TIMESTAMP.log"
+S3_BUCKET="s3://your-cd-log-bucket"
+DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/WEBHOOK_ID/WEBHOOK_TOKEN"
 
-if grep -qE "$ERROR_KEYWORDS" "$LOG_FILE"; then
+# 필터링 기준
+ERROR_KEYWORDS="Exception|ERROR|Traceback|ConnectionRefused|timeout| 500"
+
+# 에러 탐지
+if grep -E "$ERROR_KEYWORDS" "$LOG_FILE" > "$TMP_FILE"; then
+  # 1. 로그 S3 업로드
+  aws s3 cp "$TMP_FILE" "$S3_BUCKET/backend_logs/error_$TIMESTAMP.log"
+
+  # 2. Discord 알림 전송
   curl -X POST -H "Content-Type: application/json" \
-  -d "{\"content\":\"🚨 프로덕션 서버에서 오류 발생: $(date)\"}" \
-  https://discord.com/api/webhooks/WEBHOOK_ID/WEBHOOK_TOKEN
+  -d "{\"content\":\"🚨 BE 서버 에러 감지됨 - 로그 업로드 완료 ($TIMESTAMP)\n$S3_BUCKET/backend_logs/error_$TIMESTAMP.log\"}" \
+  "$DISCORD_WEBHOOK_URL"
 fi
+
+# 임시 파일 제거
+rm -f "$TMP_FILE"
 ```
+
+S3 자동 삭제 설정 (7일 후 삭제)
+- AWS 콘솔 → S3 버킷 → **Management** 탭 → **Lifecycle rules** 추가
+
 
 # 3. CD 파이프라인 구성 명세
 
