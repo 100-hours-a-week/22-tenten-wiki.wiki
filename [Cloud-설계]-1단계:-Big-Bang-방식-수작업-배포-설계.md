@@ -77,7 +77,8 @@ nginx
   ├── FastAPI (prod model)   → port 5000
   └── FastAPI (dev model)    → port 5001
 ```
-![0421 drawio](https://github.com/user-attachments/assets/74d67cce-f4e1-428c-aa4a-fe3d0f5a65ac)
+![과제1최종_ drawio](https://github.com/user-attachments/assets/2cf73d80-d2f9-4ce2-9735-775e0df42db1)
+
 
 
 
