@@ -92,7 +92,7 @@ nginx
     - dev, prod 프레임워크에서 분리하기
     - dev, prod 프레임 워크에서 분리하기
     
-        - BE(Spring) application.yml 설정
+### BE(Spring) application.yml 설정
     
     ### `application.yml`
     
@@ -123,7 +123,7 @@ nginx
     
     ```
     
-        - 실행 방법
+### 실행 방법
     
     ```bash
     
@@ -136,7 +136,7 @@ nginx
     
     ---
     
-        - 2. FE(**Next.js) 환경 설정**
+### 2. FE(**Next.js) 환경 설정**
     
     ### `.env.local`, `.env.production`
     
@@ -155,7 +155,7 @@ nginx
     | NEXT_PUBLIC_으로 시작하면 클라이언트에서도 사용 가능
      
     
-        - 실행 방법
+### 실행 방법
     
     ```bash
     # dev
@@ -171,7 +171,7 @@ nginx
     
     ---
     
-        - 3. AI(**FastAPI) 환경 설정**
+### 3. AI(**FastAPI) 환경 설정**
     
     ### `config.py`
     
@@ -199,7 +199,7 @@ nginx
     ENV=dev     # 또는 prod
     ```
     
-        - 실행 방법
+### 실행 방법
     
     ```bash
     # dev
