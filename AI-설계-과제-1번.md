@@ -6,8 +6,8 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
 
 - `/api/v1/summaries`: 유투브 영상 링크를 입력받아 해당 영상 내용을 요약해주는 기능
 - `/api/v1/bot/roro/posts`: 소셜봇 roro가 트리거 (전체 사용자들이 작성한 게시글 5개마다)에 반응하여 게시물을 제공
-- `/api/v1/bot/roro/mentions`: 소셜봇 roro가 트리거 (멘션으로 소셜봇 roro를 부르는 경우)에 반응하여 답글을 제공
-- `/api/v1/bot/roro/chats`: 소셜봇 roro가 트리거 (소셜봇 roro에게 DM을 보냈을 경우)에 반응하여 채팅 답변을 제공
+- `/api/v1/bot/roro/comments`: 소셜봇 roro가 트리거(roro가 게시한 게시물에 유저가 댓글을 단 경우)에 반응하여 대댓글을 제공
+- `/api/v1/bot/roro/chats`: 소셜봇 roro가 트리거(소셜봇 roro에게 메세지(채팅)을 보냈을 경우)에 반응하여 메세지(채팅)를 제공
 
 ---
 
@@ -19,7 +19,7 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
     
     ```json
     {
-       "url": "https://www.youtube.com/watch?v=fnCY6ysVkAg"
+       "url": "[<https://www.youtube.com/watch?v=fnCY6ysVkAg>](<https://www.youtube.com/watch?v=fnCY6ysVkAg>)"
     }
     
     ```
@@ -40,9 +40,11 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 요청 처리 결과 메시지 
+            - `message` (string): 요청 처리 결과 메시지 ("success")
             - `data` (object): 실제 응답 데이터
-                - `summary` (string): 요약된 텍스트 내용        
+                - `summary` (string): 요약된 텍스트 내용
+        
+        > 요청이 성공적으로 처리되었으며, data 필드에 요약된 내용(summary)이 담겨 있습니다.
         > 
     - **❌ 400 (잘못된 요청) - 잘못된 URL 형식**
         
@@ -55,8 +57,10 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 오류 메시지 
+            - `message` (string): 오류 메시지 ("Invalid YouTube URL format")
             - `data` (null): 응답 데이터 없음
+        
+        > 입력된 유투브 URL의 형식이 올바르지 않습니다.
         > 
     - **❌ 400 (잘못된 요청) - 자막 없음**
         
@@ -69,8 +73,10 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 오류 메시지 
+            - `message` (string): 오류 메시지 ("Failed to extract transcript: No transcript found")
             - `data` (null): 응답 데이터 없음
+        
+        > 유투브 영상에서 자막을 추출하는 데 실패했습니다. 자막이 존재하지 않습니다.
         > 
     - **❌ 400 (잘못된 요청) - 지원하지 않는 자막 언어**
         
@@ -83,9 +89,10 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 오류 메시지 
+            - `message` (string): 오류 메시지 ("Failed to extract transcript: No transcript available in supported languages (ko, en)")
             - `data` (null): 응답 데이터 없음
         
+        > 유투브 영상의 자막이 지원하는 언어(한국어, 영어)로 제공되지 않습니다.
         > 
     - **❌ 400 (잘못된 요청) - 비공개 동영상**
         
@@ -98,8 +105,10 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 오류 메시지 
-            - `data` (null): 응답 데이터 없음        
+            - `message` (string): 오류 메시지 ("Failed to extract transcript: Video is private")
+            - `data` (null): 응답 데이터 없음
+        
+        > 요청한 유투브 영상이 비공개 상태입니다.
         > 
     - **❌ 400 (잘못된 요청) - 존재하지 않는 동영상**
         
@@ -112,8 +121,10 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 오류 메시지 
-            - `data` (null): 응답 데이터 없음        
+            - `message` (string): 오류 메시지 ("Failed to extract transcript: Video does not exist")
+            - `data` (null): 응답 데이터 없음
+        
+        > 요청한 유투브 영상이 존재하지 않습니다.
         > 
     - **🚨 500 (서버 오류) - 내부 서버 오류**
         
@@ -126,8 +137,10 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 오류 메시지 
-            - `data` (null): 응답 데이터 없음        
+            - `message` (string): 오류 메시지 ("internal_server_error")
+            - `data` (null): 응답 데이터 없음
+        
+        > 서버 내부에서 예기치 않은 오류가 발생했습니다.
         > 
     - **🚨 500 (서버 오류) - 모델 오류**
         
@@ -140,8 +153,10 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
         ```
         
         - **응답 변수 설명:**
-            - `message` (string): 오류 메시지 
-            - `data` (null): 응답 데이터 없음        
+            - `message` (string): 오류 메시지 ("Failed to generate summary: Model error")
+            - `data` (null): 응답 데이터 없음
+        
+        > 요약을 생성하는 과정에서 모델 관련 오류가 발생했습니다.
         > 
 
 ## ✅ 응답 설명 요약
@@ -160,6 +175,8 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
 |  | `"Failed to extract transcript: Video does not exist"` | 존재하지 않는 동영상 |
 | `500` | `"internal_server_error"` | 서버 내부 오류 |
 |  | `"Failed to generate summary: Model error"` | 요약 생성 실패 |
+
+---
 
 ### 📌 `data (object)` : 실제 응답 데이터를 포함하는 객체
 
@@ -441,121 +458,373 @@ AI 서버는 다음과 같은 엔드포인트를 제공합니다.
 | `201` | `summary (string)` | 요약 내용 |
 | `400, 500` | `null` | 실패로 인한 데이터 없음 |
 
-### 2.3. `POST /api/v1/bot/roro/mentions`
+---
+
+### 2.3. `POST /api/v1/bot/roro/comments`
 
 - **호출 시**
+    
+    ```json
+    {
+        "posts" : [
+            {
+                "postId" : 1111,
+                "memberId" : 99999,
+                "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했대요!"
+            },
+            {
+                "postId" : 2222,
+                "memberId" : 2020,
+                "contents" : "블루베리맛 후렌치파이? 꿀맛이겠다! 다른 기업과 협업한 건가? 로로도 먹어봤어?"
+            }
+        ]
+    }
+    ```
+    
+    - **입력 설명**
+        - `posts` (array): 소셜봇이 게시한 게시물과, 해당 게시물에 다른 유저가 단 댓글들
+            - `postId` (number) : 게시글 id
+            - `memberId` (number) : 유저의 id
+            - `contents` (string) : 해당 게시글의 내용
+- **응답 예시 및 설명**
+    - **✅ 201 (성공)**
+        
+        ```json
+        {
+          "message": "success",
+          "data": {
+            "memberId": 99999,
+            "contents" : "아직 못먹어봤어요ㅠ"
+          }
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 요청 처리 결과 메시지 ("success")
+            - `data` (object): 실제 응답 데이터
+                - `memberId` (number): 유저(소셜봇 roro)의 id
+                - `contents` (string) : 유저(소셜봇 roro)가 쓸 답글내용
+        
+        > 요청이 성공적으로 처리되었으며, data 필드에 소셜봇이 작성한 대댓글에 대한 내용이 담겨 있습니다.
+        > 
+    - **❌ 400 (잘못된 요청) -소셜봇이 게시한 글에 달린 댓글이 아님**
+        
+        ```json
+        {
+          "message": "Failed to process comment: The comment is not associated with any bot-generated post.",
+          "data": null
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 오류 메시지
+            - `data` (null): 응답 데이터 없음
+        
+        > 입력된 posts에 유저가 댓글을 달지 않았습니다.
+        > 
+    - **🚨 500 (서버 오류) - 소셜봇 모듈 - promptbuilder 오류**
+        
+        ```json
+        {
+          "message": "Failed to generate response: Error in prompt builder.",
+          "data": null
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 오류 메시지
+            - `data` (null): 응답 데이터 없음
+        
+        > 소셜봇 모듈 내 promptbuilder에서 오류가 발생했습니다.
+        > 
+    - **🚨 500 (서버 오류) - 소셜봇 모듈 - llm 오류**
+        
+        ```json
+        {
+          "message": "Failed to generate response: Error in LLM module.",
+          "data": null
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 오류 메시지
+            - `data` (null): 응답 데이터 없음
+        
+        > 소셜봇 모듈 내 LLM에서 오류가 발생했습니다.
+        > 
+    - **🚨 500 (서버 오류) - 소셜봇 모듈 - postprocessor 오류**
+        
+        ```json
+        {
+          "message": "Failed to generate response: Error in post processor.",
+          "data": null
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 오류 메시지
+            - `data` (null): 응답 데이터 없음
+        
+        > 소셜봇 모듈 내 postprocessor에서 오류가 발생했습니다.
+        > 
+    - **🚨 500 (서버 오류) - 소셜봇 응답 - memberId(소셜봇) 누락**
+        
+        ```json
+        {
+          "message": "Failed to generate response: Missing memberId in response.",
+          "data": null
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 오류 메시지
+            - `data` (null): 응답 데이터 없음
+        
+        > 소셜봇 응답 내 소셜봇의 memberId가 누락되었습니다.
+        > 
+    - **🚨 500 (서버 오류) - 소셜봇 응답 - contents 길이 0자**
+        
+        ```json
+        {
+          "message": "Failed to generate response: Response content is empty.",
+          "data": null
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 오류 메시지
+            - `data` (null): 응답 데이터 없음
+        
+        > 소셜봇 응답 내 contents의 길이가 0자 이하입니다.
+        > 
+    - **🚨 500 (서버 오류) - 소셜봇 응답 - contents 길이 2000자 초과**
+        
+        ```json
+        {
+          "message": "Failed to generate response: Response content exceeds 2000 characters.",
+          "data": null
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 오류 메시지
+            - `data` (null): 응답 데이터 없음
+        
+        > 소셜봇 응답 내 contents의 길이가 2000자를 초과했습니다.
+        > 
 
-> 입력 예시
-> ```json
-> {
->     "posts" : [
->         {
->             "postId" : 1111,
->             "userId" : 1010,
->             "contents" : "이번에 해태제과에서 후렌치파이 시즌 에디션 블루베리를 출시했는데, 진짜 맛있더라!"
->         },
->         {
->             "postId" : 2222,
->             "userId" : 2020,
->             "contents" : "블루베리맛 후렌치파이? 꿀맛이겠다! 다른 기업과 협업한 건가? 로로도 먹어봤어? @로로"
->         }
->     ]
-> }
-> ```
-> 입력 설명
-> - posts `array` : 사용자가 소셜봇을 멘션한 해당 게시글(스레드)의 내용을 담은 배열
->   - postId `number` : 게시글 id
->   - userId `number` : 유저의 id
->   - contents `string` : 해당 게시글의 내용
->
-> 응답 예시
->
->`201`
-> ```json
-> {
->   "message": "success",
->   "data": {
->     "botId": "roro",
->     "contents" : "아직 못먹어봤어요ㅠ"
->   }
-> }
-> ```
->`400`
->```json
-> {
->   "message": "invalid_request",
->   "data": null
-> }
-> ```
->`500`
->```json
-> {
->   "message": "internal_server_error",
->   "data": null
-> }
->```
-> 응답 설명
-> - message `string` : 요청의 상태를 나타내는 문자열
->   - "success": 성공
->   - "invalid_request": 클라이언트의 잘못된 요청
->   - "internal_server_error": 서버 내부 오류 
-> - data: 실제 응답 데이터를 포함하는 객체
->   - 성공 시: 
->     - botId `string` :  답변하는 봇의 아이디
->     - contents `string` : 봇의 답변 내용
->   - 실패 시: null값 반환
+## ✅ 응답 설명 요약
 
+---
 
-### 2.4. `POST /api/v1/bot/roro/chats`
+### 📌 `message (string)` : 요청의 상태를 나타내는 문자열
+
+| 상태 코드 | 메시지 내용 | 설명 |
+| --- | --- | --- |
+| `201` | `"success"` | 성공 |
+| `400` | `"Failed to process comment: The comment is not associated with any bot-generated post."` | 소셜봇이 게시한 글에 달린 댓글이 아님 |
+| `500` | `"Failed to generate response: Error in prompt builder.”` | 소셜봇 모듈_promptbuilder 오류 |
+|  | `"Failed to generate response: Error in LLM module.”` | 소셜봇 모듈_llm 오류 |
+|  | `"Failed to generate response: Error in post processor.”` | 소셜봇 모듈_postprocessor 오류 |
+|  | `"Failed to generate response: Missing memberId in response.”` | 소셜봇 응답_memberId(소셜봇) 누락 |
+|  | `"Failed to generate response: Response content is empty.”` | 소셜봇 응답_contents 길이 0자 |
+|  | `"Failed to generate response: Response content exceeds 2000 characters.”` | 소셜봇 응답_contents 길이 2000자 초과 |
+
+---
+
+### 📌 `data (object)` : 실제 응답 데이터를 포함하는 객체
+
+| 상태 코드 | 데이터 구조 | 설명 |
+| --- | --- | --- |
+| `201` | `summary (string)` | 요약 내용 |
+| `400, 500` | `null` | 실패로 인한 데이터 없음 |
+
+---
+
+### 2.3. `POST /api/v1/bot/roro/chats`
 
 - **호출 시**
+    
+    ```json
+    {
+      "chatRoomId": 5555,
+      "messages": [
+        {
+          "messageId": 1111,
+          "memberId" : 1010,
+          "contents"  : "진짜 짱배고프다 로로가 저녁추천해줘."
+        },
+        {
+          "messageId": 2222,
+          "memberId" : 99999,
+          "contents"  : "저녁으로 짜장면은 어때요?"
+        },
+        {
+          "messageId": 3333,
+          "memberId" : 1010,
+          "contents"  : "난 면이싫어"
+        }
+      ]
+    }
+    ```
+    
+    - **입력 설명**
+        - `chatRoomId` (number) : 채팅방 id
+        - `messages` (array): 소셜봇 로로와 유저가 나눈 메세지(채팅) 목록
+            - `messageId` (number) : 메세지 id
+            - `memberId` (number) : 유저의 id
+            - `contents` (string) : 해당 메세지의 내용
+- **응답 예시 및 설명**
+    - **✅ 201 (성공)**
+        
+        ```json
+        {
+          "message": "success",
+          "data": {
+            "chatRoomId": 5555,
+            "memberId": 99999,
+            "contents" : "그렇다면 로로는 회덮밥을 추천해요"
+          }
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 요청 처리 결과 메시지 ("success")
+            - `data` (object): 실제 응답 데이터
+                - `chatRoomId` (number): 유저(소셜봇 roro)와 유저(소셜봇 roro가 아닌 타인)의 채팅방 id
+                - `memberId` (number): 유저(소셜봇 roro)의 id
+                - `contents` (string) : 유저(소셜봇 roro)가 쓸 메세지 내용
+        
+        > 요청이 성공적으로 처리되었으며, data 필드에 소셜봇이 작성한 메세지에 대한 내용이 담겨 있습니다.
+        > 
+    - **❌ 400 (잘못된 요청) -소셜봇에게 보낸 채팅이 아님**
+        
+        ```json
+        {
+          "message": "Failed to process chat: Message not directed to the social bot.",
+          "data": null
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 오류 메시지
+            - `data` (null): 응답 데이터 없음
+        
+        > 입력된 chats이 소셜봇 roro와 유저에 대한 채팅 목록이 아닙니다.
+        > 
+    - **🚨 500 (서버 오류) - 소셜봇 모듈 - promptbuilder 오류**
+        
+        ```json
+        {
+          "message": "Failed to generate response: Error in prompt builder.",
+          "data": null
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 오류 메시지
+            - `data` (null): 응답 데이터 없음
+        
+        > 소셜봇 모듈 내 promptbuilder에서 오류가 발생했습니다.
+        > 
+    - **🚨 500 (서버 오류) - 소셜봇 모듈 - llm 오류**
+        
+        ```json
+        {
+          "message": "Failed to generate response: Error in LLM module.",
+          "data": null
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 오류 메시지
+            - `data` (null): 응답 데이터 없음
+        
+        > 소셜봇 모듈 내 LLM에서 오류가 발생했습니다.
+        > 
+    - **🚨 500 (서버 오류) - 소셜봇 모듈 - postprocessor 오류**
+        
+        ```json
+        {
+          "message": "Failed to generate response: Error in post processor.",
+          "data": null
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 오류 메시지
+            - `data` (null): 응답 데이터 없음
+        
+        > 소셜봇 모듈 내 postprocessor에서 오류가 발생했습니다.
+        > 
+    - **🚨 500 (서버 오류) - 소셜봇 응답 - memberId(소셜봇) 누락**
+        
+        ```json
+        {
+          "message": "Failed to generate response: Missing memberId in response.",
+          "data": null
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 오류 메시지
+            - `data` (null): 응답 데이터 없음
+        
+        > 소셜봇 응답 내 소셜봇의 memberId가 누락되었습니다.
+        > 
+    - **🚨 500 (서버 오류) - 소셜봇 응답 - contents 길이 0자**
+        
+        ```json
+        {
+          "message": "Failed to generate response: Response content is empty.",
+          "data": null
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 오류 메시지
+            - `data` (null): 응답 데이터 없음
+        
+        > 소셜봇 응답 내 contents의 길이가 0자 이하입니다.
+        > 
+    - **🚨 500 (서버 오류) - 소셜봇 응답 - contents 길이 2000자 초과**
+        
+        ```json
+        {
+          "message": "Failed to generate response: Response content exceeds 2000 characters.",
+          "data": null
+        }
+        ```
+        
+        - **응답 변수 설명:**
+            - `message` (string): 오류 메시지
+            - `data` (null): 응답 데이터 없음
+        
+        > 소셜봇 응답 내 contents의 길이가 2000자를 초과했습니다.
+        > 
 
-> 입력 예시
-> ```json
-> {
->   "chatId" : 1001,
->   "userId" : 1010,
->   "contents" : "로로야 나 짱배고파"
-> }
-> ```
-> 입력 설명
-> - chatId `number` : 사용자와 소셜봇의 채팅방 id
-> - userId `string` : 사용자의 id
-> - contents `string` : 유저가 보낸 채팅 내용
->
-> 응답 예시
->
->`201`
-> ```json
-> {
->   "message": "success",
->   "data": {
->     "botId": "roro",
->     "contents" : "오랜만에 채팅하네요, astra.ka! 저도 배고파요ㅠ"
->   }
-> }
-> ```
->`400`
->```json
-> {
->   "message": "invalid_request",
->   "data": null
-> }
-> ```
->`500`
->```json
-> {
->   "message": "internal_server_error",
->   "data": null
-> }
->```
-> 응답 설명
-> - message `string` : 요청의 상태를 나타내는 문자열
->   - "success": 성공
->   - "invalid_request": 클라이언트의 잘못된 요청
->   - "internal_server_error": 서버 내부 오류 
-> - data: 실제 응답 데이터를 포함하는 객체
->   - 성공 시: 
->     - botId `string` :  답변하는 봇의 아이디
->     - contents `string` : 봇의 답변 내용
->   - 실패 시: null값 반환
+## ✅ 응답 설명 요약
+
+---
+
+### 📌 `message (string)` : 요청의 상태를 나타내는 문자열
+
+| 상태 코드 | 메시지 내용 | 설명 |
+| --- | --- | --- |
+| `201` | `"success"` | 성공 |
+| `400` | `"Failed to process chat: Message not directed to the social bot."` | 소셜봇에게 보낸 메세지가 아님 |
+| `500` | `"Failed to generate response: Error in prompt builder.”` | 소셜봇 모듈_promptbuilder 오류 |
+|  | `"Failed to generate response: Error in LLM module.”` | 소셜봇 모듈_llm 오류 |
+|  | `"Failed to generate response: Error in post processor.”` | 소셜봇 모듈_postprocessor 오류 |
+|  | `"Failed to generate response: Missing memberId in response.”` | 소셜봇 응답_memberId(소셜봇) 누락 |
+|  | `"Failed to generate response: Response content is empty.”` | 소셜봇 응답_contents 길이 0자 |
+|  | `"Failed to generate response: Response content exceeds 2000 characters.”` | 소셜봇 응답_contents 길이 2000자 초과 |
+
+---
+
+### 📌 `data (object)` : 실제 응답 데이터를 포함하는 객체
+
+| 상태 코드 | 데이터 구조 | 설명 |
+| --- | --- | --- |
+| `201` | `summary (string)` | 요약 내용 |
+| `400, 500` | `null` | 실패로 인한 데이터 없음 |
