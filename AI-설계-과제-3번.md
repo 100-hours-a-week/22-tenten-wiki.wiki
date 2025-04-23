@@ -39,7 +39,8 @@
     - 실패 시 → `500 Internal Server Error`
 5. **ValidateSummary**
     - 생성된 요약 길이·포맷 검사
-    - 실패 시 → `400 Bad Request`
+      - 검증 불통 시 GeneratSummary 호출
+    - 실패 시 → `500 Internal Server Error`
 6. **Response Formatter**
     - 최종응답 성공 시 → `201 {"message": "success", "data": {…}}`
 
