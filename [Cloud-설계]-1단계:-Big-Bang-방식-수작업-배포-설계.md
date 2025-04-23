@@ -145,11 +145,11 @@ nginx
     
     # .env.local (개발 환경)
     NEXT_PUBLIC_API_URL=http://localhost:8081/dev-api
-    NEXT_PUBLIC_AI_URL=http://<GCE-IP>:5001/dev-ai
+
     
     # .env.production (운영 환경)
     NEXT_PUBLIC_API_URL=https://yourdomain.com/api
-    NEXT_PUBLIC_AI_URL=https://yourdomain.com/ai
+
     ```
     
     | NEXT_PUBLIC_으로 시작하면 클라이언트에서도 사용 가능
@@ -202,8 +202,7 @@ nginx
 ### 실행 방법
     
     ```bash
-    # dev
-    ENV=dev uvicorn app:app --reload --port 5001
+
     
     # prod
     ENV=prod uvicorn app:app --host 0.0.0.0 --port 5000
@@ -235,7 +234,6 @@ nginx
 - [ ]  전체 서비스 정상 작동 확인 (Dev)
     - `http://<dev-EC2-IP>/`
     - `http://<dev-EC2-IP>/api`
-    - `http://<dev-EC2-IP>/ai`
     - `tail -f spring.log`
 
 
