@@ -67,8 +67,7 @@ nginx
   │   ├── /dev            → Next.js (dev)       → localhost:3001
   │   ├── /api            → Spring Boot (prod)  → localhost:8080
   │   ├── /dev-api        → Spring Boot (dev)   → localhost:8081
-  │   └── /ai             → FastAPI (prod)      → http://<GCE-IP>:5000
-  │       /dev-ai         → FastAPI (dev)       → http://<GCE-IP>:5001
+  │   └── /ai             → FastAPI             → http://<GCE-IP>:5000
   └─── MySQL
      ├── myapp_prod (DB for prod)
      └── myapp_dev  (DB for dev)
