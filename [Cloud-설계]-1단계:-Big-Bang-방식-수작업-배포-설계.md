@@ -74,10 +74,10 @@ nginx
      └── myapp_dev  (DB for dev)
   
   [GCP GCE (GPU)]
-  ├── FastAPI (prod model)   → port 5000
-  └── FastAPI (dev model)    → port 5001
+  ├── FastAPI
 ```
-![과제1최종_ drawio](https://github.com/user-attachments/assets/2cf73d80-d2f9-4ce2-9735-775e0df42db1)
+<img width="1371" alt="스크린샷 2025-04-22 오후 8 32 04" src="https://github.com/user-attachments/assets/e6e46fd0-7033-464c-a61c-4fbfe9814c25" />
+
 
 
 
