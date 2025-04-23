@@ -96,8 +96,7 @@ nginx
     
     ### `application.yml`
     
-    ```yaml
-    
+```yaml
 spring:
   profiles:
     active: dev  # 기본 실행 환경
@@ -127,8 +126,8 @@ spring:
 
   ai:
     url: http://<FASTAPI-IP>:5000/ai  # FastAPI GCP GCE IP 또는 내부 VPN 주소
-    
-    ```
+
+```
     
 ### 실행 방법
     
