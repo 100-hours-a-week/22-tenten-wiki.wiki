@@ -97,29 +97,36 @@ nginx
     ### `application.yml`
     
     ```yaml
-    spring:
-      profiles:
-        active: dev  # 기본 실행 환경 (필요 시 삭제)
     
-    ---
-    spring:
-      profiles: dev
-      datasource:
-        url: jdbc:mysql://localhost:3306/myapp_dev
-        username: root
-        password: devpass
-      server:
-        port: 8081
-    
-    ---
-    spring:
-      profiles: prod
-      datasource:
-        url: jdbc:mysql://localhost:3306/myapp_prod
-        username: root
-        password: prodpass
-      server:
-        port: 8080
+spring:
+  profiles:
+    active: dev  # 기본 실행 환경
+
+---
+spring:
+  profiles: dev
+  datasource:
+    url: jdbc:mysql://localhost:3306/myapp_dev
+    username: root
+    password: devpass
+  server:
+    port: 8081
+
+  ai:
+    url: http://localhost:5000/ai  # 로컬 FastAPI 엔드포인트
+
+---
+spring:
+  profiles: prod
+  datasource:
+    url: jdbc:mysql://localhost:3306/myapp_prod
+    username: root
+    password: prodpass
+  server:
+    port: 8080
+
+  ai:
+    url: http://<FASTAPI-IP>:5000/ai  # FastAPI GCP GCE IP 또는 내부 VPN 주소
     
     ```
     
