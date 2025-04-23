@@ -75,9 +75,7 @@ nginx
   [GCP GCE (GPU)]
   ├── FastAPI
 ```
-<img width="1371" alt="스크린샷 2025-04-22 오후 8 32 04" src="https://github.com/user-attachments/assets/e6e46fd0-7033-464c-a61c-4fbfe9814c25" />
-
-
+![docker0422-1단계 drawio](https://github.com/user-attachments/assets/41e1ebab-e39b-4331-bfb6-f6ca5813b077)
 
 
 
