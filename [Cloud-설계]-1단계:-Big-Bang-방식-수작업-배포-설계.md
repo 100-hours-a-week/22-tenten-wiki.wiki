@@ -421,7 +421,66 @@ location / {
 
 ```
 
-- 페이지에 상세한 점검 시간(ex. 11:00 ~ 11:30/ 트래픽 적은 시간에 실행할 계획) 안내하기
+- 페이지에 상세한 점검 시간(ex. 13:00 ~ 13:30/ 트래픽 적은 시간에 실행할 계획) 안내하기
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>서비스 점검 중</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #f9f9f9, #ececec);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      text-align: center;
+      padding: 2rem 3rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: #e74c3c;
+    }
+    p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .time {
+      font-weight: bold;
+      color: #555;
+    }
+    .logo {
+      width: 100px;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" alt="maintenance" class="logo" />
+    <h1>서비스 점검 중입니다</h1>
+    <p>현재 더 나은 서비스를 위해 시스템 점검을 진행 중입니다.</p>
+    <p class="time">점검 시간: 13:00 ~ 13:30</p>
+    <p>불편을 드려 죄송합니다. 빠른 시간 내에 정상화하겠습니다.</p>
+  </div>
+</body>
+</html>
+
+```
+<img width="923" alt="스크린샷 2025-04-24 오전 11 33 28" src="https://github.com/user-attachments/assets/70e7b6e7-b955-4744-b1b7-3974586bf340" />
+
+
 ---
 
 ## 4. 수동 롤백 전략
