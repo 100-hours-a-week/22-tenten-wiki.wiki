@@ -13,6 +13,7 @@
 
 <a href="https://github.com/100-hours-a-week/22-tenten-wiki/wiki/%5BCloud-%EC%84%A4%EA%B3%84%5D-6%EB%8B%A8%EA%B3%84:-Kubernetes(AWS-ECS-or-EKS)%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94">6단계: Kubernetes(AWS EKS)기반 배포 자동화</a>
 
+---
 
  현재 본 프로젝트에서는 카카오테크 부트캠프 수강생 전용 커뮤니티 ‘KakaoBase’ 를 개발중이다. 수강생들에게 서비스를 배포하기 위해 필요한 자원들을 클라우드로 구축할 예정이다. 본 프로젝트에서 클라우드를 사용하는 이유는 다음과 같다.
 
