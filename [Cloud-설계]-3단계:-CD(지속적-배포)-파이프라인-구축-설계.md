@@ -155,7 +155,7 @@ PR → 코드 리뷰 → Merge → CI 빌드 → CD 배포 → GitHub Release �
 ## 2-2. CD 다이어그램
 
 ### 📌 전체 아키텍처 구성도
-![docker0422-2, 3단계 drawio](https://github.com/user-attachments/assets/86f5636e-4341-4bad-b287-542841c48762)
+![docker0422-2, 3단계 drawio (1)](https://github.com/user-attachments/assets/31f76285-96f9-40d1-bfcc-6429d5f17dfb)
 
 ### 📌 CD 파이프라인 다이어그램
 <img width="895" alt="최종 CD pipeline" src="https://github.com/user-attachments/assets/b5e7af82-2c77-447b-ab0b-05d1dd0e43a4" />
