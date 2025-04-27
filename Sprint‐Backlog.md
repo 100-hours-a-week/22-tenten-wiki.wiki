@@ -59,6 +59,7 @@
 [FULLSTACK] 게시글 CRUD 구현 | 25.04.30~25.05.04 | daisy, rick
 [FULLSTACK] 좋아요 기능 구현 | 25.05.05~25.05.07 | daisy, rick
 [CLOUD] 클라우드 MVP 배포 | 25.04.30~25.05.02 | hazel, marcello
+[AI] GCP로 모델 서빙 환경 구축 | 25.05.01~25.05.02 | astra, dobby
 [AI] LoRA 파인튜닝 및 성능 평가 | 25.05.01~25.05.05 | astra, dobby
 [AI] Whisper 기반 자막 생성 기능 구축 | 25.04.30~25.05.03 | astra, dobby
 [AI] STT 성능 및 다국어 대응 논의 | 25.05.04~25.05.07 | astra, dobby
