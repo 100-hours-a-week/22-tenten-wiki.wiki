@@ -16,12 +16,12 @@
 이름 | 기간 | 담당자 | 현황
 -- | -- | -- | --
 [ALL] 화면설계서 & 기능정의서 컨펌 | 2025.04.14 | hazel, marcello, daisy, rick, astra, dobby | 완료
-[CLOUD] 1단계: Big Bang 방식 수작업 배포 설계 | 2025.04.14 ~ 2025.04.18 | marcello | 완료
-[CLOUD] 2단계: CI(지속적 통합) 파이프라인 구축 설계 | 2025.04.14 ~ 2025.04.18 | hazel | 완료
-[CLOUD] 3단계: CD(지속적 배포) 파이프라인 구축 | 2025.04.14 ~ 2025.04.18 | hazel | 완료
-[CLOUD] 4단계: Docker 컨테이너화 배포 | 2025.04.21 ~ 2025.04.25 | hazel, marcello | 진행 중
-[CLOUD] 5단계: Kubeadm 오케스트레이션 | 2025.04.21 ~ 2025.04.25 | hazel, marcello | 진행 중
-[CLOUD] 6단계: Kubernetes(AWS ECS or EKS)기반 배포 자동화 | 2025.04.21 ~ 2025.04.25 | hazel, marcello | 진행 중
+[CLOUD] 1단계: Big Bang 방식 수작업 배포 설계 | 2025.04.14 ~ 2025.04.24 | marcello | 완료
+[CLOUD] 2단계: CI(지속적 통합) 파이프라인 구축 설계 | 2025.04.14 ~ 2025.04.24 | hazel | 완료
+[CLOUD] 3단계: CD(지속적 배포) 파이프라인 구축 | 2025.04.14 ~ 2025.04.24 | hazel | 완료
+[CLOUD] 4단계: Docker 컨테이너화 배포 | 2025.04.23 ~ 2025.04.29 | hazel, marcello | 진행 중
+[CLOUD] 5단계: Kubeadm 오케스트레이션 | 2025.04.23 ~ 2025.04.29 | hazel, marcello | 진행 중
+[CLOUD] 6단계: Kubernetes(AWS ECS or EKS)기반 배포 자동화 | 2025.04.23 ~ 2025.04.29 | hazel, marcello | 진행 중
 [BE] 1단계: ERD설계&테이블 정의서 작성 | 2025.04.14~2025.04.20 | rick | 완료(검토 대기중) | 
 [BE] 2단계: API 명세서 작성 | 2025.04.21~2025.04.22 | rick | 진행중 | 
 [BE] 3단계: 기술 검토/선정 및 문서 작성 | 2025.04.23| rick | 시작 전 | 
