@@ -77,10 +77,11 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 1 | [FULL] 게시글 CRUD 구현 | 2.0 | daisy, rick | SNS 서비스의 주 기능이며, 이후 좋아요, 댓글 등과 연결됨 / 사용자 랜딩 페이지 제공
 2 | [FULL] 회원가입/로그인 구현 (OAUTH 포함?) | 1.0 | daisy, rick | 서비스 기본 진입 구조이자 보안 요소 포함 / 모든 사용자 인증 기반 기능의 핵심
 3 | [CLOUD] 클라우드 빅뱅 배포 | 2.0 | hazel, marcello | 기능이 쌓이기 전에 배포 체계 확보 필요 / 실 배포 환경 통합 테스트
-4 | [AI] LoRA 파인튜닝 및 성능 평가 | 2.0 | astra, dobby | 모델 성능 향상 작업 / 데이터셋이 준비된 이후 실험
-5 | [AI] Whisper를 통한 자막 생성 기능 구축 | 1.0 | astra, dobby | 영상 요약 기능 기반 / 모델 준비 시 빠르게 프로토타입
-6 | [FULL] 좋아요 구현 | 1.0 | daisy, rick | SNS 상호작용에 필요한 서브 기능 / CRUD 기반 완료 후
-7 | [AI]  STT 성능 및 다국어 대응 논의 | 1.0 | astra, dobby | 글로벌 대응성 검토용 / 기술 도입 여부 및 전략 논의
+4 | [AI] GCP로 모델 서빙 환경 구축 | 1.0 | astra, dobby | 모델 실험 및 서빙 전 환경 구축 작업 
+5 | [AI] LoRA 파인튜닝 및 성능 평가 | 2.0 | astra, dobby | 모델 성능 향상 작업 / 데이터셋이 준비된 이후 실험
+6 | [AI] Whisper를 통한 자막 생성 기능 구축 | 1.0 | astra, dobby | 영상 요약 기능 기반 / 모델 준비 시 빠르게 프로토타입
+7 | [FULL] 좋아요 구현 | 1.0 | daisy, rick | SNS 상호작용에 필요한 서브 기능 / CRUD 기반 완료 후
+8 | [AI]  STT 성능 및 다국어 대응 논의 | 1.0 | astra, dobby | 글로벌 대응성 검토용 / 기술 도입 여부 및 전략 논의
 
 🧩 스프린트 4
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
