@@ -53,16 +53,16 @@
 
 ### 스프린트 3 (25.04.28~25.05.09)
 
-이름 | 기간 | 담당자
--- | -- | --
-[FULLSTACK] 회원가입/로그인 구현 | 25.04.28~25.04.30 | daisy, rick
-[FULLSTACK] 게시글 CRUD 구현 | 25.04.30~25.05.04 | daisy, rick
-[FULLSTACK] 좋아요 기능 구현 | 25.05.05~25.05.07 | daisy, rick
-[CLOUD] 클라우드 MVP 배포 | 25.04.30~25.05.02 | hazel, marcello
-[AI] GCP로 모델 서빙 환경 구축 | 25.04.30~25.05.02 | astra, dobby
-[AI] Whisper 기반 자막 생성 기능 구축 | 25.04.30~25.05.03 | astra, dobby
-[AI] LoRA 파인튜닝 및 성능 평가 | 25.05.01~25.05.05 | astra, dobby
-[AI] STT 성능 및 다국어 대응 논의 | 25.05.04~25.05.07 | astra, dobby
+이름 | 기간 | 담당자 | 현황
+-- | -- | -- | --
+[FULLSTACK] 회원가입/로그인 구현 | 25.04.28~25.04.30 | daisy, rick | 시작 전
+[FULLSTACK] 게시글 CRUD 구현 | 25.04.30~25.05.04 | daisy, rick | 시작 전
+[FULLSTACK] 좋아요 기능 구현 | 25.05.05~25.05.07 | daisy, rick | 시작 전
+[CLOUD] 클라우드 MVP 배포 | 25.04.30~25.05.02 | hazel, marcello | 시작 전
+[AI] GCP로 모델 서빙 환경 구축 | 25.04.30~25.05.02 | astra, dobby | 시작 전
+[AI] Whisper 기반 자막 생성 기능 구축 | 25.04.30~25.05.03 | astra, dobby | 시작 전
+[AI] LoRA 파인튜닝 및 성능 평가 | 25.05.01~25.05.05 | astra, dobby | 시작 전
+[AI] STT 성능 및 다국어 대응 논의 | 25.05.04~25.05.07 | astra, dobby | 시작 전
 
 </div>
 
