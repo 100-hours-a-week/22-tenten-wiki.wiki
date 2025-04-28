@@ -72,16 +72,24 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 
 
 🧩 스프린트 3
-우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
--- | -- | -- | -- | --
-1 | [FULL] 게시글 CRUD 구현 | 2.0 | daisy, rick | SNS 서비스의 주 기능이며, 이후 좋아요, 댓글 등과 연결됨 / 사용자 랜딩 페이지 제공
-2 | [FULL] 회원가입/로그인 구현 (OAUTH 포함?) | 1.0 | daisy, rick | 서비스 기본 진입 구조이자 보안 요소 포함 / 모든 사용자 인증 기반 기능의 핵심
-3 | [CLOUD] 클라우드 빅뱅 배포 | 2.0 | hazel, marcello | 기능이 쌓이기 전에 배포 체계 확보 필요 / 실 배포 환경 통합 테스트
-4 | [AI] GCP로 모델 서빙 환경 구축 | 1.0 | astra, dobby | 모델 실험 및 서빙 전 환경 구축 작업 
-5 | [AI] LoRA 파인튜닝 및 성능 평가 | 2.0 | astra, dobby | 모델 성능 향상 작업 / 데이터셋이 준비된 이후 실험
-6 | [AI] Whisper를 통한 자막 생성 기능 구축 | 1.0 | astra, dobby | 영상 요약 기능 기반 / 모델 준비 시 빠르게 프로토타입
-7 | [FULL] 좋아요 구현 | 1.0 | daisy, rick | SNS 상호작용에 필요한 서브 기능 / CRUD 기반 완료 후
-8 | [AI]  STT 성능 및 다국어 대응 논의 | 1.0 | astra, dobby | 글로벌 대응성 검토용 / 기술 도입 여부 및 전략 논의
+| 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유 |
+|:--|:--|:--|:--|:--|
+| 1 | [FULLSTACK] 회원가입/로그인 구현 (OAUTH 포함?) | 1.5 | daisy, rick | 사용자 인증/보안 기반, 서비스 진입 필수 |
+| 2 | [FULLSTACK] 게시글 CRUD 구현 | 2.0 | daisy, rick | SNS 서비스 핵심 기능 / 이후 좋아요, 댓글 등과 연결됨 |
+| 3 | [CLOUD] 클라우드 MVP 빅뱅 배포 | 2.0 | hazel, marcello | 실환경 통합 테스트 및 최종 점검 |
+| 4 | [BE] API 명세서 작성 | 2.0 | rick | 스프린트 2 carry-over, 백엔드/프론트 협업 핵심 |
+| 5 | [FE] 프로젝트 도메인 테크스펙 작성 | 1.5 | daisy | 스프린트 2 carry-over, 화면/API 일치성 확보 |
+| 6 | [FE] 프론트엔드 개발 표준 및 구조 설계 | 1.0 | daisy | 스프린트 2 carry-over, 폴더/컴포넌트 구조 정립 |
+| 7 | [FE] 성능 최적화 방안 설계 | 1.0 | daisy | 스프린트 2 carry-over, MVP 최적화 대응 |
+| 8 | [AI] 캐릭터별 대화 데이터셋 생성 (~400쌍) | 1.0 | astra | 스프린트 2 carry-over, LoRA 파인튜닝 기반 |
+| 9 | [AI] GCP로 모델 서빙 환경 구축 | 1.0 | astra, dobby | 모델 서빙 환경 통합 |
+| 10 | [AI] Whisper 기반 자막 생성 기능 구축 | 1.0 | astra, dobby | 영상 요약 기능 프로토타입 제작 |
+| 11 | [AI] LoRA 파인튜닝 및 성능 평가 | 2.0 | astra, dobby | 모델 미세조정 및 실험 |
+| 12 | [AI] STT 성능 및 다국어 대응 논의 | 1.0 | astra, dobby | 글로벌 대응 가능성 논의 |
+| 13 | [FULLSTACK] 좋아요 기능 구현 | 1.0 | daisy, rick | SNS 서브 기능 및 사용자 상호작용 강화 |
+| 14 | [CLOUD] 4단계: Docker 컨테이너화 배포 | 1.5 | hazel, marcello | 스프린트 2 carry-over, EC2 기반 초기 환경 준비 |
+| 15 | [CLOUD] 5단계: Kubeadm 오케스트레이션 | 1.5 | hazel, marcello | 스프린트 2 carry-over, 자체 클러스터 관리 기반 |
+| 16 | [CLOUD] 6단계: Kubernetes(AWS ECS or EKS)기반 배포 자동화 | 1.5 | hazel, marcello | 스프린트 2 carry-over, 최종 운영 환경 구성 준비 |
 
 🧩 스프린트 4
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
