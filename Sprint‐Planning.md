@@ -64,7 +64,6 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 | 17 | [AI] RAG 구현 여부 검토 | 1.0 | astra, dobby | Retrieval 기반 확장성 검토 / LLM 성능 강화 방향 |
 | 18 | [AI] MCP 구현 여부 검토 | 1.0 | astra, dobby | 모델 간 context 공유 설계 / 진행 직전 단계 |
 | 19 | [CLOUD] 클라우드 아키텍처 설계 및 비용 산정 | 1.0 | hazel, marcello | 1~4차 배포 단계별 비용 및 구조 검토용 / 병렬 진행 |
-| 20 | [AI] 최종 통합 설계 및 회고 | 0.5 | astra, dobby | 스프린트 마지막 회고 및 통합 문서 / 정리용 |
 | 21 | [FE] 설계 3단계 - 프로젝트 도메인 테크스펙 작성 | 2.0 | daisy | 개발 전 도메인별 구체화 필요 |
 | 22 | [FE] 설계 4단계 - 프론트엔드 개발 표준 및 구조 설계 | 1.0 | daisy | 개발 전 폴더 구조 설계 후 구현 필요 |
 | 23 | [FE] 설계 5단계 - 성능 최적화 방안 설계 | 1.0 | daisy | mvp 개발 이후 진행하거나 개발과 병렬 진행해도 무관 |
@@ -90,6 +89,8 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 | 20 | [AI] 소셜봇 프롬프트 구현 | 1.0 | astra | 모델 서빙 |
 | 21 | [AI] FastAPI 구현 | 1.0 | astra, dobby | 모델 서빙 | 
 | 22 | [AI] GCP에서 릴리즈버전 통신 테스트 | 1.0 | astra, dobby | GCP에서 FastAPI로 다른 팀과 통신 |
+| 23 | [AI] 서비스 인프라 확장성과 모니터링 설계 | 0.5 | astra, dobby | 스프린트 2 carry-over, gcp 관련 설계 / 정리용 |
+| 24 | [AI] 최종 통합 설계 및 회고 | 0.5 | astra, dobby | 스프린트 2 carry-over, 스프린트 마지막 회고 및 통합 문서 / 정리용 |
 
 
 ### 🧩 스프린트 4
