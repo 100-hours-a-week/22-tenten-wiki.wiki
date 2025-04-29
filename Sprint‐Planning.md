@@ -54,16 +54,15 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 | 6 | [FE] 기술 스택 선정 | 3.0 | daisy | 개발 전 필수적 설계, 버전 맞추기 중요 |
 | 7 | [FE] 유저플로우 차트 작성 | 1.0 | daisy | UI 흐름 정립 필요 / 화면설계서 기반 진행 중이며 완료 필요 |
 | 8 | [CLOUD] Kubeadm 오케스트레이션 설계 | 1.0 | hazel, marcello | Docker 이후 바로 연계됨 / 5단계 예정 작업 선제 준비 필요 |
-| 9 | [AI] 캐릭터별 대화 데이터셋 생성 (~400쌍) | 1.0 | astra | 파인튜닝 리소스 구축 / 현재 진행 중 / 일정 내 완료 필수 |
 | 10 | [AI] 유투브 요약 기능 계획 | 1.0 | dobby | 기능 구현 완료 / 발생 가능한 예외 구체화 및 처리 완료 / 진행 완료 |
 | 11 | [AI] 추론 성능 프로파일링 및 병목 분석 | 1.0 | astra, dobby | 진행 중 / 최적화 기반 지표 수집 단계 / 후속 작업 기반 |
 | 12 | [AI] 최적화 기법 적용 및 테스트 | 1.0 | astra, dobby | 진행 중 / 프로파일링 연동 작업 / 성능 개선 목적 |
 | 13 | [AI] 모듈화 설계안 및 아키텍처 다이어그램 작성 | 1.0 | astra, dobby | 병렬 설계 문서화 / API 연동 구조 정의 포함 |
 | 14 | [CLOUD] Kubernetes 기반 배포 자동화 설계 | 1.0 | hazel, marcello | 6단계 / ECS or EKS 도입 설계 / 최종 배포 전략 포함 |
 | 15 | [BE] 프로젝트 도메인 테크스펙 작성 | 1.0 | rick | 백엔드 도메인 정의 / API 스펙 후속 문서 |
-| 16 | [AI] LangChain 기반 멀티스텝 AI 구현 검토 | 1.0 | astra, dobby | 스텝 기반 유저 시나리오 반영 여부 판단 / 일정 진입 중 |
-| 17 | [AI] RAG 설계 | 1.0 | astra, dobby | Retrieval 기반 확장성 검토 / LLM 성능 강화 방향 |
-| 18 | [AI] MCP 프로토콜 설계 | 1.0 | astra, dobby | 모델 간 context 공유 설계 / 진행 직전 단계 |
+| 16 | [AI] LangChain 기반 멀티스텝 AI 구현 여부 검토 | 1.0 | astra, dobby | 스텝 기반 유저 시나리오 반영 여부 판단 / 일정 진입 중 |
+| 17 | [AI] RAG 구현 여부 검토 | 1.0 | astra, dobby | Retrieval 기반 확장성 검토 / LLM 성능 강화 방향 |
+| 18 | [AI] MCP 구현 여부 검토 | 1.0 | astra, dobby | 모델 간 context 공유 설계 / 진행 직전 단계 |
 | 19 | [CLOUD] 클라우드 아키텍처 설계 및 비용 산정 | 1.0 | hazel, marcello | 1~4차 배포 단계별 비용 및 구조 검토용 / 병렬 진행 |
 | 20 | [AI] 최종 통합 설계 및 회고 | 0.5 | astra, dobby | 스프린트 마지막 회고 및 통합 문서 / 정리용 |
 | 21 | [FE] 설계 3단계 - 프로젝트 도메인 테크스펙 작성 | 2.0 | daisy | 개발 전 도메인별 구체화 필요 |
@@ -81,15 +80,17 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 | 5 | [FE] 프로젝트 도메인 테크스펙 작성 | 1.5 | daisy | 스프린트 2 carry-over, 화면/API 일치성 확보 |
 | 6 | [FE] 프론트엔드 개발 표준 및 구조 설계 | 1.0 | daisy | 스프린트 2 carry-over, 폴더/컴포넌트 구조 정립 |
 | 7 | [FE] 성능 최적화 방안 설계 | 1.0 | daisy | 스프린트 2 carry-over, MVP 최적화 대응 |
-| 8 | [AI] 캐릭터별 대화 데이터셋 생성 (~400쌍) | 1.0 | astra | 스프린트 2 carry-over, LoRA 파인튜닝 기반 |
-| 9 | [AI] GCP로 모델 서빙 환경 구축 | 1.0 | astra, dobby | 모델 서빙 환경 통합 |
-| 10 | [AI] Whisper 기반 자막 생성 기능 구축 | 1.0 | astra, dobby | 영상 요약 기능 프로토타입 제작 |
-| 11 | [AI] LoRA 파인튜닝 및 성능 평가 | 2.0 | astra, dobby | 모델 미세조정 및 실험 |
-| 12 | [AI] STT 성능 및 다국어 대응 논의 | 1.0 | astra, dobby | 글로벌 대응 가능성 논의 |
 | 13 | [FULLSTACK] 좋아요 기능 구현 | 1.0 | daisy, rick | SNS 서브 기능 및 사용자 상호작용 강화 |
 | 14 | [CLOUD] 4단계: Docker 컨테이너화 배포 | 1.5 | hazel, marcello | 스프린트 2 carry-over, EC2 기반 초기 환경 준비 |
 | 15 | [CLOUD] 5단계: Kubeadm 오케스트레이션 | 1.5 | hazel, marcello | 스프린트 2 carry-over, 자체 클러스터 관리 기반 |
 | 16 | [CLOUD] 6단계: Kubernetes(AWS ECS or EKS)기반 배포 자동화 | 1.5 | hazel, marcello | 스프린트 2 carry-over, 최종 운영 환경 구성 준비 |
+| 17 | [AI] 디자인 패턴 설계 | 1.0 | astra, dobby | 서빙 환경 세팅 | 
+| 18 | [AI] LLM 서빙 프레임워크 선택 | 1.0 | astra, dobby | 모델 서빙 | 
+| 19 | [AI] 유튜브 요약 프롬프트 구현 | 1.0 | astra, dobby | 모델 서빙 |
+| 20 | [AI] 소셜봇 프롬프트 구현 | 1.0 | astra, dobby | 모델 서빙 |
+| 21 | [AI] FastAPI 구현 | 1.0 | astra, dobby | 모델 서빙 | 
+| 22 | [AI] 릴리즈버전 통신 테스트 | 1.0 | astra, dobby | 모델 서빙 |
+
 
 🧩 스프린트 4
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
@@ -99,8 +100,14 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 3 | [FULL] 팔로우/팔로잉 구현 | 1.5 | daisy, rick | SNS 구조 강화 필수
 4 | [FE] next.js 마이그레이션 및 재설계 | 1.5 | daisy | 프론트 구조 리팩토링 / SEO 및 유지보수성 향상
 5 | [CLOUD] 클라우드 도커 콘솔 기반 배포 | 1.5 | hazel, marcello | 2차 배포 준비 / 운영 편의성 확보
-6 | [AI] LangChain & LLM 기반 요약 기획 | 1 | astra, dobby | LLM 파이프라인 기획 / 후속 스프린트와 연계
-7 | [AI] 게시물 작성/댓글 빈도, 업데이트 주기 등 ‘봇 활동 정책’ 설계 | 0.5 | astra, dobby | 자동화된 반응 제어 기준 수립 / 후속 개발 부담 경감
+7 | [AI] 게시물 작성/댓글 빈도, 업데이트 주기 등 ‘봇 활동 정책’ 업데이트 | 0.5 | astra, dobby | 자동화된 반응 제어 기준 수립 / 후속 개발 부담 경감
+8 | [AI] 유튜브 요약 기능 관련 유저 반응 수집 | 0.5 | astra, dobby | 자동화된 반응 제어 기준 수립 / 후속 개발 부담 경감
+8 | [AI] 소셜봇 관련 유저 반응 수집 | 0.5 | astra, dobby | 자동화된 반응 제어 기준 수립 / 후속 개발 부담 경감
+9 | [AI] 파인튜닝을 위한 요약 관련 데이터세트 선택  | 1.0 | astra | 파인튜닝 리소스 구축 / 일정 내 완료 필수 
+10 | [AI] 파인튜닝을 위한 멀티턴 관련 데이터세트 선택  | 1.0 | astra | 파인튜닝 리소스 구축 / 일정 내 완료 필수 
+10 | [AI] 유튜브 요약 파인튜닝을 위한 GCP 환경 세팅 | 1.0 | astra | 파인튜닝 리소스 구축 / 일정 내 완료 필수 
+10 | [AI] 소셜봇 파인튜닝을 위한 GCP 환경 세팅 | 1.0 | astra | 파인튜닝 리소스 구축 / 일정 내 완료 필수 
+
 
 🧩 스프린트 5
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
@@ -109,7 +116,8 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 2 | [ALL] 버그 수정 및 정책 보완 | 2 | daisy, rick, astra, dobby, hazel, marcello | 릴리즈 이후 오류 및 정책 강화 대응 / 전체 서비스 품질 핵심
 3 | [CLOUD] 클라우드 도커 테라폼 기반 배포 | 2 | hazel, marcello | IaC 기반 자동화 / 운영 신뢰성과 반복 배포 확보
 4 | [AI] 소셜봇 서비스 안정화(봇의 반응 로그 수집 및 시각화) | 2 | astra, dobby | 봇 품질 및 반응성 개선 위한 핵심 운영 피드백 루프
-5 | [AI] 프롬프트 최적화 및 요약 스타일 논의 | 1.5 | astra, dobby | 실사용에 최적화된 ai 품질 개선 / 데이터 기반 튜닝
+11 | [AI] 소셜봇 파인튜닝 | 2.0 | astra, dobby | 모델 미세조정 및 실험
+11 | [AI] 유튜브 요약 파인튜닝 | 2.0 | astra, dobby | 모델 미세조정 및 실험
 
 🧩 스프린트 6
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
@@ -118,8 +126,8 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 2 | [AI] Multi-bot 구조 구현 (분기 처리) | 2 | astra, dobby | 다양한 페르소나 분기 및 대화 흐름 제어 구조 설계
 3 | [CLOUD] 클라우드 보안, 모니터링 서비스 구축 | 2 | hazel, marcello | 운영 환경 보안 및 실시간 리소스 상태 확인
 4 | [AI] 소셜봇 추가 (LoRA 추가 학습) | 1 | astra, dobby | 기존 구조 확장 / 추가 fine-tune 적용 / 캐릭터 확장
-5 | [AI] 텍스트/영상 요약 통합 로직 기획 | 1 | astra, dobby | 멀티모달 대응 위한 로직 통합 설계 / 콘텐츠 요약 기반 마련
-6 | [AI] 유저 피드백 반영 | 1 | astra, dobby | 사용자 의견 반영 기반 기능 개선 / 서비스 만족도 향상
+5 | [AI] 파인튜닝 모델 업데이트 | 1 | astra, dobby | 기존 구조 확장 / 추가 fine-tune 적용 / 캐릭터 확장
+6 | [AI] 유저 피드백 수집 | 1 | astra, dobby | 사용자 의견 반영 기반 기능 개선 / 서비스 만족도 향상
 
 🧩 스프린트 7
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
@@ -127,8 +135,9 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 1 | [AI] 소셜봇과의 인터랙션 로직 개선 및 최적화 | 2 | astra, dobby | 사용자-봇 상호작용 자연스러움 개선 / 대화 흐름 최적화 / LLM UX 완성도 확보
 2 | [CLOUD] 클라우드 k8s 구축 준비 | 2 | hazel, marcello | 배포 확장 준비 / 쿠버네티스 전환 사전 작업 / 도커 기반 구조 고도화
 3 | [FULL] 깃허브 랭킹 구현 | 2 | daisy, rick | 외부 API 및 정렬 로직 구현 / 유저 활동 시각화 기능 / 협업 유도
-4 | [AI] 자막 없음, 링크 비정상 등 오류 처리 추가 | 2 | astra, dobby | 영상 요약 기능의 예외 케이스 처리 / 사용자 경험 향상
+4 | [AI] 유튜브 요약기능 안정성 평가 | 2 | astra, dobby | 영상 요약 기능의 예외 케이스 처리 / 사용자 경험 향상
 5 | [AI] 소셜봇 응답 다양화 실험 및 안정성 평가 | 2 | astra, dobby | 반복 대화 방지 / UX 향상 / 소셜봇 인터랙션 개선
+6 | [AI] 유저 피드백 수집 및 반영 | 1 | astra, dobby | 사용자 의견 반영 기반 기능 개선 / 서비스 만족도 향상
 
 🧩 스프린트 8
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
@@ -136,7 +145,7 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 1 | [ALL] 부하테스트 대응 로직 구현 | 3 | daisy, rick, astra, dobby, hazel, marcello | 실 사용자 시뮬레이션을 통해 시스템 안정성 확보 / 운영 에러 방지 위한 마지노선
 2 | [CLOUD] 클라우드 k8s 구축 | 3 | hazel, marcello | 전체 서비스 확장성과 배포 자동화 위한 핵심 인프라 작업 / 클라우드 인프라 완성
 3 | [BE] 전체 API 쿼리 최적화 | 1.5 | rick | 성능 병목 해결 / 사용자 경험 개선 / 대규모 사용자 유입 대비
-4 | [AI] 요약 텍스트 하이라이트/토글 기능 개발 | 1.5 | astra, dobby | 요약 결과 UX 향상 / 결과 가독성과 피드백 기능 강화
+4 | [AI] 유저 피드백 반영 및 서비스 안정화 | 1.5 | astra, dobby | 사용자 경험 개선
 5 | [FE] 이벤트, css 향상 | 1 | daisy | UX 디테일 향상 / 전체 프론트 마감 퀄리티 강화
 
 🧩 스프린트 9
