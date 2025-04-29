@@ -1,6 +1,114 @@
 # 단계 3: 서비스 아키텍처 모듈
+## 1. 디자인패턴 설계
+### 1. 계층적 아키텍처
+```
+├── main.py
+├── api/
+│   └── endpoints/
+│        │   ├── youtube_summary_router.py
+│        │   ├── bot_posts_router.py
+│        │   ├── bot_comments_router.py
+│        │   └── bot_chats_router.py
+│        └── controllers/
+│            ├── youtube_summary_controller.py
+│            ├── bot_posts_controller.py
+│            ├── bot_comments_controller.py
+│            └── bot_chats_controller.py 
+│
+├── services/
+│   ├── youtube_summary_service.py     
+│   ├── bot_posts_service.py
+│   ├── bot_comments_service.py
+│   └── bot_chats_service.py         
+│
+├── models/
+│   └── koalpha_loader.py               
+│
+├── core/
+│   ├── prompt_templates/
+│   │   ├── youtube_summary_prompt.py 
+│   │   ├── bot_posts_prompt.py
+│   │   ├── bot_comments_prompt.py
+│   │   └── bot_chats_prompt.py     
+│   └── cache.py                      
+│
+└── utils/
+    ├── logger.py                  
+    └── error_handler.py              
+```
 
-## 1. 모듈화 적용 후 서비스 아키텍처 다이어그램 및 모듈 간 인터페이스 설계 내용
+### 2. Router-Controller-Service 패턴
+### **🌐 Router 계층**
+
+```
+api/
+└── endpoints/
+     ├── youtube_summary_router.py
+     ├── bot_posts_router.py
+     ├── bot_comments_router.py
+     └── bot_chats_router.py
+```
+
+**주요 책임:**
+
+- HTTP 요청 라우팅
+- URL 경로 및 HTTP 메서드 정의
+- 미들웨어 적용 (인증, 로깅 등)
+- 컨트롤러 호출
+
+### **🎮 Controller 계층**
+
+```
+api/
+└── endpoints/
+     └── controllers/
+         ├── youtube_summary_controller.py
+         ├── bot_posts_controller.py
+         ├── bot_comments_controller.py
+         └── bot_chats_controller.py 
+```
+
+**주요 책임:**
+
+- 입력 데이터 검증
+- 비즈니스 로직 조정
+- 서비스 계층 호출
+- 응답 형식 처리
+- 예외 처리
+
+### **⚙️ Service 계층**
+
+```
+services/
+   ├── youtube_summary_service.py     
+   ├── bot_posts_service.py
+   ├── bot_comments_service.py
+   └── bot_chats_service.py 
+```
+
+**주요 책임:**
+
+- 핵심 비즈니스 로직 구현
+- 데이터 처리 및 변환
+- 외부 API 통합
+- 트랜잭션 관리
+- 도메인 규칙 적용
+
+### 3. API 요청 흐름
+```mermaid
+sequenceDiagram
+    Client->>Router: HTTP 요청
+    Router->>Controller: 요청 전달
+    Controller->>Service: 비즈니스 로직 요청
+    Service->>External Backend: API 호출
+    External Backend-->>Service: 응답
+    Service->>Service: AI 모델 처리
+    Service-->>Controller: 결과 반환
+    Controller-->>Router: 형식화된 응답
+    Router-->>Client: HTTP 응답
+```
+
+## 2. 모듈화 적용 후 서비스 아키텍처 다이어그램 및 모듈 간 인터페이스 설계 내용
 ### overview
 ![Image](https://github.com/user-attachments/assets/c19b35ad-b8ee-4366-b771-ad38ebba15c9)
 
@@ -10,7 +118,7 @@
 ### module 2 : 소셜봇
 <p align="center"><img width="1000" alt="Image" src="https://github.com/user-attachments/assets/33829dd8-b5d0-435d-bd42-edaaa656c6c2" /></p>
 
-## 2. 각 모듈의 책임과 기능
+## 3. 각 모듈의 책임과 기능
 ### 1) API 게이트웨이 (FastAPI Router)
 
 - **책임**
@@ -65,7 +173,7 @@
         - 길이 제한, 마크다운·이모지 적용
     - 최종 응답 성공 시 → `201 {"message": "success", "data": {…}}`
 
-## 3. 모듈화로 기대되는 효과
+## 4. 모듈화로 기대되는 효과
 1. **유지보수성 향상**
     - 각 모듈이 독립적으로 책임을 갖기 때문에, 특정 기능(예: 요약 로직, 소셜봇 응답 생성) 변경 시 전체 시스템에 미치는 영향 최소화
     - 오류 발생 시 원인 추적이 쉽고, 수정 범위를 좁혀 빠르게 대응 가능
