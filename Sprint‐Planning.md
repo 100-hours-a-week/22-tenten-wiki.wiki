@@ -96,7 +96,7 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 ### 🧩 스프린트 4
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
-1 | [AI] GCP에서 ai 기능 배포 | 1.0 | astra, dobby | 실제 유저에게 서빙 
+1 | [AI] GCP에서 AI 모델 배포 | 1.0 | astra, dobby | 실제 유저에게 서빙 
 2 | [FULL] 마이페이지 조회 및 수정 구현 | 1.5 | daisy, rick | 사용자 중심 기능 마무리 단계 / 개인정보 확인 및 변경
 3 | [FULL] 팔로우/팔로잉 구현 | 1.5 | daisy, rick | SNS 구조 강화 필수
 4 | [FE] next.js 마이그레이션 및 재설계 | 1.5 | daisy | 프론트 구조 리팩토링 / SEO 및 유지보수성 향상
