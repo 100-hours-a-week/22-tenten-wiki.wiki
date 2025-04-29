@@ -34,7 +34,7 @@
 
 ## 스프린트 플래닝 포커 카드 통합본
 
-🧩 스프린트 1
+### 🧩 스프린트 1
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [ALL] 서비스 기획 | 3.0 | daisy, rick, astra, dobby, hazel, marcello | 전체 기획 방향성과 핵심 기능 정의가 포함되어 가장 중요함 / 전체 서비스 구조와 방향을 먼저 잡아야 화면 설계 및 기능 정의가 가능함
@@ -42,7 +42,7 @@
 3 | [ALL] 기능 정의서 | 2.5 | daisy, rick, astra, dobby, hazel, marcello | 기획/기능 정의 이후 시각화되어야 개발 흐름이 잡힘 / UX 흐름을 시각화하고 후속 기능 정의 기반
 4 | [AI] 소셜봇 기술 검토 및 LLM 모델 탐색 | 1.5 | astra, dobby | 초기 모델 선정 실패 시 전체 기능이 변경될 위험 있음 / 인공지능 기능을 위한 기술 선행 검토는 필요하지만, 개발보다 전 단계로 상대적 우선순위는 중간
 
-🧩 스프린트 2
+### 🧩 스프린트 2
 https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 | 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유 |
 |----------|--------|----------------|--------|------|
@@ -70,7 +70,7 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 | 23 | [FE] 설계 5단계 - 성능 최적화 방안 설계 | 1.0 | daisy | mvp 개발 이후 진행하거나 개발과 병렬 진행해도 무관 |
 
 
-🧩 스프린트 3
+### 🧩 스프린트 3
 | 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유 |
 |:--|:--|:--|:--|:--|
 | 1 | [FULLSTACK] 회원가입/로그인 구현 (OAUTH 포함?) | 1.5 | daisy, rick | 사용자 인증/보안 기반, 서비스 진입 필수 |
@@ -92,7 +92,7 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 | 22 | [AI] 릴리즈버전 통신 테스트 | 1.0 | astra, dobby | 모델 서빙 |
 
 
-🧩 스프린트 4
+### 🧩 스프린트 4
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [AI] LLM + LoRA 구조로 서빙 구현 (FastAPI + GPU 인스턴스) | 2 | astra, dobby | 실제 AI 서비스 서빙 구조 / GPU + FastAPI 구조
@@ -109,7 +109,7 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 10 | [AI] 소셜봇 파인튜닝을 위한 GCP 환경 세팅 | 1.0 | astra | 파인튜닝 리소스 구축 / 일정 내 완료 필수 
 
 
-🧩 스프린트 5
+### 🧩 스프린트 5
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [FULL] 알람 트리거 로직 및 알람 모델 구현 | 2.5 | daisy, rick | 실시간 알림 UX 고도화 / 사용자 피드백 시스템 핵심
@@ -119,7 +119,7 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 11 | [AI] 소셜봇 파인튜닝 | 2.0 | astra, dobby | 모델 미세조정 및 실험
 11 | [AI] 유튜브 요약 파인튜닝 | 2.0 | astra, dobby | 모델 미세조정 및 실험
 
-🧩 스프린트 6
+### 🧩 스프린트 6
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [FULL] 채팅 구현 | 3 | daisy, rick | 실시간 상호작용 핵심 기능 / 실시간 통신 기반 구현 필요 / 프론트-백 소켓 연동
@@ -129,7 +129,7 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 5 | [AI] 파인튜닝 모델 업데이트 | 1 | astra, dobby | 기존 구조 확장 / 추가 fine-tune 적용 / 캐릭터 확장
 6 | [AI] 유저 피드백 수집 | 1 | astra, dobby | 사용자 의견 반영 기반 기능 개선 / 서비스 만족도 향상
 
-🧩 스프린트 7
+### 🧩 스프린트 7
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [AI] 소셜봇과의 인터랙션 로직 개선 및 최적화 | 2 | astra, dobby | 사용자-봇 상호작용 자연스러움 개선 / 대화 흐름 최적화 / LLM UX 완성도 확보
@@ -139,7 +139,7 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 5 | [AI] 소셜봇 응답 다양화 실험 및 안정성 평가 | 2 | astra, dobby | 반복 대화 방지 / UX 향상 / 소셜봇 인터랙션 개선
 6 | [AI] 유저 피드백 수집 및 반영 | 1 | astra, dobby | 사용자 의견 반영 기반 기능 개선 / 서비스 만족도 향상
 
-🧩 스프린트 8
+### 🧩 스프린트 8
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [ALL] 부하테스트 대응 로직 구현 | 3 | daisy, rick, astra, dobby, hazel, marcello | 실 사용자 시뮬레이션을 통해 시스템 안정성 확보 / 운영 에러 방지 위한 마지노선
@@ -148,7 +148,7 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 4 | [AI] 유저 피드백 반영 및 서비스 안정화 | 1.5 | astra, dobby | 사용자 경험 개선
 5 | [FE] 이벤트, css 향상 | 1 | daisy | UX 디테일 향상 / 전체 프론트 마감 퀄리티 강화
 
-🧩 스프린트 9
+### 🧩 스프린트 9
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [ALL] 전체 기능 통합 및 최종 점검 | 3 | daisy, rick, astra, dobby, hazel, marcello | 서비스 완성 전 모든 기능의 정합성 확인 / 실제 디스콰이엇 업로드 전 통합 QA
