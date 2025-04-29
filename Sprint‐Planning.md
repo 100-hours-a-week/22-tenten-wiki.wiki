@@ -95,6 +95,7 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 ### 🧩 스프린트 4
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
+1 | [AI] GCP에서 ai 기능 배포 | 1.0 | astra, dobby | 실제 유저에게 서빙 
 2 | [FULL] 마이페이지 조회 및 수정 구현 | 1.5 | daisy, rick | 사용자 중심 기능 마무리 단계 / 개인정보 확인 및 변경
 3 | [FULL] 팔로우/팔로잉 구현 | 1.5 | daisy, rick | SNS 구조 강화 필수
 4 | [FE] next.js 마이그레이션 및 재설계 | 1.5 | daisy | 프론트 구조 리팩토링 / SEO 및 유지보수성 향상
@@ -123,10 +124,10 @@ https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Sprint%E2%80%90Backlog
 우선순위 | 업무명 | 플래닝 포인트 | 담당자 | 이유
 -- | -- | -- | -- | --
 1 | [FULL] 채팅 구현 | 3 | daisy, rick | 실시간 상호작용 핵심 기능 / 실시간 통신 기반 구현 필요 / 프론트-백 소켓 연동
-2 | [AI] Multi-bot 구조 구현 (분기 처리) | 2 | astra, dobby | 다양한 페르소나 분기 및 대화 흐름 제어 구조 설계
+5 | [AI] 파인튜닝 모델 업데이트 | 2 | astra, dobby | ai 모델 성능 향상
+2 | [AI] 소셜봇 추가 (LoRA 추가 학습) | 1 | astra | 기존 구조 확장 / 추가 fine-tune 적용 / 캐릭터 확장
 3 | [CLOUD] 클라우드 보안, 모니터링 서비스 구축 | 2 | hazel, marcello | 운영 환경 보안 및 실시간 리소스 상태 확인
-4 | [AI] 소셜봇 추가 (LoRA 추가 학습) | 1 | astra | 기존 구조 확장 / 추가 fine-tune 적용 / 캐릭터 확장
-5 | [AI] 파인튜닝 모델 업데이트 | 1 | astra, dobby | 기존 구조 확장 / 추가 fine-tune 적용 / 캐릭터 확장
+4 | [AI] Multi-bot 구조 구현 (분기 처리) | 2 | astra, dobby | 다양한 페르소나 분기 및 대화 흐름 제어 구조 설계
 6 | [AI] 유저 피드백 수집 | 1 | astra, dobby | 사용자 의견 반영 기반 기능 개선 / 서비스 만족도 향상
 
 ### 🧩 스프린트 7
