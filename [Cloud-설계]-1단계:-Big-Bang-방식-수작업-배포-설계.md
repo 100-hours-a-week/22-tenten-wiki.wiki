@@ -69,7 +69,7 @@ nginx
   │   ├── /dev            → Next.js (dev)       → localhost:3001
   │   ├── /api            → Spring Boot (prod)  → localhost:8080
   │   ├── /dev-api        → Spring Boot (dev)   → localhost:8081
-  │   └── /ai             → FastAPI             → http://<GCE-IP>:5000
+  │   └── /ai             → FastAPI             → http://<GCE-IP>:8000
   └─── MySQL
      ├── myapp_prod (DB for prod)
      └── myapp_dev  (DB for dev)
@@ -211,7 +211,7 @@ spring:
 
     
     # prod
-    ENV=prod uvicorn app:app --host 0.0.0.0 --port 5000
+    ENV=prod uvicorn app:app --host 0.0.0.0 --port 8000
     ```
     
    | 또는 python-dotenv 설치 시 자동 로딩도 가능
@@ -358,7 +358,7 @@ spring:
         prompt = data.prompt
         return {"response": f"답변 예시 (입력: {prompt})"}
     
-    uvicorn ai_server:app --host 0.0.0.0 --port 5000 & # > fastapi.log 2>&1 &
+    uvicorn ai_server:app --host 0.0.0.0 --port 8000 & # > fastapi.log 2>&1 &
     # 백그라운드 실행 (&) 추가
     
     ### > fastapi.log 2>&1 & -> prod 배포 시 표준 에러와 표준 출력을 fastapi.log에 저장 
@@ -384,7 +384,7 @@ spring:
         }
     
         location /ai {
-            proxy_pass http://GCP_AI_IP:5000;
+            proxy_pass http://GCP_AI_IP:8000;
             proxy_set_header Host $host;
             proxy_set_header X-Real-IP $remote_addr;
         }
