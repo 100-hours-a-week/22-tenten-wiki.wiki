@@ -90,7 +90,7 @@ Docker는 "컨테이너 기반의 가상화 기술"로, 애플리케이션을 �
 `next-green` | springboot:3.4.4 | SPRING_PROFILES_ACTIVE=dev | 8080 | 1~2 |
 |  | prod | `spring-blue`,
 `spring-green` |  | SPRING_PROFILES_ACTIVE=prod | 8080 | 1~2 |
-| FastAPI | prod | `fastapi-prod` | fastapi:latest | MODEL_PATH=/models | 5000 | 1 |
+| FastAPI | prod | `fastapi-prod` | fastapi:latest | MODEL_PATH=/models | 8000 | 1 |
 | MySQL | dev |  | mysql:8.0 | MYSQL_ROOT_PASSWORD=rootMYSQL_DATABASE=mydb | 3306 |  |
 |  | prod |  |  | 운영 EC2에 직접 설정  | 3306 |  |
 | Redis | dev |  |  | 운영 EC2에 직접 설정(캐시서버) | 6379 |  |
@@ -151,7 +151,7 @@ FROM python:3.10
 WORKDIR /app
 COPY . .
 RUN pip install -r requirements.txt
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "5000"]
+CMD ["python", "main.py", "--mode", "gcp"]
 ```
 
 ### workflows
@@ -312,7 +312,7 @@ jobs:
             docker stop ai || true
             docker rm ai || true
             docker pull ${{ secrets.DOCKER_USERNAME }}/ai:prod-$DATE_TAG
-            docker run -d --name ai -p 5000:5000 ${{ secrets.DOCKER_USERNAME }}/ai:prod-$DATE_TAG
+            docker run -d --name ai -p 8000:8000 ${{ secrets.DOCKER_USERNAME }}/ai:prod-$DATE_TAG
 ```
 
 - 롤백 deploy-version.yml
