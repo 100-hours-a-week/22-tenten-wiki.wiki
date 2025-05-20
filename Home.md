@@ -43,6 +43,9 @@
 <p data-start="527" data-end="609" class="">카카오테크 부트캠프 수강생들이 기수의 경계를 넘어 자유롭게 소통하고 연결될 수 있도록,<br data-start="566" data-end="569">
 신뢰 기반 커뮤니티로 학습과 관계의 성장을 돕는 플랫폼이 되는 것을 목표로 합니다.</p>
 </blockquote>
+
+<p data-start="475" data-end="523" class="">📼 <a data-start="475" data-end="481" class="" rel="noopener" href="https://www.youtube.com/watch?v=8iYhQ4A90Oc">KAKAOBASE 1차 시연 영상 보러 가기</a></p>
+
 <hr data-start="611" data-end="614" class="">
 
 <h2 data-start="616" data-end="626" class="">📊 트래픽 시나리오</h2>
@@ -101,9 +104,15 @@
 <h2 data-start="1668" data-end="1682" class="">📚 하위 위키 보기</h2>
 <ul data-start="1684" data-end="1740">
 <li data-start="1684" data-end="1712" class="">
-<p data-start="1686" data-end="1712" class="">📘 <a data-start="1689" data-end="1712" class="" rel="noopener" href="#">Frontend Wiki 바로가기</a></p>
+<p data-start="1686" data-end="1712" class="">📘 <a data-start="1689" data-end="1712" class="" rel="noopener" href="https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Frontend-Wiki">Frontend Wiki 바로가기</a></p>
 </li>
 <li data-start="1713" data-end="1740" class="">
-<p data-start="1715" data-end="1740" class="">📗 <a data-start="1718" data-end="1740" class="" rel="noopener" href="#">Backend Wiki 바로가기</a></p>
+<p data-start="1715" data-end="1740" class="">📗 <a data-start="1718" data-end="1740" class="" rel="noopener" href="https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Backend-Wiki">Backend Wiki 바로가기</a></p>
+</li>
+<li data-start="1713" data-end="1740" class="">
+<p data-start="1715" data-end="1740" class="">📙 <a data-start="1718" data-end="1740" class="" rel="noopener" href="https://github.com/100-hours-a-week/22-tenten-wiki/wiki/ai-Wiki">AI Wiki 바로가기</a></p>
+</li>
+<li data-start="1713" data-end="1740" class="">
+<p data-start="1715" data-end="1740" class="">📕 <a data-start="1718" data-end="1740" class="" rel="noopener" href="https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Cloud-Wiki">Cloud Wiki 바로가기</a></p>
 </li>
 </ul>
