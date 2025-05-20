@@ -3,6 +3,7 @@
 <ul>
 <li><a href = "https://github.com/100-hours-a-week/22-tenten-wiki/wiki">Home</a></li>
 <li><a href = "https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Vision">Vision</a></li>
+<li><a href = "https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Implement-History">History</a></li>
 </ul>
 
 <h1>📄 Wiki </h1>
