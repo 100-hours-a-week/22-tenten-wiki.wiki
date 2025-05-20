@@ -43,9 +43,6 @@
 <p data-start="527" data-end="609" class="">카카오테크 부트캠프 수강생들이 기수의 경계를 넘어 자유롭게 소통하고 연결될 수 있도록,<br data-start="566" data-end="569">
 신뢰 기반 커뮤니티로 학습과 관계의 성장을 돕는 플랫폼이 되는 것을 목표로 합니다.</p>
 </blockquote>
-
-<p data-start="475" data-end="523" class="">📼 <a data-start="475" data-end="481" class="" rel="noopener" href="https://www.youtube.com/watch?v=8iYhQ4A90Oc">KAKAOBASE 1차 시연 영상 보러 가기</a></p>
-
 <hr data-start="611" data-end="614" class="">
 
 <h2 data-start="616" data-end="626" class="">📊 트래픽 시나리오</h2>
