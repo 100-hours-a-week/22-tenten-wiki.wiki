@@ -229,18 +229,20 @@ Close #
 - [[1. 트러블 슈팅 제목](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
 
 ## ERD
-[ERD URL] https://www.erdcloud.com/d/FN49p8pDBmZTZjC9b
+<img width="5100" height="1822" alt="KTB-kakaobase" src="https://github.com/user-attachments/assets/cf9e6b82-9d96-43c1-b708-376481f45d9f" />
+
+### [ERD URL](https://www.erdcloud.com/d/excDKgBcWhvuCH37H)
+### [테이블 정의서](https://uncovered-foundation-afb.notion.site/22-1d6e8c1f3a3f804b919ae5aadfc448fd?pvs=74)
 
 ## API
-1. [API 인증 흐름](API 인증 흐름 링크)
-2. [API 응답 규격](응답 규격 링크)
-3. [에러 메세지 목록](에러 목록 링크)
+- 
+### [API 명세서](https://docs.google.com/spreadsheets/d/1xEi_r5-UFi1kUYU6i8QNAXA-4eQ4AHeM7vaeXRbFDgw/edit?gid=1878554884#gid=1878554884)
+### [API 가이드 라인](https://uncovered-foundation-afb.notion.site/API-1d9e8c1f3a3f80288df1edf5ad253208?pvs=74)
 
 ## 배포 환경 및 CI/CD 파이프라인
-관련 구성 및 파이프라인 설명 작성
+
 
 ## 코드 품질 관리 도구
-**코드 품질 향상을 위한 도구들**
 
 | 도구 | 역할 | 목적 |
 |------|-------------|-------------|
