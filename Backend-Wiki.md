@@ -1,19 +1,17 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>KTB 22조 Backend Wiki</h1>
-<h3><a href="https://claude.ai/chat/%EC%97%AC%EA%B8%B0%EC%97%90_%EC%84%9C%EB%B9%84%EC%8A%A4_URL_%EC%82%BD%EC%9E%85">서비스 바로가기</a></h3>
-<p><a href="https://claude.ai/chat/%EC%97%AC%EA%B8%B0%EC%97%90_%EB%B0%B1%EC%97%94%EB%93%9C_%EB%A0%88%ED%8F%AC_URL_%EC%82%BD%EC%9E%85">Backend Repository</a></p>
-<h2>목차</h2>
-<ul>
-<li><a href="https://claude.ai/chat/a36523b2-25db-4b97-8e82-c68c2a314e4a#%EA%B0%9C%EB%B0%9C-%EC%9D%BC%EC%A0%95">개발 일정</a></li>
-<li><a href="https://claude.ai/chat/a36523b2-25db-4b97-8e82-c68c2a314e4a#%EC%BB%A8%EB%B2%A4%EC%85%98-%EB%A3%B0">컨벤션 룰</a></li>
-<li><a href="https://claude.ai/chat/a36523b2-25db-4b97-8e82-c68c2a314e4a#%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85">트러블 슈팅</a></li>
-<li><a href="https://claude.ai/chat/a36523b2-25db-4b97-8e82-c68c2a314e4a#ERD">ERD</a></li>
-<li><a href="https://claude.ai/chat/a36523b2-25db-4b97-8e82-c68c2a314e4a#API">API</a></li>
-<li><a href="https://claude.ai/chat/a36523b2-25db-4b97-8e82-c68c2a314e4a#%EB%B0%B0%ED%8F%AC-%ED%99%98%EA%B2%BD-%EB%B0%8F-CI/CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8">배포 환경 및 CI/CD 파이프라인</a></li>
-<li><a href="https://claude.ai/chat/a36523b2-25db-4b97-8e82-c68c2a314e4a#%EC%BD%94%EB%93%9C-%ED%92%88%EC%A7%88-%EA%B4%80%EB%A6%AC-%EB%8F%84%EA%B5%AC">코드 품질 관리 도구</a></li>
-</ul>
-<h2>개발 일정</h2>
+# KTB 22조 Backend Wiki
+### [서비스 바로가기](www.kakaobase.com)
+[Backend Repository](https://github.com/100-hours-a-week/22-tenten-be)
+<br />
+## 목차
+> - [개발 일정](#개발-일정)
+> - [컨벤션 룰](#컨벤션-룰)
+> - [트러블 슈팅](#트러블-슈팅)
+> - [ERD](#ERD)
+> - [API](#API)
+> - [배포 환경 및 CI/CD 파이프라인](#배포-환경-및-CI/CD-파이프라인)
+> - [코드 품질 관리 도구](#코드-품질-관리-도구)
+
+## 개발 일정
 
 기간 | 주요 작업
 -- | --
@@ -26,20 +24,14 @@
 06/09 ~ 06/28 | MVP 3차 개발
 06/09 ~ 06/28 | 유지 보수 및 문서화
 
-</body></html><!--EndFragment-->
-</body>
-</html># KTB 22조 Backend Wiki
-### [[서비스 바로가기](https://claude.ai/chat/%EC%97%AC%EA%B8%B0%EC%97%90_%EC%84%9C%EB%B9%84%EC%8A%A4_URL_%EC%82%BD%EC%9E%85)](여기에_서비스_URL_삽입)
-[[Backend Repository](https://claude.ai/chat/%EC%97%AC%EA%B8%B0%EC%97%90_%EB%B0%B1%EC%97%94%EB%93%9C_%EB%A0%88%ED%8F%AC_URL_%EC%82%BD%EC%9E%85)](여기에_백엔드_레포_URL_삽입)
-
 ## 목차
-- [[개발 일정](https://claude.ai/chat/a36523b2-25db-4b97-8e82-c68c2a314e4a#%EA%B0%9C%EB%B0%9C-%EC%9D%BC%EC%A0%95)](#개발-일정)
-- [[컨벤션 룰](https://claude.ai/chat/a36523b2-25db-4b97-8e82-c68c2a314e4a#%EC%BB%A8%EB%B2%A4%EC%85%98-%EB%A3%B0)](#컨벤션-룰)
-- [[트러블 슈팅](https://claude.ai/chat/a36523b2-25db-4b97-8e82-c68c2a314e4a#%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85)](#트러블-슈팅)
-- [[ERD](https://claude.ai/chat/a36523b2-25db-4b97-8e82-c68c2a314e4a#ERD)](#ERD)
-- [[API](https://claude.ai/chat/a36523b2-25db-4b97-8e82-c68c2a314e4a#API)](#API)
-- [[배포 환경 및 CI/CD 파이프라인](https://claude.ai/chat/a36523b2-25db-4b97-8e82-c68c2a314e4a#%EB%B0%B0%ED%8F%AC-%ED%99%98%EA%B2%BD-%EB%B0%8F-CI/CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)](#배포-환경-및-CI/CD-파이프라인)
-- [[코드 품질 관리 도구](https://claude.ai/chat/a36523b2-25db-4b97-8e82-c68c2a314e4a#%EC%BD%94%EB%93%9C-%ED%92%88%EC%A7%88-%EA%B4%80%EB%A6%AC-%EB%8F%84%EA%B5%AC)](#코드-품질-관리-도구)
+- [개발 일정](#개발-일정)
+- [컨벤션 룰](#컨벤션-룰)
+- [트러블 슈팅](#트러블-슈팅)
+- [ERD](#ERD)
+- [API](#API)
+- [배포 환경 및 CI/CD 파이프라인](#배포-환경-및-CI/CD-파이프라인)
+- [코드 품질 관리 도구](#코드-품질-관리-도구)
 
 ## 개발 일정
 | 기간 | 주요 작업 |
@@ -55,7 +47,6 @@
 
 ## 컨벤션 룰
 ### 1. 코드 스타일 가이드
-**EditorConfig 설정**
 
 설정 항목 | 값 | 설명
 -- | -- | --
@@ -67,7 +58,6 @@ trim_trailing_whitespace | true | 라인 끝의 불필요한 공백은 제거합
 max_line_length | 120 | 한 줄의 최대 길이는 120자로 제한합니다.
 
 ### 2. CheckStyle 설정
-**Java 코딩 스타일 규칙**
 
 항목 | 규칙
 -- | --
@@ -84,14 +74,16 @@ import 순서 | 자동 정렬 설정
 주석 스타일 | //는 한 줄 주석, /* */는 여러 줄 주석 사용
 
 ### 3. 커밋 메시지 컨벤션
-**Git 커밋 메시지 규칙**
-
-**커밋 메시지는 [BE - 유형] 커밋제목 형식을 따르며, 아래의 규칙을 따릅니다.**  
 
 **제목 규칙**
 - 제목은 "[BE - 유형] 커밋제목" 형식을 따릅니다.
 - 제목 끝에 마침표(.)를 사용하지 않습니다.
 - 전체 헤더는 72자를 초과하지 않아야 합니다.
+
+  > 예시: [FEAT] JWT 토큰 기반 인증 시스템 구현
+
+**커밋 유형 종류**
+다음 커밋 유형은 issue, PR제목에도 사용됩니다.
 
 타입 | 설명
 -- | --
@@ -109,26 +101,15 @@ REMOVE | 파일을 삭제하는 작업만 수행한 경우
 !BREAKING CHANGE | 커다란 API 변경의 경우
 !HOTFIX | 급하게 치명적인 버그를 고쳐야 하는 경우
 
-#### 커밋 메시지 형식
-```
-[BE - 유형] 커밋제목
-
-상세 설명 (선택 사항)
-```
-
-예시
-```
-[BE - FEAT] 사용자 로그인 기능 구현
-
-JWT 토큰 기반 인증 시스템 추가
-```
-
 ### 4. 브랜치 전략
 **Git-flow 전략 사용**
 
 **브랜치 명명 규칙**
 - 모든 브랜치는 소문자를 사용하며, kebab-case 형태로 작성합니다.
-- feature 브랜치: `유형/#이슈번호-브랜치명` (예: `fix/#123-user-info`)
+- feature 브랜치명은 `커밋유형/#이슈번호-브랜치명`양식으로 작성합니다.
+- 작성시에는 해당 브랜치가 파생된 이슈번호를 포함해야합니다.
+
+  > 예시: `fix/#123-user-info`
 
 **브랜치 종류**
 
@@ -140,28 +121,109 @@ release | 버전별 개발 완료 기능 모음. 클라우드 dev 서버와 연�
 develop | 기능별 개발 완료 브랜치. 개발 서버 연결로 직접 작업 금지
 feature | 기능 개발 브랜치. develop에서 분기하여 진행
 
-### 5. 이슈 및 PR 규칙
-**이슈 생성 및 Pull Request 규칙**
+### 5. issue 생성 규칙
+- 스프린트 일정, 기능 추가, 트러블 슈팅 세 가지 목적으로만 사용해야 합니다.
+- issue 생성 후에는 적절한 라벨을 선택해야 합니다
+- issue 생성 후 Milistone은 현재 Sprint 기간에 맞는 것을 할당합니다.
 
-**이슈 생성 규칙**
-- 스프린트 일정, 기능 추가, 트러블 슈팅 세 가지 목적으로만 사용
-- 제목: `[BE - 유형] 이슈 제목`
-- 적절한 라벨 선택 및 tenten-22 project 할당
+#### 1) Sprint issue
+- 스프린트 기간내 일정관리 및 기능 추가 issue를 관리하기 위한 issue입니다.
+- 제목은 `[Spirnt#N] issue제목`양식으로 작성합니다. N에는 현재 기간에 맞는 스프린트 단위를 기입합니다.
 
-**PR 규칙**
-- 제목: `[BE - 유형] PR 제목`
-- 관련 이슈 close 필수
-- feature 브랜치는 merge 후 삭제
-- 적절한 라벨 선택
+  > 예시: `[Sprint#2] 백엔드 설계`
 
-### 6. 추가 규칙
-- PR 제목은 커밋 메시지와 동일한 형식을 유지합니다.
-- 한 번의 PR은 하나의 목적을 가져야 합니다.
-- 코드 리뷰를 거친 후 병합을 수행합니다.
-- 모든 개발자는 이 컨벤션을 준수해야 합니다.
-- 규칙 변경이 필요한 경우 팀 전체의 합의를 거쳐야 합니다.
+- 후술 될 기능 추가 issue는 Sprint issue의 sub-issue로 생성합니다.
+- 생성후 label은 "스프린트-일정"을 할당합니다.
+- 칸반보드의 가독성을 위해 project에 포함하지 않습니다
 
-이 컨벤션을 준수하여 팀의 코드 품질을 유지하고 원활한 협업을 진행합시다!
+**issue 양식**
+```
+| 이름 (업무 항목)                     | 기간                               | 담당자 |
+|--------------------------------------|------------------------------------|--------|
+| [업무 이름 - 단계]                   | 2025년 00월 00일 → 2025년 00월 00일 |  |
+```
+
+#### 2) 기능 추가 issue
+- 제목은 `[BE - 커밋유형] 이슈 제목` 양식으로 작성합니다.
+
+  > [BE - FEAT] 로그인 기능 구현
+
+- Sprint issue에 sub-issue로 생성해야 합니다.
+- issue 생성후 tenten-22 project를 선택해야 합니다.
+- issue 생성후 Projects에 tenten-22 project를 할당해야 합니다.
+- Projects의 start_at에 issue생성 시간을, end_at에 issue를 close한 날짜를 할당해야 합니다.
+
+**issue 양식**
+```
+## :loudspeaker: 이슈 내용
+> 간단한내용...
+## :page_with_curl: 상세 내용
+- 상세내용...
+## :heavy_check_mark: 체크리스트
+- [ ] 완료할 기능...
+- [x] 완료한 기능...
+## :round_pushpin: 참고 내용
+```
+
+#### Trouble shooting issue
+- 트러블 슈팅 기록을 위한 이슈입니다.
+- 제목은 `YYYY-MM-DD 트러블 슈팅 제목`양식으로 작성합니다.
+- Sprint issue에 sub-issue로 생성해야 합니다.
+- issue 생성후 Projects에 tenten-22 project를 할당해야 합니다.
+- Projects의 start_at에 issue생성 시간을, end_at에 issue를 close한 날짜를 할당해야 합니다.
+
+**issue 양식**
+```
+## 🐞 에러 내용
+
+
+## 🔍 원인 분석
+- 
+
+
+## ✅ 해결 방법
+- 
+
+## 회고
+-
+```
+
+### 6.**PR 생성 규칙**
+- 제목은 `[BE - 커밋유형] PR 제목`양식으로 작성합니다.
+
+  > 예시: [BE - FEAT] 로그인 기능 구현 완료
+
+- PR은 양식에 맞추어 목표를 명확히 해야합니다.
+- PR이 승인되었거나 close되었다면 관련 이슈는 close해야합니다.
+- feature 브랜치는 PR이 승인되었으면 삭제해야합니다.
+- PR 생성 후에는 적절한 label을 선택해야 합니다.
+- PR은 프로젝트 할당을 하지 않습니다.
+
+> PR 양식
+```bash
+## 📍 PR 타입 (하나 이상 선택)
+- [ ] 기능 추가
+- [ ] 버그 수정
+- [ ] 의존성, 환경 변수, 빌드 관련 코드 업데이트
+- [ ] 기타 사소한 수정
+
+## ❗️ 관련 이슈 링크
+Close #
+
+## 📌 개요
+- 
+
+## 🔁 변경 사항
+
+## 👀 기타 더 이야기해볼 점
+
+## ✅ 체크 리스트
+- [ ] PR 템플릿에 맞추어 작성했어요.
+- [ ] 변경 내용에 대한 테스트를 진행했어요.
+- [ ] 프로그램이 정상적으로 동작해요.
+- [ ] PR에 적절한 라벨을 선택했어요.
+- [ ] 불필요한 코드는 삭제했어요.
+```
 
 ## 트러블 슈팅
 - [[1. 트러블 슈팅 제목](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
