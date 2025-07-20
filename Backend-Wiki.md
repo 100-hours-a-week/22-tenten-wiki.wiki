@@ -226,10 +226,9 @@ Close #
 ```
 
 ## 트러블 슈팅
-- [[1. 트러블 슈팅 제목](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
 
 ## ERD
-<img width="5100" height="1822" alt="KTB-kakaobase" src="https://github.com/user-attachments/assets/cf9e6b82-9d96-43c1-b708-376481f45d9f" />
+<img width="1920" height="720" alt="KTB-kakaobase" src="https://github.com/user-attachments/assets/cf9e6b82-9d96-43c1-b708-376481f45d9f" />
 
 ### [ERD URL](https://www.erdcloud.com/d/excDKgBcWhvuCH37H)
 ### [테이블 정의서](https://uncovered-foundation-afb.notion.site/22-1d6e8c1f3a3f804b919ae5aadfc448fd?pvs=74)
