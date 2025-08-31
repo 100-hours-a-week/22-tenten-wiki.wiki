@@ -13,7 +13,7 @@
 ## 기획 
 기획은 `Sprint 1` 기간동안 진행되었습니다.
 - 기능별 설명
-  - 소셜봇 'roro.bot'
+  - [소셜봇 roro.bot](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/%5B%EA%B8%B0%ED%9A%8D%5D-%EC%86%8C%EC%85%9C%EB%B4%87-roro.bot)
   - 유튜브 요약
 
 ## 설계
