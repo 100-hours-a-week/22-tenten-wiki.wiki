@@ -10,12 +10,14 @@
 
 
 
-## 기획
+## 기획 
+기획은 `Sprint 1` 기간동안 진행되었습니다.
 - 기능별 설명
   - 소셜봇 'roro.bot'
   - 유튜브 요약
 
 ## 설계
+설계는 `Sprint 2` 기간동안 진행되었습니다.
 1. [API 설계](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-1%EB%B2%88)
 2. [모델 추론 성능 최적화](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-2%EB%B2%88)
 3. [서비스 아키텍처 모듈](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-3%EB%B2%88)
@@ -26,13 +28,13 @@
 8. [최종 통합 설계 및 회고](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-8%EB%B2%88)
 
 ## 배포 요약
-- v1.0 : 설계 기반 기능 구현
+- v1.0 : 설계 기반 MVP 구현
 - v1.5 : alpha-ko -> Gemini 2.0 flash API로 변경
-- v2.0 : Base LLM 재선정과 파인튜닝(LoRA). 모델 변경
+- v2.0 : Base LLM 재선정과 PEFT(LoRA). 모델 변경
 - v3.0 : SSE로 소셜봇 채팅 구현
 
 ## 배포 별 기술 선정
-- v1.0
-- v1.5
-- v2.0
-- v3.0
+- v1.0 (Sprint 3)
+- v1.5 (Sprint 4)
+- v2.0 (Sprint 5, 6)
+- v3.0 (Sprint 7, 8)
