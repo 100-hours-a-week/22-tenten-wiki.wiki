@@ -2,6 +2,14 @@
 > 이 페이지는 KakaoBase 프로젝트를 진행하면서 서비스 배포 기록을 정리한 메인 페이지입니다.<br>
 > KakaoBase에 사용된 AI 기능의 기획, 설계, 배포, 운영을 통한 유저 피드백 반영 등 전반적인 내용을 확인할 수 있습니다.
 
+## 멤버
+| 이름 | 메인 개발 기능 | 깃허브 링크 |
+|---|---|---|
+| astra.ka(가을)   | 소셜봇 roro.bot  | [Link](https://github.com/kaeul1020)  |
+| dobby.choi(최우성)  | 유튜브 영상 요약  | [Link](https://github.com/WooSungChoi99)  |
+
+
+
 ## 기획
 - 기능별 설명
   - 소셜봇 'roro.bot'
