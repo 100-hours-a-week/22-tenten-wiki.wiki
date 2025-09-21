@@ -20,7 +20,7 @@
 설계는 `Sprint 2` 기간동안 진행되었습니다.
 1. [API 설계](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/%EC%84%A4%EA%B3%84-%EB%8B%A8%EA%B3%84-1:-%EB%AA%A8%EB%8D%B8-API-%EC%84%A4%EA%B3%84)
 2. [모델 추론 성능 최적화](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/%EC%84%A4%EA%B3%84-%EB%8B%A8%EA%B3%84-2-:-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
-3. [서비스 아키텍처 모듈](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-3%EB%B2%88)
+3. [서비스 아키텍처 모듈](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/%EC%84%A4%EA%B3%84-%EB%8B%A8%EA%B3%84-3:-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88)
 4. [LangChain 기반 멀티스텝 AI 구현 검토](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-4%EB%B2%88)
 5. [RAG (Retrieval Augmented Generation) 적용 설계](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-5%EB%B2%88)
 6. [MCP (모델 컨텍스트 프로토콜) 활용 설계](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-6%EB%B2%88)
