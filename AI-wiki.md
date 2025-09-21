@@ -27,6 +27,10 @@
 7. [서비스 인프라 확장성과 모니터링 설계](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-7%EB%B2%88)
 8. [최종 통합 설계 및 회고](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-8%EB%B2%88)
 
+
+### 설계 추가 고려사항
+- [Kakaobase 서비스에서 FastAPI를 선택한 이유](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Kakaobase-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90%EC%84%9C-FastAPI%EB%A5%BC-%EC%84%A0%ED%83%9D%ED%95%9C-%EC%9D%B4%EC%9C%A0)
+
 ## 배포 요약
 - v1.0 : 설계 기반 MVP 구현
 - v1.5 : alpha-ko -> Gemini 2.0 flash API로 변경
