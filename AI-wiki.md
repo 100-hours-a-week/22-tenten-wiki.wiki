@@ -18,7 +18,7 @@
 
 ## 설계
 설계는 `Sprint 2` 기간동안 진행되었습니다.
-1. [API 설계](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-1%EB%B2%88)
+1. [API 설계](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/%EC%84%A4%EA%B3%84-%EB%8B%A8%EA%B3%84-1:-%EB%AA%A8%EB%8D%B8-API-%EC%84%A4%EA%B3%84)
 2. [모델 추론 성능 최적화](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-2%EB%B2%88)
 3. [서비스 아키텍처 모듈](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-3%EB%B2%88)
 4. [LangChain 기반 멀티스텝 AI 구현 검토](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-4%EB%B2%88)
