@@ -42,7 +42,7 @@
 - base model : `Llama-3-Alpha-Ko-8B-Instruct_4bit`
   - 선정 이유 : [KoMT-Bench 기반 한국어 LLM 성능 평가](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Base-LLM(Llama%E2%80%903%E2%80%90Alpha%E2%80%90Ko%E2%80%908B%E2%80%90Instruct%E2%80%904bit)-%EC%84%A0%ED%83%9D%EC%9D%B4%EC%9C%A0)
 - 모델 추론 엔진 : vLLM
-  - 선정 이유 : [vLLM 선택 이유]()
+  - 선정 이유 : [vLLM 선택 이유](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/vLLM-%EC%84%A0%ED%83%9D-%EC%9D%B4%EC%9C%A0)
 ### v1.5 
 - 기간 : `Sprint 4`
 
