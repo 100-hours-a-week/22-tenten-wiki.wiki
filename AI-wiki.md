@@ -41,8 +41,7 @@
 ### v1.0 
 - 기간 : `Sprint 3`
 - base model : `Llama-3-Alpha-Ko-8B-Instruct_4bit`
-  - 선정이유는 '설계 2'의 [모델 추론 성능 최적화](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/%EC%84%A4%EA%B3%84-%EB%8B%A8%EA%B3%84-2-:-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)에 상세히 설명되어있습니다.
-
+  - 선정 이유 : [KoMT-Bench 기반 한국어 LLM 성능 평가](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Base-LLM(Llama%E2%80%903%E2%80%90Alpha%E2%80%90Ko%E2%80%908B%E2%80%90Instruct%E2%80%904bit)-%EC%84%A0%ED%83%9D%EC%9D%B4%EC%9C%A0)
 ### v1.5 
 - 기간 : `Sprint 4`
 
