@@ -25,7 +25,6 @@
 5. [RAG (Retrieval Augmented Generation) 적용 고려](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/%EC%84%A4%EA%B3%84-%EB%8B%A8%EA%B3%84-5:-RAG-(Retrieval-Augmented-Generation)-%EC%A0%81%EC%9A%A9-%EA%B3%A0%EB%A0%A4)
 6. [MCP (모델 컨텍스트 프로토콜) 활용 설계](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/%EC%84%A4%EA%B3%84-%EB%8B%A8%EA%B3%84-6:-MCP-(%EB%AA%A8%EB%8D%B8-%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8-%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C)-%ED%99%9C%EC%9A%A9-%EC%84%A4%EA%B3%84)
 7. [서비스 모니터링 설계](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/%EC%84%A4%EA%B3%84-%EB%8B%A8%EA%B3%84-7:-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EA%B3%84)
-8. [최종 통합 설계 및 회고](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/AI-%EC%84%A4%EA%B3%84-%EA%B3%BC%EC%A0%9C-8%EB%B2%88)
 
 
 ### 설계 추가 고려사항
@@ -42,6 +41,8 @@
 - 기간 : `Sprint 3`
 - base model : `Llama-3-Alpha-Ko-8B-Instruct_4bit`
   - 선정 이유 : [KoMT-Bench 기반 한국어 LLM 성능 평가](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Base-LLM(Llama%E2%80%903%E2%80%90Alpha%E2%80%90Ko%E2%80%908B%E2%80%90Instruct%E2%80%904bit)-%EC%84%A0%ED%83%9D%EC%9D%B4%EC%9C%A0)
+- 모델 추론 엔진 : vLLM
+  - 선정 이유 : [vLLM 선택 이유]()
 ### v1.5 
 - 기간 : `Sprint 4`
 
