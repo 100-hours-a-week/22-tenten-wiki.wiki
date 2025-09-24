@@ -41,7 +41,8 @@
 - 기간 : `Sprint 3`
 - Base LLM : `Llama-3-Alpha-Ko-8B-Instruct_4bit`
   - [KoMT-Bench 기반 한국어 LLM 성능 평가 프로젝트 v1.0](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Base-LLM(Llama%E2%80%903%E2%80%90Alpha%E2%80%90Ko%E2%80%908B%E2%80%90Instruct%E2%80%904bit)-%EC%84%A0%ED%83%9D%EC%9D%B4%EC%9C%A0)
-  - [LLM 모델 크기에 따른 GPU 선정 방법](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/LLM-%EB%AA%A8%EB%8D%B8-%ED%81%AC%EA%B8%B0%EC%97%90-%EB%94%B0%EB%A5%B8-GPU-%EC%84%A0%EC%A0%95-%EB%B0%A9%EB%B2%95)- 모델 추론 엔진 : `vLLM`
+  - [LLM 모델 크기에 따른 GPU 선정 방법](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/LLM-%EB%AA%A8%EB%8D%B8-%ED%81%AC%EA%B8%B0%EC%97%90-%EB%94%B0%EB%A5%B8-GPU-%EC%84%A0%EC%A0%95-%EB%B0%A9%EB%B2%95)
+- 모델 추론 엔진 : `vLLM`
   - [vLLM 선택 이유](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/vLLM-%EC%84%A0%ED%83%9D-%EC%9D%B4%EC%9C%A0)
 ### v1.5 
 - 기간 : `Sprint 4`
