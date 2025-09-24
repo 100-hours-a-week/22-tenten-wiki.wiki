@@ -38,7 +38,16 @@
 - v3.0 : SSE로 소셜봇 채팅 구현
 
 ## 배포 별 기술 선정
-- v1.0 (Sprint 3)
-- v1.5 (Sprint 4)
-- v2.0 (Sprint 5, 6)
-- v3.0 (Sprint 7, 8)
+### v1.0 
+- 기간 : `Sprint 3`
+- base model : `Llama-3-Alpha-Ko-8B-Instruct_4bit`
+  - 선정이유는 '설계 2'의 [모델 추론 성능 최적화](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/%EC%84%A4%EA%B3%84-%EB%8B%A8%EA%B3%84-2-:-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)에 상세히 설명되어있습니다.
+
+### v1.5 
+- 기간 : `Sprint 4`
+
+### v2.0
+- 기간 : `Sprint 5, 6`
+
+### v3.0 
+- 기간 : `Sprint 7, 8`
