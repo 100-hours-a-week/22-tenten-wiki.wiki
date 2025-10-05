@@ -78,9 +78,9 @@
   - [LLM 모델 크기에 따른 GPU 선정 방법](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/LLM-%EB%AA%A8%EB%8D%B8-%ED%81%AC%EA%B8%B0%EC%97%90-%EB%94%B0%EB%A5%B8-GPU-%EC%84%A0%EC%A0%95-%EB%B0%A9%EB%B2%95)
 - **모델 추론 엔진** : `vLLM`
   - [vLLM 선택 이유](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/vLLM-%EC%84%A0%ED%83%9D-%EC%9D%B4%EC%9C%A0)
-- **외부 GPU** : `Colab`
+- **외부 GPU** : `Colab`+`vLLM`+`Ngrok`
   - 이용 이유 : 한정된 GCP 크래딧으로 인해, 배포 전 테스트용으로 Colab과 연결함.
-  - 세부 사항 : ngrok을 사용해 Colab 인스턴스에 vLLM 서버를 임시로 띄움, 내부 FastAPI 서버와 터널링을 통해 연결
+  - 세부 사항 : Ngrok을 사용해 Colab 인스턴스에 vLLM 서버를 임시로 띄움, 내부 FastAPI 서버와 터널링을 통해 연결
 - **Troubleshooting**
   - [Swagger UI로 테스트했을 때 404에러 발생](https://github.com/100-hours-a-week/22-tenten-ai/issues/60)
   - [FE(AWS)-BE(AWS)-AI(GCP) 통신 안됨](https://github.com/100-hours-a-week/22-tenten-ai/issues/87)
