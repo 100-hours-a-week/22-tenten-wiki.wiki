@@ -28,11 +28,11 @@
 
 
 ### 설계 추가 고려사항
-- [Kakaobase 서비스에서 FastAPI를 선택한 이유](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Kakaobase-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90%EC%84%9C-FastAPI%EB%A5%BC-%EC%84%A0%ED%83%9D%ED%95%9C-%EC%9D%B4%EC%9C%A0)
+- [KakaoBase 서비스에서 FastAPI를 선택한 이유](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Kakaobase-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90%EC%84%9C-FastAPI%EB%A5%BC-%EC%84%A0%ED%83%9D%ED%95%9C-%EC%9D%B4%EC%9C%A0)
 
 ## 배포 요약
 - v1.0 : 설계 기반 MVP 구현
-- v1.5 : alpha-ko -> Gemini 2.0 flash API로 변경
+- v1.5 : Llama-3-Alpha-Ko-8B-Instruct(4bit 양자화) -> Gemini 2.0 flash API로 변경
 - v2.0 : Base LLM 재선정과 PEFT(LoRA). 모델 변경
 - v3.0 : SSE로 소셜봇 채팅 구현
 
