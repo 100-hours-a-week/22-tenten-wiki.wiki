@@ -60,7 +60,7 @@
   - 소셜봇 roro.bot : 대댓글 작성
 - **Base SLM** : `HyperCLOVAX-SEED-Text-Instruct-1.5B`
   - 모델 성능 평가 관련 발표자료 : [LLM으로 SLM 평가하기 ‐ 카카오테크 부트캠프 2기 발표동아리](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/LLM%EC%9C%BC%EB%A1%9C-SLM-%ED%8F%89%EA%B0%80%ED%95%98%EA%B8%B0-%E2%80%90-%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%85%8C%ED%81%AC-%EB%B6%80%ED%8A%B8%EC%BA%A0%ED%94%84-2%EA%B8%B0-%EB%B0%9C%ED%91%9C%EB%8F%99%EC%95%84%EB%A6%AC)
-
+- **LLM 응답 제어** : LangGraph
 
 
 ### v3.0 
