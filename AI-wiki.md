@@ -125,8 +125,11 @@
   - 소셜봇 roro.bot : 유저-소셜봇 일대일 채팅
 - **실시간 통신 기법** : `SSE(Server-Sent Events)`
 - **대화형 LLM 프레임워크** : `LangChain`
-- **Troubleshooting**
+- **Discussion**
   - [Spring Boot와 FastAPI간 SSE 통신방식](https://github.com/100-hours-a-week/22-tenten-ai/issues/173)
+- **Study**
+  - [[velog] FastAPI, Uvicorn, Event Loop](https://velog.io/@kaeul_1/fastapi-uvicorn-event-loop)
+  - [[velog] 왜 SSE로 통신할 때 JSON String이 오지?](https://velog.io/@kaeul_1/%EC%99%9C-SSE%EB%A1%9C-%ED%86%B5%EC%8B%A0%ED%95%A0-%EB%95%8C-JSON-String%EC%9D%B4-%EC%98%A4%EC%A7%80)
 
 <div align="right">
   <a href="#top"><b>⏫Top</b></a>
