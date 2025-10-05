@@ -4,12 +4,29 @@
 > 이 페이지는 KakaoBase 프로젝트를 진행하면서 서비스 배포 기록을 정리한 메인 페이지입니다.<br>
 > KakaoBase에 사용된 AI 기능의 기획, 설계, 배포, 운영을 통한 유저 피드백 반영 등 전반적인 내용을 확인할 수 있습니다.
 
+## 목차
+- [✨KakaoBase AI wiki page](#-kakaobase-ai-wiki-page)
+  * [멤버](#멤버)
+  * [기획](#기획)
+  * [설계](#설계)
+    + [설계 추가 고려사항](#설계-추가-고려사항)
+  * [배포 요약](#배포-요약)
+  * [배포 별 기술 선정](#배포-별-기술-선정)
+    + [v1.0](#v10)
+    + [v1.5](#v15)
+    + [v2.0](#v20)
+    + [v3.0](#v30)
+
+
 ## 멤버
 | 이름 | 메인 개발 기능 | 깃허브 링크 |
 |---|---|---|
 | astra.ka(가을)   | 소셜봇 roro.bot  | [Link](https://github.com/kaeul1020)  |
 | dobby.choi(최우성)  | 유튜브 영상 요약  | [Link](https://github.com/WooSungChoi99)  |
 
+<div align="right">
+  <a href="#top"><b>⏫Top</b></a>
+</div>
 
 
 ## 기획 
@@ -17,6 +34,10 @@
 - 기능별 설명
   - [소셜봇 roro.bot 기획](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/%5B%EA%B8%B0%ED%9A%8D%5D-%EC%86%8C%EC%85%9C%EB%B4%87-roro.bot)
   - 유튜브 영상 요약 기획
+
+<div align="right">
+  <a href="#top"><b>⏫Top</b></a>
+</div>
 
 ## 설계
 설계는 `Sprint 2` 기간동안 진행되었습니다.
@@ -32,11 +53,19 @@
 ### 설계 추가 고려사항
 - [KakaoBase 서비스에서 FastAPI를 선택한 이유](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Kakaobase-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90%EC%84%9C-FastAPI%EB%A5%BC-%EC%84%A0%ED%83%9D%ED%95%9C-%EC%9D%B4%EC%9C%A0)
 
+<div align="right">
+  <a href="#top"><b>⏫Top</b></a>
+</div>
+
 ## 배포 요약
 - v1.0 : 설계 기반 MVP 구현
 - v1.5 : Llama-3-Alpha-Ko-8B-Instruct(4bit 양자화) -> Gemini 2.0 flash API로 변경
 - v2.0 : Base LLM 재선정과 PEFT(LoRA). 모델 변경
 - v3.0 : SSE로 소셜봇 채팅 구현
+
+<div align="right">
+  <a href="#top"><b>⏫Top</b></a>
+</div>
 
 ## 배포 별 기술 선정
 ### v1.0 
@@ -50,11 +79,19 @@
 - **모델 추론 엔진** : `vLLM`
   - [vLLM 선택 이유](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/vLLM-%EC%84%A0%ED%83%9D-%EC%9D%B4%EC%9C%A0)
 
+<div align="right">
+  <a href="#top"><b>⏫Top</b></a>
+</div>
+
 
 ### v1.5 
 - **기간** : `Sprint 4`
 - **Base LLM** : `Gemini 2.0 Flash API`
   - 선정이유 : [Gemini API 도입 과정](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Base-LLM(Gemini-API))
+
+<div align="right">
+  <a href="#top"><b>⏫Top</b></a>
+</div>
 
 ### v2.0
 - **기간** : `Sprint 5, 6`
@@ -64,6 +101,9 @@
   - 모델 성능 평가 관련 발표자료 : [LLM으로 SLM 평가하기 ‐ 카카오테크 부트캠프 2기 발표동아리](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/LLM%EC%9C%BC%EB%A1%9C-SLM-%ED%8F%89%EA%B0%80%ED%95%98%EA%B8%B0-%E2%80%90-%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%85%8C%ED%81%AC-%EB%B6%80%ED%8A%B8%EC%BA%A0%ED%94%84-2%EA%B8%B0-%EB%B0%9C%ED%91%9C%EB%8F%99%EC%95%84%EB%A6%AC)
 - **SLM 응답 제어** : `LangGraph` 도입
 
+<div align="right">
+  <a href="#top"><b>⏫Top</b></a>
+</div>
 
 ### v3.0 
 - **기간** : `Sprint 7, 8`
@@ -72,3 +112,6 @@
 - **실시간 통신 기법** : `SSE(Server-Sent Events)`
 - **대화형 LLM 프레임워크** : `LangChain`
 
+<div align="right">
+  <a href="#top"><b>⏫Top</b></a>
+</div>
