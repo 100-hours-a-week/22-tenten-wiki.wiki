@@ -47,7 +47,7 @@
 ### v1.5 
 - 기간 : `Sprint 4`
 - Base LLM : `Gemini 2.0 Flash API`
-  - 선정이유 : [KoMT-Bench 기반 한국어 LLM 성능 평가 프로젝트 v1.5](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Base-LLM(Gemini-API))
+  - 선정이유 : [Gemini API 도입 이유](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Base-LLM(Gemini-API))
 
 ### v2.0
 - 기간 : `Sprint 5, 6`
