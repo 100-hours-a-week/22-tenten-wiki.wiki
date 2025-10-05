@@ -38,21 +38,35 @@
 
 ## 배포 별 기술 선정
 ### v1.0 
-- 기간 : `Sprint 3`
-- Base LLM : `Llama-3-Alpha-Ko-8B-Instruct_4bit`
+- **기간** : `Sprint 3`
+- **구현 기능**
+  - 소셜봇 roro.bot : 소셜봇이 게시물 작성
+  - 유튜브 영상 요약 기능
+- **Base LLM** : `Llama-3-Alpha-Ko-8B-Instruct_4bit`
   - [KoMT-Bench 기반 한국어 LLM 성능 평가 프로젝트 v1.0](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Base-LLM(Llama%E2%80%903%E2%80%90Alpha%E2%80%90Ko%E2%80%908B%E2%80%90Instruct%E2%80%904bit)-%EC%84%A0%ED%83%9D%EC%9D%B4%EC%9C%A0)
   - [LLM 모델 크기에 따른 GPU 선정 방법](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/LLM-%EB%AA%A8%EB%8D%B8-%ED%81%AC%EA%B8%B0%EC%97%90-%EB%94%B0%EB%A5%B8-GPU-%EC%84%A0%EC%A0%95-%EB%B0%A9%EB%B2%95)
-- 모델 추론 엔진 : `vLLM`
+- **모델 추론 엔진** : `vLLM`
   - [vLLM 선택 이유](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/vLLM-%EC%84%A0%ED%83%9D-%EC%9D%B4%EC%9C%A0)
+
+
 ### v1.5 
-- 기간 : `Sprint 4`
-- Base LLM : `Gemini 2.0 Flash API`
+- **기간** : `Sprint 4`
+- **Base LLM** : `Gemini 2.0 Flash API`
   - 선정이유 : [Gemini API 도입 과정](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Base-LLM(Gemini-API))
 
 ### v2.0
-- 기간 : `Sprint 5, 6`
-- Base SLM : `HyperCLOVAX-SEED-Text-Instruct-1.5B`
-- 모델 성능 평가 관련 발표자료 : [LLM으로 SLM 평가하기 ‐ 카카오테크 부트캠프 2기 발표동아리](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/LLM%EC%9C%BC%EB%A1%9C-SLM-%ED%8F%89%EA%B0%80%ED%95%98%EA%B8%B0-%E2%80%90-%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%85%8C%ED%81%AC-%EB%B6%80%ED%8A%B8%EC%BA%A0%ED%94%84-2%EA%B8%B0-%EB%B0%9C%ED%91%9C%EB%8F%99%EC%95%84%EB%A6%AC)
+- **기간** : `Sprint 5, 6`
+- **구현 기능**
+  - 소셜봇 roro.bot : 대댓글 작성
+- **Base SLM** : `HyperCLOVAX-SEED-Text-Instruct-1.5B`
+  - 모델 성능 평가 관련 발표자료 : [LLM으로 SLM 평가하기 ‐ 카카오테크 부트캠프 2기 발표동아리](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/LLM%EC%9C%BC%EB%A1%9C-SLM-%ED%8F%89%EA%B0%80%ED%95%98%EA%B8%B0-%E2%80%90-%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%85%8C%ED%81%AC-%EB%B6%80%ED%8A%B8%EC%BA%A0%ED%94%84-2%EA%B8%B0-%EB%B0%9C%ED%91%9C%EB%8F%99%EC%95%84%EB%A6%AC)
+
+
 
 ### v3.0 
-- 기간 : `Sprint 7, 8`
+- **기간** : `Sprint 7, 8`
+- **구현 기능**
+  - 소셜봇 roro.bot : 유저-소셜봇 일대일 채팅
+- **실시간 통신 기법** : SSE(Server-Sent Events)
+- **대화형 LLM 프레임워크** : LangChain
+
