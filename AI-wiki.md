@@ -58,10 +58,10 @@
 </div>
 
 ## 배포 요약
-- v1.0 : 설계 기반 MVP 구현
-- v1.5 : Llama-3-Alpha-Ko-8B-Instruct(4bit 양자화) -> Gemini 2.0 flash API로 변경
-- v2.0 : Base LLM 재선정과 PEFT(LoRA). 모델 변경
-- v3.0 : SSE로 소셜봇 채팅 구현
+- [**v1.0**](#v10) : 설계 기반 MVP 구현
+- [**v1.5**](#v15) : Llama-3-Alpha-Ko-8B-Instruct(4bit 양자화) -> Gemini 2.0 flash API로 변경
+- [**v2.0**](#v20) : Base LLM 재선정과 PEFT(LoRA). 모델 변경
+- [**v3.0**](#v30) : SSE로 소셜봇 채팅 구현
 
 <div align="right">
   <a href="#top"><b>⏫Top</b></a>
