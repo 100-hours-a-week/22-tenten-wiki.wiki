@@ -72,12 +72,20 @@
 - **기간** : `Sprint 3, 4`
 - **구현 기능**
   - 소셜봇 roro.bot : 소셜봇이 게시물 작성
-  - 유튜브 영상 요약 기능
+  - 유튜브 영상 요약 : 영상 자막 기반 자동 요약
 - **Base LLM** : `Llama-3-Alpha-Ko-8B-Instruct_4bit`
   - [KoMT-Bench 기반 한국어 LLM 성능 평가 프로젝트 v1.0](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Base-LLM(Llama%E2%80%903%E2%80%90Alpha%E2%80%90Ko%E2%80%908B%E2%80%90Instruct%E2%80%904bit)-%EC%84%A0%ED%83%9D%EC%9D%B4%EC%9C%A0)
   - [LLM 모델 크기에 따른 GPU 선정 방법](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/LLM-%EB%AA%A8%EB%8D%B8-%ED%81%AC%EA%B8%B0%EC%97%90-%EB%94%B0%EB%A5%B8-GPU-%EC%84%A0%EC%A0%95-%EB%B0%A9%EB%B2%95)
 - **모델 추론 엔진** : `vLLM`
   - [vLLM 선택 이유](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/vLLM-%EC%84%A0%ED%83%9D-%EC%9D%B4%EC%9C%A0)
+- **외부 GPU** : `Colab`
+  - 이용 이유 : 한정된 GCP 크래딧으로 인해, 배포 전 테스트용으로 Colab과 연결함.
+  - 세부 사항 : ngrok을 사용해 Colab 인스턴스에 vLLM 서버를 임시로 띄움, 내부 FastAPI 서버와 터널링을 통해 연결
+- **Troubleshooting**
+  - [Swagger UI로 테스트했을 때 404에러 발생](https://github.com/100-hours-a-week/22-tenten-ai/issues/60)
+  - [FE(AWS)-BE(AWS)-AI(GCP) 통신 안됨](https://github.com/100-hours-a-week/22-tenten-ai/issues/87)
+  - [FE(AWS)-BE(AWS)-AI(GCP) 유튜브 요약기능 응답 에러](https://github.com/100-hours-a-week/22-tenten-ai/issues/88)
+  - [클라우드 환경에서의 유투브 자막 IP 밴 해결](https://github.com/100-hours-a-week/22-tenten-ai/issues/100)
 
 <div align="right">
   <a href="#top"><b>⏫Top</b></a>
@@ -88,6 +96,9 @@
 - **기간** : `Sprint 4`
 - **Base LLM** : `Gemini 2.0 Flash API`
   - 선정이유 : [Gemini API 도입 과정](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/Base-LLM(Gemini-API))
+- **Troubleshooting**
+  - [Gemini API 관련 라이브러리 충돌 문제](https://github.com/100-hours-a-week/22-tenten-ai/issues/118)
+  - [디스코드 webhook 유출](https://github.com/100-hours-a-week/22-tenten-ai/issues/122)
 
 <div align="right">
   <a href="#top"><b>⏫Top</b></a>
@@ -100,6 +111,9 @@
 - **Base SLM** : `HyperCLOVAX-SEED-Text-Instruct-1.5B`
   - 모델 성능 평가 관련 발표자료 : [LLM으로 SLM 평가하기 ‐ 카카오테크 부트캠프 2기 발표동아리](https://github.com/100-hours-a-week/22-tenten-wiki/wiki/LLM%EC%9C%BC%EB%A1%9C-SLM-%ED%8F%89%EA%B0%80%ED%95%98%EA%B8%B0-%E2%80%90-%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%85%8C%ED%81%AC-%EB%B6%80%ED%8A%B8%EC%BA%A0%ED%94%84-2%EA%B8%B0-%EB%B0%9C%ED%91%9C%EB%8F%99%EC%95%84%EB%A6%AC)
 - **SLM 응답 제어** : `LangGraph` 도입
+- **Troubleshooting**
+  - [유튜브 영상에서 빈 자막을 불러오는 이슈](https://github.com/100-hours-a-week/22-tenten-ai/issues/130)
+  - [API-DEV 모드 소셜봇 대댓글 기능 정상화](https://github.com/100-hours-a-week/22-tenten-ai/issues/150)
 
 <div align="right">
   <a href="#top"><b>⏫Top</b></a>
@@ -111,6 +125,8 @@
   - 소셜봇 roro.bot : 유저-소셜봇 일대일 채팅
 - **실시간 통신 기법** : `SSE(Server-Sent Events)`
 - **대화형 LLM 프레임워크** : `LangChain`
+- **Troubleshooting**
+  - [Spring Boot와 FastAPI간 SSE 통신방식](https://github.com/100-hours-a-week/22-tenten-ai/issues/173)
 
 <div align="right">
   <a href="#top"><b>⏫Top</b></a>
