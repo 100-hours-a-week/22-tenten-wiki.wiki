@@ -1,6 +1,9 @@
 <h1 data-start="99" data-end="118" class=""> KakaoBase </h1>
 <h3 data-start="120" data-end="151" class="">🗓️ 프로젝트 기간: 2025.03.31 ~ 2025.08.01 </h3>
 <h3 data-start="152" data-end="183" class="">🔗 <a data-start="159" data-end="183" class="" rel="noopener" href="https://www.kakaobase.com/">👉 서비스 바로가기</a></h3>
+
+> 해당 서비스는 2025년 9월 1일을 기점으로 종료되었습니다.
+
 <h3 data-start="152" data-end="183" class="">🔗 <a data-start="159" data-end="183" class="" rel="noopener" href="https://www.figma.com/design/V5TCjjZPs98Pu655c5JDjZ/-KTB-22%EC%A1%B0--%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B8%B0%ED%9A%8D-%EC%B5%9C%EC%A2%85-%ED%8C%8C%EC%9D%BC?node-id=7922-52557&p=f&t=7ESWXCYA6E4xLplE-0">👉 기획 Figma 바로가기</a></h3>
 
 <hr data-start="1663" data-end="1666" class="">
